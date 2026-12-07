@@ -97,7 +97,7 @@ jobs:
           ls -l _site/tools/assets _site/tools/assets/t
 
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '_site'
       - name: Deploy to GitHub Pages

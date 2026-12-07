@@ -13,6 +13,7 @@
 .skip-link { color: #e0b25a; }
 .skip-link:focus { outline-color: #e0b25a; }
 .s-hero .btn-group { margin-top: -0.5rem; }
+.s-pending, .s-pending:hover { opacity: 0.5; cursor: default; transform: none; box-shadow: none; background: transparent; }
 .s-card { padding: 0; overflow: hidden; }
 .s-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .s-card .s-in { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1.3rem 1.3rem; flex: 1; }
