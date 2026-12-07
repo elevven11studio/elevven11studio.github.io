@@ -88,6 +88,14 @@ if (fs.existsSync(path.join(ROOT, 'blog', 'index.html'))) {
   }
 }
 
+// Stories: written by vids-exp/storyvault-library/build_library.py.
+if (fs.existsSync(path.join(ROOT, 'stories', 'index.html'))) {
+  PAGES.push(['/stories/', 'weekly', 0.6]);
+  for (const d of fs.readdirSync(path.join(ROOT, 'stories'), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (d.isDirectory() && fs.existsSync(path.join(ROOT, 'stories', d.name, 'index.html'))) PAGES.push(['/stories/' + d.name + '/', 'monthly', 0.5]);
+  }
+}
+
 // Pages whose images are worth declaring. Most are CSS background-image, which
 // a crawler will not discover on its own. QR codes and the 128px extension
 // icons are skipped: neither makes a useful Image Search result.
