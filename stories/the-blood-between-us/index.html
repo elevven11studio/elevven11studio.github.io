@@ -84,7 +84,7 @@
 				</ol></nav>
 				<h1>The Blood Between Us</h1>
 				<p class="b-byline">Mystery · 10 min read</p>
-				<div class="s-watch"><button class="btn btn-secondary s-read-btn" type="button" id="s-read-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Read mode</button><button class="btn btn-primary" type="button" id="s-watch-btn" data-id="6yNc8lv4cxE">Watch instead</button><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=6yNc8lv4cxE" target="_blank" rel="noopener">Open on YouTube</a><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLbmvOKA2r21U" target="_blank" rel="noopener">Shorts</a></div>
+				<div class="s-watch"><div class="s-seg" role="group" aria-label="Read or watch"><button class="s-seg-btn" type="button" id="s-read-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg><span>Read mode</span></button><button class="s-seg-btn is-gold" type="button" id="s-watch-btn" data-id="6yNc8lv4cxE"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>Watch</span></button></div><div class="s-ext"><a href="https://www.youtube.com/watch?v=6yNc8lv4cxE" target="_blank" rel="noopener">YouTube<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a><a href="https://www.youtube.com/playlist?list=PLbmvOKA2r21U" target="_blank" rel="noopener">Shorts<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div></div>
 			</div>
 			<div class="s-media">
 				<img id="s-cover" src="/stories/images/the-blood-between-us.webp" alt="The Blood Between Us" width="1280" height="720" />
@@ -352,11 +352,11 @@
   var cover = document.getElementById('s-cover'), frame = document.getElementById('s-frame');
   b.addEventListener('click', function () {
     if (!frame.hidden) {
-      frame.hidden = true; frame.innerHTML = ''; cover.hidden = false; b.textContent = 'Watch instead'; return;
+      frame.hidden = true; frame.innerHTML = ''; cover.hidden = false; b.querySelector('span').textContent = 'Watch'; b.classList.remove('is-playing'); return;
     }
     frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + b.dataset.id + '?autoplay=1&rel=0" title="Video" ' +
       'allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
-    frame.hidden = false; cover.hidden = true; b.textContent = 'Back to reading';
+    frame.hidden = false; cover.hidden = true; b.querySelector('span').textContent = 'Back to text'; b.classList.add('is-playing');
     frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
 })();

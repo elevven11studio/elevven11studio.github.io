@@ -25,8 +25,23 @@
 .s-link { font-size: 0.9rem; font-weight: 700; color: var(--accent-gold); }
 .s-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .s-section-h { font-size: 1.6rem; margin: 3rem 0 1.25rem; }
-.s-watch { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
-.s-watch .btn { padding: 0.65rem 1.4rem; font-size: 0.95rem; }
+.s-watch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.4rem; }
+.s-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-secondary); border: var(--border-subtle); }
+.s-seg-btn {
+  display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 999px;
+  background: transparent; color: var(--text-primary); font: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer;
+  transition: var(--transition-fast);
+}
+.s-seg-btn svg { width: 18px; height: 18px; flex: none; }
+.s-seg-btn.is-playing svg { display: none; }
+.s-seg-btn:hover { background: var(--bg-tertiary); }
+.s-seg-btn.is-gold { background: var(--gradient-neon); color: var(--on-accent); }
+.s-seg-btn.is-gold:hover { box-shadow: var(--glow-gold); }
+.s-seg-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.s-ext { display: inline-flex; gap: 1.25rem; }
+.s-ext a { display: inline-flex; align-items: center; gap: 0.3rem; font-weight: 700; font-size: 0.92rem; color: var(--text-secondary); transition: var(--transition-fast); }
+.s-ext a svg { width: 15px; height: 15px; }
+.s-ext a:hover { color: var(--accent-gold); }
 .s-media { flex: 1 1 100%; max-width: 960px; margin-top: 0.75rem; }
 .s-media img, .s-frame { width: 100%; aspect-ratio: 16 / 9; border-radius: var(--border-radius); border: var(--border-subtle); }
 .s-media img { object-fit: cover; display: block; }
@@ -46,7 +61,6 @@
 .s-pn .next { grid-column: 2; text-align: right; }
 @media (max-width: 600px) { .s-pn { grid-template-columns: 1fr; } .s-pn .next { grid-column: 1; text-align: left; } }
 /* ---- read mode (html.s-read) ---- */
-.s-read-btn svg { width: 18px; height: 18px; margin-right: 0.45rem; }
 html.s-read { --r-size: 20px; }
 html.s-read[data-read-theme="night"] { --r-bg: #121014; --r-ink: #e9e2d6; --r-muted: #9b9184; --r-line: rgba(233, 226, 214, 0.12); }
 html.s-read[data-read-theme="sepia"] { --r-bg: #f4ecd8; --r-ink: #3b3226; --r-muted: #7a6b55; --r-line: rgba(59, 50, 38, 0.15); }
