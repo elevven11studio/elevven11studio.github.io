@@ -25,8 +25,8 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/stories/images/the-blood-between-us-og.jpg" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'" />
-	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" /></noscript>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" /></noscript>
 	<link rel="stylesheet" type="text/css" href="/assets/style.css" />
 	<link rel="stylesheet" type="text/css" href="/tools/assets/tools.css" />
 	<link rel="stylesheet" type="text/css" href="/blog/assets/blog.css" />
@@ -84,7 +84,7 @@
 				</ol></nav>
 				<h1>The Blood Between Us</h1>
 				<p class="b-byline">Mystery · 10 min read</p>
-				<div class="s-watch"><button class="btn btn-primary" type="button" id="s-watch-btn" data-id="6yNc8lv4cxE">Watch instead</button><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=6yNc8lv4cxE" target="_blank" rel="noopener">Open on YouTube</a><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLbmvOKA2r21U" target="_blank" rel="noopener">Shorts</a></div>
+				<div class="s-watch"><button class="btn btn-secondary s-read-btn" type="button" id="s-read-btn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>Read mode</button><button class="btn btn-primary" type="button" id="s-watch-btn" data-id="6yNc8lv4cxE">Watch instead</button><a class="btn btn-secondary" href="https://www.youtube.com/watch?v=6yNc8lv4cxE" target="_blank" rel="noopener">Open on YouTube</a><a class="btn btn-secondary" href="https://www.youtube.com/playlist?list=PLbmvOKA2r21U" target="_blank" rel="noopener">Shorts</a></div>
 			</div>
 			<div class="s-media">
 				<img id="s-cover" src="/stories/images/the-blood-between-us.webp" alt="The Blood Between Us" width="1280" height="720" />
@@ -359,6 +359,54 @@
     frame.hidden = false; cover.hidden = true; b.textContent = 'Back to reading';
     frame.scrollIntoView({ behavior: 'smooth', block: 'center' });
   });
+})();
+</script><script>
+(function () {
+  var KEY = 'sv-read', root = document.documentElement, btn = document.getElementById('s-read-btn');
+  if (!btn) return;
+  var st = { on: false, size: 20, theme: 'night' };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) {}
+  var bar = document.createElement('div');
+  bar.className = 's-rbar'; bar.setAttribute('role', 'toolbar'); bar.setAttribute('aria-label', 'Reading settings');
+  bar.innerHTML = '<button type="button" data-a="-" aria-label="Smaller text">A&minus;</button>' +
+    '<button type="button" data-a="+" aria-label="Larger text">A+</button><span class="sep"></span>' +
+    ['night', 'sepia', 'paper'].map(function (t) {
+      return '<button type="button" class="sw ' + t + '" data-t="' + t + '" aria-label="' + t[0].toUpperCase() + t.slice(1) + '"></button>';
+    }).join('') + '<span class="sep"></span><button type="button" data-a="x">Exit</button>';
+  document.body.appendChild(bar);
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+  function apply() {
+    root.classList.toggle('s-read', st.on);
+    root.setAttribute('data-read-theme', st.theme);
+    root.style.setProperty('--r-size', st.size + 'px');
+    bar.querySelectorAll('.sw').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.t === st.theme)); });
+    btn.setAttribute('aria-pressed', String(st.on));
+  }
+  function toggle(on) {
+    var prose = document.querySelector('.b-prose'), r = prose.getBoundingClientRect();
+    var inText = r.top < 0 && r.bottom > 0, frac = inText ? -r.top / r.height : 0;
+    st.on = on; save(); apply();
+    if (inText) { r = prose.getBoundingClientRect(); window.scrollTo({ top: window.pageYOffset + r.top + frac * r.height, behavior: 'instant' }); }
+    else if (on) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  btn.addEventListener('click', function () { toggle(true); });
+  bar.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.t) st.theme = b.dataset.t;
+    if (b.dataset.a === '+') st.size = Math.min(28, st.size + 1);
+    if (b.dataset.a === '-') st.size = Math.max(16, st.size - 1);
+    if (b.dataset.a === 'x') return toggle(false);
+    save(); apply();
+  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.on) toggle(false); });
+  var lastY = window.pageYOffset;
+  addEventListener('scroll', function () {
+    var y = window.pageYOffset;
+    bar.classList.toggle('away', y > lastY && y > 200);
+    lastY = y;
+  }, { passive: true });
+  apply();
 })();
 </script>
 	<!-- Global site tag (gtag.js) - Google Analytics -->
