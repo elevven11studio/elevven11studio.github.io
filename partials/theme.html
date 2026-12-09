@@ -1,0 +1,10 @@
+<script>
+	// Applied before paint so a light-mode visitor never sees a dark flash.
+	(function () {
+		try {
+			if (localStorage.getItem('e11-theme') === 'light') {
+				document.documentElement.setAttribute('data-theme', 'light');
+			}
+		} catch (e) { /* private mode: stay on the dark default */ }
+	})();
+</script>

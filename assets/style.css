@@ -1765,8 +1765,8 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr repeat(4, 1fr);
-  gap: 2.5rem;
+  grid-template-columns: 1.6fr repeat(5, 1fr);
+  gap: 2.5rem 2rem;
   padding-bottom: 2.5rem;
 }
 
@@ -1803,9 +1803,24 @@ footer a:hover { color: var(--accent-gold); }
 
 .footer-bottom {
   border-top: var(--border-subtle);
-  padding: 1.25rem 0 1.5rem;
+  /* Right padding keeps Terms and Privacy clear of the floating + button
+     (.fab: 46px wide, 24px from the edge). */
+  padding: 1.25rem 72px 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
 }
 .footer-bottom p { margin: 0; }
+.footer-legal { display: flex; gap: 1.25rem; }
+
+/* Five link columns are too tight beside the brand below ~1100px: the brand
+   takes its own row and the columns share the width under it. */
+@media (max-width: 1100px) and (min-width: 901px) {
+  .footer-grid { grid-template-columns: repeat(5, 1fr); }
+  .footer-brand { grid-column: 1 / -1; }
+}
 
 @media (max-width: 900px) {
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }

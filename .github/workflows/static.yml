@@ -37,6 +37,11 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      # Copy partials/ (header, footer, theme, analytics) into every page, so
+      # a pushed partial edit reaches the whole site even if the sync wasn't run locally.
+      - name: Sync shared parts
+        run: node scripts/sync-partials.js
+
       # Block the deploy on broken links, sitemap drift or broken tool maths.
       - name: Check site
         run: node scripts/check-site.js
@@ -67,6 +72,7 @@ jobs:
             --exclude '.github' \
             --exclude '_site' \
             --exclude 'scripts' \
+            --exclude 'partials' \
             --exclude 'promo' \
             --exclude 'assets/previews/mobile' \
             --exclude 'assets/slides/singles' \

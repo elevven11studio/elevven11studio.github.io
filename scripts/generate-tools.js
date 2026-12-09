@@ -5,8 +5,8 @@
  *
  * Writes tools/index.html and tools/<id>/index.html. The output is committed,
  * like every other page, so crawlers get full HTML with no client rendering.
- * The header, footer and analytics block are copied from pricing/index.html,
- * so a change to the site shell reaches the tool pages on the next run.
+ * The header, footer, theme and analytics come from partials/ (see
+ * sync-partials.js); the font links are copied from pricing/index.html.
  */
 const fs = require('fs');
 const path = require('path');
@@ -23,14 +23,17 @@ const grab = (re, what) => {
   if (!m) throw new Error('pricing/index.html: could not find ' + what);
   return m[0];
 };
-const HEADER = grab(/<header>[\s\S]*?<\/header>/, 'header');
-const FOOTER = grab(/<footer>[\s\S]*?<\/footer>/, 'footer');
-const THEME = grab(/<script>\s*\/\/ Applied before paint[\s\S]*?<\/script>/, 'theme script');
-const ANALYTICS = grab(/<!-- Global site tag[\s\S]*?<\/script>/, 'analytics block');
+// Header, footer, theme and analytics come from partials/ (see sync-partials.js):
+// the page gets empty markers here and write() fills them.
+const { marker, fill } = require('./sync-partials');
+const HEADER = marker('header');
+const FOOTER = marker('footer');
+const THEME = marker('theme');
+const ANALYTICS = marker('analytics');
 const FONTS = grab(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com" \/>[\s\S]*?<noscript>[\s\S]*?<\/noscript>/, 'font links')
   .replace(/\s*<link rel="preconnect" href="https:\/\/(ipwho\.is|open\.er-api\.com)" \/>/g, '');
 
-if (!HEADER.includes('href="/tools/"')) throw new Error('nav has no Tools link yet; run the nav update first');
+if (!fill(HEADER).includes('href="/tools/"')) throw new Error('nav has no Tools link yet; run the nav update first');
 
 const OG_ALT = 'Elevven11 Tools, free calculators and utilities that run in your browser';
 
@@ -349,7 +352,7 @@ ${head({ title, description, url, ld: [collection, breadcrumbLd([['Home', '/'], 
 const write = (rel, html) => {
   const file = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html, 'utf8');
+  fs.writeFileSync(file, fill(html), 'utf8');
 };
 
 write('tools/index.html', landingPage());

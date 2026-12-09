@@ -31,6 +31,7 @@
 	<link rel="stylesheet" type="text/css" href="/tools/assets/tools.css" />
 	<link rel="stylesheet" type="text/css" href="/blog/assets/blog.css" />
 	<link rel="stylesheet" type="text/css" href="/stories/assets/stories.css" />
+	<!-- partial:theme -->
 	<script>
 		// Applied before paint so a light-mode visitor never sees a dark flash.
 		(function () {
@@ -41,6 +42,7 @@
 			} catch (e) { /* private mode: stay on the dark default */ }
 		})();
 	</script>
+	<!-- /partial:theme -->
 	<script>
 		try { var r = JSON.parse(localStorage.getItem('sv-read'));
 			if (r && r.on) { var d = document.documentElement; d.classList.add('s-read');
@@ -116,6 +118,7 @@
 
 	<a class="skip-link" href="#main">Skip to main content</a>
 
+	<!-- partial:header -->
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
@@ -139,6 +142,7 @@
 			<div class="hamburger"><span></span><span></span><span></span></div>
 		</div>
 	</header>
+	<!-- /partial:header -->
 
 	<main id="main">
 
@@ -235,6 +239,7 @@
 
 	</main>
 
+	<!-- partial:footer -->
 	<footer>
 		<div class="container">
 			<div class="footer-grid">
@@ -257,7 +262,6 @@
 						<li><a href="/app-development/">App Development</a></li>
 						<li><a href="/how-it-works/">How It Works</a></li>
 						<li><a href="/examples/">Examples</a></li>
-						<li><a href="/tools/">Free Tools</a></li>
 						<li><a href="/get-started/">Get Your Website</a></li>
 					</ul>
 				</nav>
@@ -279,25 +283,31 @@
 						<li><a href="/shopinspect/">ShopInspect</a></li>
 					</ul>
 				</nav>
+				<nav class="footer-col" aria-label="Resources">
+					<h2>Resources</h2>
+					<ul>
+						<li><a href="/blog/">Blog</a></li>
+						<li><a href="/stories/">Stories</a></li>
+						<li><a href="/tools/">Free Tools</a></li>
+						<li><a href="/faq/">FAQ</a></li>
+					</ul>
+				</nav>
 				<nav class="footer-col" aria-label="Company">
 					<h2>Company</h2>
 					<ul>
 						<li><a href="/contact/">Contact</a></li>
-						<li><a href="/faq/">FAQ</a></li>
-						<li><a href="/blog/">Blog</a></li>
-						<li><a href="/stories/">Stories</a></li>
 						<li><a href="/agents/">Referral Agents</a></li>
 						<li><a href="/support/">Support</a></li>
-						<li><a href="/terms/">Terms</a></li>
-						<li><a href="/privacy/">Privacy</a></li>
 					</ul>
 				</nav>
 			</div>
 			<div class="footer-bottom">
 				<p>&copy; 2026 Elevven11 Studio. All rights reserved.</p>
+				<nav class="footer-legal" aria-label="Legal"><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a></nav>
 			</div>
 		</div>
 	</footer>
+	<!-- /partial:footer -->
 
 	<script src="/assets/shell.js" defer></script>
 	<script src="/blog/assets/reader.js" defer></script>
@@ -373,7 +383,7 @@ document.addEventListener('click', function (e) {
   try { gtag('event', 'story_action', { action: el.getAttribute('data-ev'), page_path: location.pathname }); } catch (err) {}
 });
 </script>
-	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<!-- partial:analytics -->
 	<script>
 		window.dataLayer = window.dataLayer || [];
 		function gtag() { dataLayer.push(arguments); }
@@ -398,6 +408,7 @@ document.addEventListener('click', function (e) {
 		});
 		addEventListener('load', function () { setTimeout(loadGtag, 3500); });
 	</script>
+	<!-- /partial:analytics -->
 </body>
 
 </html>

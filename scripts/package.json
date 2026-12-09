@@ -4,6 +4,7 @@
   "private": true,
   "description": "Asset generators for the Elevven11 Studio marketing site. Not part of the deployed site.",
   "scripts": {
+    "partials": "node sync-partials.js",
     "previews": "node generate-previews.js",
     "og-cards": "node generate-og-cards.js",
     "covers": "node generate-covers.js",

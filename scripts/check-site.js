@@ -11,13 +11,14 @@
  *   - an indexable page without a title, description or canonical, or whose
  *     canonical points somewhere else
  *   - an og:image on this domain that doesn't exist
+ *   - a page whose shared parts differ from partials/ (fix: cd scripts && npm run partials)
  */
 const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://elevven11studio.github.io';
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scripts', 'promo', 'branding', '_site', 'email']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'scripts', 'promo', 'branding', '_site', 'email', 'partials']);
 
 const pages = [];
 (function walk(dir) {
@@ -40,6 +41,9 @@ const exists = (rooted) => {
 const sitemap = (fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8').match(/<loc>[^<]+/g) || [])
   .map((loc) => loc.slice(5).replace(ORIGIN, ''));
 const errors = [];
+for (const f of require('./sync-partials').sync({ check: true })) {
+  errors.push(`${f}: out of step with partials/ (run: cd scripts && npm run partials)`);
+}
 const urls = pages.map(urlOf);
 
 for (const file of pages) {

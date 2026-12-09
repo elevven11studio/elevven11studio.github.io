@@ -5,8 +5,8 @@
  *
  * Writes blog/index.html, blog/<slug>/index.html and blog/feed.xml. Output is
  * committed like every other page, so crawlers get full HTML. Header, footer,
- * fonts, theme and analytics are copied from pricing/index.html, the same way
- * generate-tools.js does it.
+ * theme and analytics come from partials/; fonts are copied from
+ * pricing/index.html, the same way generate-tools.js does it.
  *
  * A post is a .md file whose name is its slug:
  *
@@ -42,10 +42,13 @@ const grab = (re, what) => {
   if (!m) throw new Error('pricing/index.html: could not find ' + what);
   return m[0];
 };
-const HEADER = grab(/<header>[\s\S]*?<\/header>/, 'header');
-const FOOTER = grab(/<footer>[\s\S]*?<\/footer>/, 'footer');
-const THEME = grab(/<script>\s*\/\/ Applied before paint[\s\S]*?<\/script>/, 'theme script');
-const ANALYTICS = grab(/<!-- Global site tag[\s\S]*?<\/script>/, 'analytics block');
+// Header, footer, theme and analytics come from partials/ (see sync-partials.js):
+// the page gets empty markers here and write() fills them.
+const { marker, fill } = require('./sync-partials');
+const HEADER = marker('header');
+const FOOTER = marker('footer');
+const THEME = marker('theme');
+const ANALYTICS = marker('analytics');
 const FONTS = grab(/<link rel="preconnect" href="https:\/\/fonts\.googleapis\.com" \/>[\s\S]*?<noscript>[\s\S]*?<\/noscript>/, 'font links')
   .replace(/\s*<link rel="preconnect" href="https:\/\/(ipwho\.is|open\.er-api\.com)" \/>/g, '');
 
@@ -429,7 +432,7 @@ ${items}
 const write = (rel, html) => {
   const file = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  fs.writeFileSync(file, html, 'utf8');
+  fs.writeFileSync(file, fill(html), 'utf8');
 };
 
 // Remove pages for posts that were deleted or renamed, so no orphan stays live.
