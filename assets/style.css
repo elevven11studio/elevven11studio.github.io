@@ -307,6 +307,7 @@ header.scrolled {
 }
 
 .logo {
+  white-space: nowrap; /* never wrap; the nav breakpoint handles a narrow header */
   font-size: 1.4rem;
   font-weight: 800;
   background: var(--gradient-brand);
@@ -1867,7 +1868,9 @@ footer a:hover { color: var(--accent-gold); }
    below ~1150px, so the mobile menu kicks in earlier than other breakpoints.
    Adding the Apps link took the row 65px wider, which overflowed the header
    between 1080 and 1145; raise this and the matching query further down
-   together, they both describe the same "nav has gone vertical" state. */
+   together, they both describe the same "nav has gone vertical" state.
+   Stories was added in Dec 2026 and Home dropped (the logo links home), so
+   the row is the same width as before. */
 @media (max-width: 1150px) {
   .navbar { height: 70px; }
   .hamburger { display: flex; }
