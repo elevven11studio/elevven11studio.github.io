@@ -20,8 +20,10 @@
 .s-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .s-soon:hover { transform: none; box-shadow: none; border-color: var(--hairline); }
 .s-soon img { filter: grayscale(0.7) brightness(0.75); }
+.s-soon.s-ongoing img { filter: none; }
 .s-badge { align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
   padding: 0.2rem 0.6rem; border-radius: 20px; border: 1px solid var(--hairline); color: var(--text-muted); }
+.s-badge.s-live { color: var(--accent-gold); border-color: var(--accent-gold); }
 .s-link { font-size: 0.9rem; font-weight: 700; color: var(--accent-gold); }
 .s-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .s-section-h { font-size: 1.6rem; margin: 3rem 0 1.25rem; }
