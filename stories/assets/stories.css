@@ -24,6 +24,14 @@
 .s-badge { align-self: flex-start; font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase;
   padding: 0.2rem 0.6rem; border-radius: 20px; border: 1px solid var(--hairline); color: var(--text-muted); }
 .s-badge.s-live { color: var(--accent-gold); border-color: var(--accent-gold); }
+.s-follow { display: flex; gap: 0.6rem; margin-top: 1rem; }
+.s-follow a { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
+  border: 1px solid var(--hairline); color: var(--text-secondary); transition: var(--transition-fast); }
+.s-follow a:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+.s-follow svg { width: 18px; height: 18px; fill: currentColor; }
+.s-ask .s-follow { margin-top: 0.9rem; }
+.s-hero .s-follow { justify-content: center; margin-top: 1.25rem; }
+html.s-read .s-follow { display: none !important; }
 .s-link { font-size: 0.9rem; font-weight: 700; color: var(--accent-gold); }
 .s-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .s-section-h { font-size: 1.6rem; margin: 3rem 0 1.25rem; }
