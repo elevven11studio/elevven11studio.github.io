@@ -35,6 +35,14 @@ html.s-read .s-follow { display: none !important; }
 .s-link { font-size: 0.9rem; font-weight: 700; color: var(--accent-gold); }
 .s-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .s-section-h { font-size: 1.6rem; margin: 3rem 0 1.25rem; }
+.s-pager { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; margin: 3rem 0 0.5rem; }
+.s-pager a, .s-pager span { min-width: 2.75rem; height: 2.75rem; padding: 0 1rem; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; border: var(--border-subtle); font-weight: 700; font-size: 0.95rem; color: var(--text-secondary); text-decoration: none;
+  transition: color var(--transition-fast), border-color var(--transition-fast); }
+.s-pager a:hover { color: var(--accent-gold); border-color: var(--accent-gold); }
+.s-pager a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.s-pager [aria-current="page"] { background: var(--accent-gold); border-color: var(--accent-gold); color: var(--on-accent, #1a1408); }
+.s-pager .s-off { opacity: 0.4; }
 .s-watch { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin-top: 1.4rem; }
 .s-seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg-secondary); border: var(--border-subtle); }
 .s-seg-btn {

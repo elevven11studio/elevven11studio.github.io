@@ -94,6 +94,13 @@ if (fs.existsSync(path.join(ROOT, 'stories', 'index.html'))) {
   for (const d of fs.readdirSync(path.join(ROOT, 'stories'), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
     if (d.isDirectory() && fs.existsSync(path.join(ROOT, 'stories', d.name, 'index.html'))) PAGES.push(['/stories/' + d.name + '/', 'monthly', 0.5]);
   }
+  // Index pages 2, 3... (/stories/page/N/)
+  const pagesDir = path.join(ROOT, 'stories', 'page');
+  if (fs.existsSync(pagesDir)) {
+    for (const n of fs.readdirSync(pagesDir).filter(n => /^\d+$/.test(n)).sort((a, b) => a - b)) {
+      if (fs.existsSync(path.join(pagesDir, n, 'index.html'))) PAGES.push(['/stories/page/' + n + '/', 'weekly', 0.4]);
+    }
+  }
 }
 
 // Pages whose images are worth declaring. Most are CSS background-image, which
