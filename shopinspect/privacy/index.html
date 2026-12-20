@@ -230,7 +230,7 @@
 
 	<section>
 		<div class="container" style="max-width: 820px;">
-			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 27 September 2026</p>
+			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 20 December 2026</p>
 
 			<div class="glass-card policy-card u-mb-2">
 				<h2 class="u-gold u-mb-1 u-h-sm">In short</h2>
@@ -285,9 +285,8 @@
 				</p>
 				<p class="u-text-2">
 					<strong>A site cannot tell that you have ShopInspect installed.</strong> The two files the
-					in-page highlight needs, the font and the icon, are served under an address that changes every
-					session rather than a fixed one, so a page cannot quietly ask for them and learn which extensions
-					you use. A shop that could see this extension in its visitors could treat them differently, which
+					in-page highlight needs, the font and the icon, are built into the extension's script as data, so
+					no address exists for a page to ask for and learn which extensions you use. A shop that could see this extension in its visitors could treat them differently, which
 					is the opposite of the point.
 				</p>
 			</div>
@@ -325,7 +324,9 @@
 					<li>sentences on the page that state a delivery, returns or warranty term;</li>
 					<li>the reviews visible on the page: the star rating, the body text, the date as written, whether
 						the store marks the review as a verified purchase, and the helpful-vote count. <strong>No
-						reviewer identity is read</strong>: not the name, not the avatar, not the profile link;</li>
+						reviewer identity is read</strong>: not the name, not the avatar, not the profile link, and not
+						the author or reviewer fields of a page's structured data, which are dropped before anything is
+						kept;</li>
 					<li>the fingerprints a store platform leaves in the markup (a body class, a stylesheet path, a
 						checkout token in a meta tag), so that a Shopify or WooCommerce store can be recognised. These
 						are names and paths only.</li>
@@ -371,8 +372,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What ShopInspect stores
-				</h2>
+				<h2 class="u-gold u-mb-1 u-h-sm" id="what-shopinspect-stores">What ShopInspect stores</h2>
 				<p class="u-text-2 u-mb-1">
 					On your device, in <code>chrome.storage.local</code>, and nowhere else:
 				</p>
@@ -382,8 +382,18 @@
 						figures (name, price, rating, specifications, score) and never a copy of the page. Clearable
 						from settings or from the Compare screen;</li>
 					<li><strong>a cache of the last few reports</strong>, keyed by page address, which expires after
-						five minutes and holds at most twelve entries.</li>
+						five minutes and holds at most twelve entries;</li>
+					<li><strong>which advert comes next</strong>, as a number;</li>
+					<li><strong>the rating record</strong>: a count of finished reports, your answer to the rating
+						request, and a short one-way fingerprint of the last page counted, so that reopening the same
+						report is not counted twice. The fingerprint is not an address and only the latest one is kept
+						(see <a class="u-gold" href="#asking-for-a-rating">Asking for a rating</a>).</li>
 				</ul>
+				<p class="u-text-2 u-mb-1">
+					One more number sits in <code>chrome.storage.session</code>, which Chrome empties when the browser
+					closes: which share message was used last (see
+					<a class="u-gold" href="#sharing-shopinspect">Sharing ShopInspect</a>).
+				</p>
 				<p class="u-text-2 u-mb-1">
 					That cache is what makes reopening the popup on the same product instant. It holds figures,
 					findings and the short evidence fragments already shown in the report. It is <strong>not a
@@ -400,13 +410,14 @@
 			<div class="glass-card policy-card u-mb-2">
 				<h2 class="u-gold u-mb-1 u-h-sm">The network</h2>
 				<p class="u-text-2 u-mb-1">
-					<strong>Nothing in ShopInspect makes a network request.</strong> There is no endpoint to send
-					anything to, and no feature that reaches one. Everything, from the extraction to the review
-					analysis and the scoring, happens in your browser.
+					<strong>ShopInspect sends nothing to any server of ours.</strong> There is no endpoint to send
+					anything to. Everything, from the extraction to the review analysis and the scoring, happens in
+					your browser.
 				</p>
 				<p class="u-text-2">
-					The fonts and icons the extension displays are bundled with it, so even the popup opens without
-					touching the network.
+					The one request it makes is the browser's own: the popup shows the product's picture, which loads
+					from the shop's image host, the same host the shop's page already loads it from. The fonts and
+					icons are bundled with the extension.
 				</p>
 			</div>
 
@@ -451,7 +462,9 @@
 					<li>a copy of the page, cleaned before it leaves the tab: scripts, styles and frames removed;
 						every form value, placeholder and editable region emptied; query strings taken off every
 						address; and the text of the header, the navigation, the footer, account and login areas and
-						review authors replaced with dots;</li>
+						review authors replaced with dots, along with the labels, image descriptions and link targets
+						inside them. Elsewhere on the page those stay, because prices, ratings and product names are
+						often read from them;</li>
 					<li>what ShopInspect concluded, and an empty space for what the store showed.</li>
 				</ul>
 				<p class="u-text-2">
@@ -482,8 +495,8 @@
 						</tr>
 						<tr>
 							<td><code>storage</code></td>
-							<td>Keeps your settings, your saved comparison and the short-lived report cache, on this
-								device.</td>
+							<td>Keeps your settings, your saved comparison, the short-lived report cache, the advert
+								counter and the rating record, on this device.</td>
 						</tr>
 						<tr>
 							<td><code>contextMenus</code></td>
@@ -514,7 +527,7 @@
 					<li>the list of adverts is <strong>bundled with the extension</strong>. Opening the popup reaches
 						no ad network, loads no third-party script and tells nobody that the popup was opened;</li>
 					<li>the adverts rotate on <strong>a counter</strong>, so each one gets an equal share. That
-						counter is the only thing written down, and it says nothing about you: not what you were
+						counter is the only thing the advert writes down, and it says nothing about you: not what you were
 						looking at, not what you clicked;</li>
 					<li><strong>nothing about you is used to choose one</strong>. There is no targeting, because there
 						is nothing to target with.</li>
@@ -529,7 +542,7 @@
 				<p class="u-text-2 u-mb-1">
 					Superhive is also a store ShopInspect can read, so that relationship is stated twice rather than
 					once. The screen shown on a page with no product to inspect lists the marketplaces it knows as
-					links, and two of those links earn the founder something. Both are marked <code>Ad</code>.
+					links, and one of those links earns the founder something. It is marked <code>Ad</code>.
 				</p>
 				<p class="u-text-2 u-mb-1">
 					The <strong>Superhive</strong> chip opens a page inside the extension rather than the shop:
@@ -537,13 +550,12 @@
 					saying a commission is paid on them. Somebody who wants the shop gets the shop.
 				</p>
 				<p class="u-text-2 u-mb-1">
-					The <strong>Anvil Store</strong> chip carries the founder's referral code, <code>?ref=</code>, in
-					the address it opens. Following it and buying something credits the founder. That is the only
-					thing added to it, and the rest of the store list is each shop's own address with nothing on it at
-					all.
+					The founder also has a referral code with <strong>The Anvil Store</strong>. Its link is switched
+					off for now, so the popup does not offer it. The rest of the store list is each shop's own address
+					with nothing on it at all.
 				</p>
 				<p class="u-text-2 u-mb-1">
-					Both shops can also be <em>inspected</em>, which is the other half of the arrangement and the
+					Both shops can be <em>inspected</em>, which is the other half of the arrangement and the
 					half that matters more. A report on a paid listing at either one says so where the verdict is,
 					marked <code>Ad</code>, and the same sentence travels with the summary and the JSON export,
 					because those are read by people who never saw the popup. It is not shown on a listing that costs
@@ -560,7 +572,7 @@
 						on a shop that pays a commission;</li>
 					<li><strong>anything you buy elsewhere.</strong> No store ShopInspect reads is an affiliate
 						partner beyond those two, so there is no commission on a purchase from any listing it reports
-						on except a Superhive or Anvil Store one you reached through a link in the popup;</li>
+						on except a Superhive one you reached through a link in the popup;</li>
 					<li><strong>the links on a page you visit.</strong> ShopInspect does not touch the store's own
 						links, and adds nothing to an address you follow from a page it inspected;</li>
 					<li><strong>the advert's place.</strong> It sits outside the report, on its own line, under the
@@ -578,6 +590,42 @@
 						The page asks for nothing and you can close it.
 					</p>
 				</div>
+
+			<div class="glass-card policy-card u-mb-2" id="asking-for-a-rating">
+				<h2 class="u-gold u-mb-1 u-h-sm">Asking for a rating</h2>
+				<p class="u-text-2 u-mb-1">
+					After the popup has shown five finished reports, a line at the foot of it asks you to rate
+					ShopInspect, with the buttons Rate, Later and No thanks. It is there each time you open the popup
+					until you answer. Later holds it off for 14 days and starts the count again. Rate and No thanks end
+					it for good. It follows the Promotions switch: with promotions off, it is not shown.
+				</p>
+				<p class="u-text-2 u-mb-1">
+					The same report reopened is counted once, and a page ShopInspect cannot read is not counted. The
+					count, your answer and the fingerprint described under
+					<a class="u-gold" href="#what-shopinspect-stores">What ShopInspect stores</a> stay on your device,
+					and nothing is sent. Rate opens the Chrome Web Store's own review page, which is the store's page
+					and not ours, and everyone is sent to the same one.
+				</p>
+				<p class="u-text-2">
+					One of the adverts in the rotation also asks for a rating. It joins the rotation only when the
+					request above is due, and leaves it once you press Rate, Later or No thanks. Pressing it counts as
+					pressing Rate. The Promotions and About tabs in settings keep a "Rate on the Chrome Web Store"
+					button for anyone who wants it later.
+				</p>
+			</div>
+
+			<div class="glass-card policy-card u-mb-2" id="sharing-shopinspect">
+				<h2 class="u-gold u-mb-1 u-h-sm">Sharing ShopInspect</h2>
+				<p class="u-text-2">
+					The Share button in the popup header, the Share advert and the Share buttons in settings do one
+					thing: they hand a short message, picked at random from a fixed list, and ShopInspect's Chrome Web
+					Store address to your device's share sheet, or copy both to your clipboard where there is no share
+					sheet. If the clipboard is blocked, the listing opens in a tab so you can copy its address. The
+					number of the last message used is kept for the browser session, so the same one is not offered
+					twice in a row. Nothing else is shared, and ShopInspect sends nothing to the studio or anywhere
+					else.
+				</p>
+			</div>
 
 			<div class="glass-card policy-card u-mb-2">
 				<h2 class="u-gold u-mb-1 u-h-sm">Tags on the links in
@@ -611,9 +659,9 @@
 			<div class="glass-card policy-card u-mb-2">
 				<h2 class="u-gold u-mb-1 u-h-sm">Deleting your data</h2>
 				<p class="u-text-2">
-					Everything ShopInspect holds is in one store on your device. "Reset ShopInspect" in the settings
-					page empties it: settings, saved products, cached reports. There is nothing held anywhere else,
-					so there is nothing else to request, export or delete.
+					Everything ShopInspect holds is on your device. "Reset ShopInspect" in the settings page empties
+					it: settings, saved products, cached reports, the advert counter and the rating record. There is
+					nothing held anywhere else, so there is nothing else to request, export or delete.
 				</p>
 			</div>
 
@@ -639,7 +687,8 @@
 				<p style="color: var(--text-muted); font-size: 0.9rem;">
 					This policy covers the ShopInspect extension only. The
 					<a class="u-gold" href="/privacy/">studio privacy policy</a> covers this
-					website and the enquiries you send through it.
+					website and the enquiries you send through it. Using the extension is covered by its
+					<a class="u-gold" href="/shopinspect/terms/">terms of use</a>.
 				</p>
 			</div>
 		</div>

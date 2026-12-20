@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://elevven11studio.github.io/counterbook/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -163,6 +163,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://elevven11studio.github.io/shopinspect/terms/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://elevven11studio.github.io/siteextract/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -177,6 +183,12 @@
   <url>
     <loc>https://elevven11studio.github.io/siteextract/privacy/</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://elevven11studio.github.io/siteextract/terms/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
@@ -199,6 +211,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://elevven11studio.github.io/webguard/terms/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://elevven11studio.github.io/webinspect/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
@@ -213,6 +231,12 @@
   <url>
     <loc>https://elevven11studio.github.io/webinspect/privacy/</loc>
     <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://elevven11studio.github.io/webinspect/terms/</loc>
+    <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

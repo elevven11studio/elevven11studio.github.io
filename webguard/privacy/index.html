@@ -159,6 +159,12 @@
 		}
 
 		.policy-card strong { color: var(--text-primary); }
+
+		/* In-page contents list. */
+		.policy-toc ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+		.policy-toc a { display: block; padding: 0.4rem 0.95rem; border-radius: 999px; font-weight: 600; font-size: 0.88rem; color: var(--text-primary); border: 1px solid rgba(var(--accent-rgb), 0.3); background: rgba(var(--accent-rgb), 0.08); text-decoration: none; }
+		.policy-toc a:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+		.policy-card h2[id] { scroll-margin-top: 90px; }
 	</style>
 
 	<script type="application/ld+json">
@@ -280,26 +286,55 @@
 
 	<section>
 		<div class="container" style="max-width: 820px;">
-			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 1 September 2026</p>
+			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 9 December 2026</p>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">In short</h2>
+				<h2 id="in-short" class="u-gold u-mb-1 u-h-sm">In short</h2>
+				<ul class="policy-list">
+					<li>No servers, no account, no login, no analytics and no telemetry. Nobody at Elevven11 Studio can
+						see what you browse, what you check, or what WebGuard finds.</li>
+					<li>Every check runs on your device. Online checks are off by default, and with them off WebGuard
+						makes no network requests.</li>
+					<li>With online checks on, only short hash prefixes leave your browser: five characters for the
+						password breach check, four bytes for a threat-list confirmation. Never a URL or a password.</li>
+					<li>Password fields are never read. Anything sensitive WebGuard finds is never stored or sent.</li>
+					<li>History is off by default. Reset or uninstall deletes everything, because nothing is held
+						anywhere else.</li>
+				</ul>
+			</div>
+
+			<nav class="policy-toc u-mb-2" aria-label="Contents">
+				<ul>
+					<li><a href="#what-runs-where">What runs where</a></li>
+					<li><a href="#what-is-read">What is read</a></li>
+					<li><a href="#what-is-stored">What is stored</a></li>
+					<li><a href="#what-leaves-the-device">What leaves the device</a></li>
+					<li><a href="#permissions">Permissions</a></li>
+					<li><a href="#ads-rating-and-share">Ads, rating and share</a></li>
+					<li><a href="#uninstall-page">Uninstall page</a></li>
+					<li><a href="#children">Children</a></li>
+					<li><a href="#deleting-your-data">Deleting your data</a></li>
+					<li><a href="#changes">Changes</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ul>
+			</nav>
+
+			<div class="glass-card policy-card u-mb-2">
+				<h2 id="what-runs-where" class="u-gold u-mb-1 u-h-sm">What runs where</h2>
 				<p class="u-text-2 u-mb-1">
 					WebGuard is a browser extension that checks websites for signs of phishing and warns you before
 					you send sensitive information somewhere you might not intend.
 				</p>
 				<p class="u-text-2">
-					<strong>WebGuard has no servers.</strong> There is no account, no login, no analytics and no
-					telemetry. Nobody at Elevven11 Studio can see what you browse, what you check, or what WebGuard
-					finds.
+					<strong>WebGuard has no servers.</strong> Page checks, the sensitive-data scan and threat-list
+					matching all run in your browser. The only network requests are the optional online checks
+					described under <a class="u-gold" href="#what-leaves-the-device">What leaves the device</a>.
 				</p>
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebGuard reads
-				</h2>
-				<p class="u-text-2 u-mb-1">To check the page you are on, WebGuard
-					reads:</p>
+				<h2 id="what-is-read" class="u-gold u-mb-1 u-h-sm">What is read</h2>
+				<p class="u-text-2 u-mb-1">To check the page you are on, WebGuard reads:</p>
 				<ul class="policy-list">
 					<li>the page's address, from the browser rather than from the page;</li>
 					<li>the structure of its forms: whether there is a password or card field, where the form submits
@@ -308,56 +343,77 @@
 					<li>the number of cookies and local-storage entries the page can see;</li>
 					<li>the page title.</li>
 				</ul>
-				<p class="u-text-2">
+				<p class="u-text-2 u-mb-1">
 					It does not read the text of the page unless a check specifically asks for it, and no shipped
 					check currently does.
 				</p>
-			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebGuard never
-					reads</h2>
+				<h3>What WebGuard never reads</h3>
 				<ul class="policy-list">
 					<li><strong>Password fields.</strong> The input monitor skips them entirely. Their values are not
 						read, not scanned, and not counted.</li>
 					<li><strong>The contents of any field you type into</strong>, other than the paste and blur-time
 						scan described below, which is local and returns no values.</li>
 				</ul>
+
+				<h3>The sensitive-data scan</h3>
+				<p class="u-text-2 u-mb-1">
+					When you paste text into a page, or leave a field you typed into, WebGuard scans that text for
+					things shaped like credentials. This happens entirely in the page, synchronously, in a pure
+					function. The text is a local variable. The scanner returns only:
+				</p>
+				<ul class="policy-list">
+					<li>what kind of thing it recognised, as a label;</li>
+					<li>a confidence;</li>
+					<li>where in the text it was, as offsets;</li>
+					<li>a <strong>masked</strong> preview, for example <code>sk_l&hellip;********&hellip;kLmN</code>.</li>
+				</ul>
+				<p class="u-text-2 u-mb-1">
+					There is deliberately no field in the result for the matched value. Everything downstream of the
+					scanner, the warning card included, is structurally unable to display, store or transmit a secret,
+					even by accident. Nothing about the scan is stored or sent.
+				</p>
+				<p class="u-text-2">
+					One exception: choosing "Scan selection for sensitive data" from the right-click menu has to move
+					the selected text from the background service to the popup that renders the result. That text is
+					put in <code>chrome.storage.session</code>, which lives in memory and is never written to disk, is
+					read exactly once (the read deletes it), and expires after thirty seconds. No other text is ever
+					put there.
+				</p>
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebGuard stores
-				</h2>
-				<p class="u-text-2 u-mb-1">
-					On your device, in <code>chrome.storage.local</code>:
-				</p>
+				<h2 id="what-is-stored" class="u-gold u-mb-1 u-h-sm">What is stored</h2>
+				<p class="u-text-2 u-mb-1">On your device, in <code>chrome.storage.local</code>:</p>
 				<ul class="policy-list">
 					<li>your settings;</li>
 					<li>your trusted sites, as registered domains;</li>
 					<li>a short-lived cache of page verdicts, which expires after ten minutes and holds at most forty
 						entries;</li>
 					<li>a feed API key, if you entered one;</li>
+					<li>which advert comes next in the rotation, as a number;</li>
+					<li>the rating prompt's record: a count of completed checks, your answer and, after Later, the date
+						it may ask again;</li>
 					<li><strong>only if you turn history on:</strong> a list of checks, where each record holds a
 						hostname, a risk level, a score and a timestamp. Nothing else fits in the record. Pages you
 						merely visit are never recorded. History is off by default.</li>
 				</ul>
-				<p class="u-text-2">
-					And in IndexedDB: downloaded threat lists, as hash prefixes. This is public threat data and
-					contains nothing about you or where you have been.
+				<p class="u-text-2 u-mb-1">
+					In <code>chrome.storage.session</code>, which lives in memory and is cleared when the browser
+					closes: the position of the share message used last, a number from 0 to 7, so the same one is not
+					offered twice in a row, and the "Scan selection" text described above.
 				</p>
-			</div>
+				<p class="u-text-2 u-mb-1">
+					In IndexedDB: downloaded threat lists, as hash prefixes. This is public threat data and contains
+					nothing about you or where you have been.
+				</p>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebGuard never
-					stores</h2>
+				<h3>What WebGuard never stores</h3>
 				<p class="u-text-2 u-mb-1">
 					Anything sensitive it encounters while you browse: passwords, API keys, tokens, private keys, card
 					numbers, database connection strings, the contents of any field you type into, and the contents of
-					the pages you visit.
-				</p>
-				<p class="u-text-2 u-mb-1">
-					None of these is written to storage, placed in a log, included in an error message, or sent
-					anywhere.
+					the pages you visit. None of these is written to storage, placed in a log, included in an error
+					message, or sent anywhere.
 				</p>
 				<p class="u-text-2">
 					The one credential WebGuard does keep is a feed API key you deliberately typed into settings, which
@@ -366,7 +422,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Network requests</h2>
+				<h2 id="what-leaves-the-device" class="u-gold u-mb-1 u-h-sm">What leaves the device</h2>
 				<p class="u-text-2 u-mb-1">
 					<strong>Online checks are off by default.</strong> With them off, WebGuard makes no network
 					requests whatsoever, and every check runs on your device.
@@ -377,9 +433,6 @@
 				</p>
 
 				<h3>The password breach check</h3>
-				<p class="u-text-2 u-mb-1">
-					When you ask WebGuard to check a password for breaches:
-				</p>
 				<ol class="policy-steps">
 					<li>The password is hashed <strong>on your device</strong>, in the popup.</li>
 					<li>Only the <strong>first five characters</strong> of that hash are sent to
@@ -442,52 +495,15 @@
 
 				<h3>Email breach checking</h3>
 				<p class="u-text-2">
-						WebGuard does not check email addresses. Every breach directory for them requires a paid,
-						authenticated key, and an extension cannot hold one secretly. The Email check view only opens
-						haveibeenpwned.com in a new tab. No address is typed into WebGuard, read from a page or sent
-						anywhere by it.
-					</p>
-			</div>
-
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">The sensitive-data scan
-				</h2>
-				<p class="u-text-2 u-mb-1">
-					When you paste text into a page, or leave a field you typed into, WebGuard scans that text for
-					things shaped like credentials.
-				</p>
-				<p class="u-text-2 u-mb-1">
-					This happens entirely in the page, synchronously, in a pure function. The text is a local variable.
-					The scanner returns only:
-				</p>
-				<ul class="policy-list">
-					<li>what kind of thing it recognised, as a label;</li>
-					<li>a confidence;</li>
-					<li>where in the text it was, as offsets;</li>
-					<li>a <strong>masked</strong> preview, for example <code>sk_l&hellip;********&hellip;kLmN</code>.
-					</li>
-				</ul>
-				<p class="u-text-2 u-mb-1">
-					There is deliberately no field in the result for the matched value. Everything downstream of the
-					scanner, the warning card included, is structurally unable to display, store or transmit a secret,
-					even by accident.
-				</p>
-				<p class="u-text-2">
-					Nothing about the scan is stored or sent.
-				</p>
-
-				<h3>One exception, and how it is handled</h3>
-				<p class="u-text-2">
-					Choosing "Scan selection for sensitive data" from the right-click menu has to move the selected
-					text from the background service to the popup that renders the result. That text is put in
-					<code>chrome.storage.session</code>, which lives in memory and is never written to disk, is read
-					exactly once (the read deletes it), and expires after thirty seconds. Nothing else in WebGuard may
-					use that channel.
+					WebGuard does not check email addresses. Every breach directory for them requires a paid,
+					authenticated key, and an extension cannot hold one secretly. The Email check view only opens
+					haveibeenpwned.com in a new tab. No address is typed into WebGuard, read from a page or sent
+					anywhere by it.
 				</p>
 			</div>
 
 			<div class="glass-card policy-card" style="margin-bottom: 2rem; overflow-x: auto;">
-				<h2 class="u-gold u-mb-1 u-h-sm">Permissions</h2>
+				<h2 id="permissions" class="u-gold u-mb-1 u-h-sm">Permissions and why</h2>
 				<table class="data-table">
 					<thead>
 						<tr>
@@ -506,8 +522,7 @@
 						</tr>
 						<tr>
 							<td><code>tabs</code></td>
-							<td>Reading the current tab's address, which is what the URL and domain checks examine.
-							</td>
+							<td>Reading the current tab's address, which is what the URL and domain checks examine.</td>
 						</tr>
 						<tr>
 							<td><code>scripting</code></td>
@@ -541,29 +556,67 @@
 				</p>
 			</div>
 
-				<div class="glass-card policy-card u-mb-2">
-					<h2 class="u-gold u-mb-1 u-h-sm">Promotions and the uninstall page</h2>
-					<p class="u-text-2 u-mb-1">
-						WebGuard shows one house advert at the foot of the popup, labelled "Ad", for the studio's own
-						extensions and apps. The list ships inside the extension, so showing it makes no request and tells
-						nobody it was shown. The settings page lists every advert, and one switch turns them off.
-					</p>
-					<p class="u-text-2 u-mb-1">
-						Clicking an advert, the donation prompt or a link in settings opens a studio page or a Chrome Web
-						Store listing in a new tab. Links to studio pages carry <code>utm_source</code>,
-						<code>utm_medium</code>, <code>utm_campaign</code> and <code>utm_content</code> in the address, so
-						the studio can tell which extension sent a visitor. Nothing is sent from the extension: the browser
-						navigates, and the page reads its own address.
-					</p>
-					<p class="u-text-2">
-						When you uninstall WebGuard, Chrome opens the studio's support page, tagged
-						<code>utm_campaign=uninstall</code>. The extension sends nothing for this either. It only tells
-						Chrome which page to open.
-					</p>
-				</div>
+			<div class="glass-card policy-card u-mb-2">
+				<h2 id="ads-rating-and-share" class="u-gold u-mb-1 u-h-sm">Ads, rating and share</h2>
+				<p class="u-text-2 u-mb-1">
+					WebGuard shows one house advert at the foot of the popup, labelled "Ad", for the studio's own
+					extensions and apps. The list ships inside the extension, so showing it makes no request and tells
+					nobody it was shown. The settings page lists every advert, and one switch turns them off.
+				</p>
+				<p class="u-text-2 u-mb-1">
+					Four entries ask rather than sell: one invites a sponsor, one asks for support, one asks for a
+					rating and one asks you to share WebGuard.
+				</p>
+				<p class="u-text-2 u-mb-1">
+					Clicking an advert, the donation prompt or a link in settings opens a studio page or a Chrome Web
+					Store listing in a new tab. Links to studio pages carry <code>utm_source</code>,
+					<code>utm_medium</code>, <code>utm_campaign</code> and <code>utm_content</code> in the address, so
+					the studio can tell which extension sent a visitor. Nothing is sent from the extension: the browser
+					navigates, and the page reads its own address.
+				</p>
+
+				<h3>Rating</h3>
+				<p class="u-text-2 u-mb-1">
+					WebGuard keeps a count of completed checks and your answer to the rating prompt on this device, so
+					it can decide when to ask. After five completed checks the prompt shows each time you open the
+					popup until you answer, never over a page rated suspicious or high risk. Later waits 14 days and
+					five more checks. Rate and No thanks both end it, and the rating advert leaves the rotation with
+					it. The advert is also held back until five checks are done and while a Later wait runs.
+				</p>
+				<p class="u-text-2">
+					The prompt belongs to promotions, so turning promotions off stops it too. Nothing is sent: Rate
+					opens the Chrome Web Store's own reviews page, where the review is written. Resetting WebGuard
+					deletes the record.
+				</p>
+
+				<h3>Share</h3>
+				<p class="u-text-2">
+					The Share advert, the Share icon in the popup and the Share button in settings hand the Chrome Web
+					Store listing link, with a short message picked at random from a fixed list in the extension, to
+					your system's share sheet, or copy both when there is none. Nothing is sent to the studio.
+				</p>
+			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Your control</h2>
+				<h2 id="uninstall-page" class="u-gold u-mb-1 u-h-sm">Uninstall page</h2>
+				<p class="u-text-2">
+					When you uninstall WebGuard, Chrome opens the studio's
+					<a class="u-gold" href="/extensions/support/">support page</a>, tagged
+					<code>utm_campaign=uninstall</code>. The extension sends nothing for this. It only tells Chrome
+					which page to open.
+				</p>
+			</div>
+
+			<div class="glass-card policy-card u-mb-2">
+				<h2 id="children" class="u-gold u-mb-1 u-h-sm">Children</h2>
+				<p class="u-text-2">
+					WebGuard collects no personal information from anyone, children included. It has no account and
+					sends nothing to the studio, so there is nothing about a child for us to hold or delete.
+				</p>
+			</div>
+
+			<div class="glass-card policy-card u-mb-2">
+				<h2 id="deleting-your-data" class="u-gold u-mb-1 u-h-sm">Deleting your data</h2>
 				<p class="u-text-2 u-mb-1">From the settings page you can:</p>
 				<ul class="policy-list">
 					<li>turn off website warnings, sensitive-data warnings, privacy analysis, the right-click menu, and
@@ -583,7 +636,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Changes</h2>
+				<h2 id="changes" class="u-gold u-mb-1 u-h-sm">Changes</h2>
 				<p class="u-text-2">
 					Any change to this policy will accompany a version update, and any change that introduces a network
 					request or a new stored field will be called out in the extension's release notes.
@@ -591,7 +644,7 @@
 			</div>
 
 			<div class="glass-card policy-card">
-				<h2 class="u-gold u-mb-1 u-h-sm">Contact</h2>
+				<h2 id="contact" class="u-gold u-mb-1 u-h-sm">Contact</h2>
 				<p class="u-text-2 u-mb-1">
 					Questions about this policy go to
 					<a class="u-gold" href="mailto:elevven11studio@gmail.com">elevven11studio@gmail.com</a>,
@@ -607,6 +660,9 @@
 					<a class="u-gold" href="/privacy/">studio privacy policy</a> covers this
 					website and the enquiries you send through it, and each of our
 					<a class="u-gold" href="/extensions/">other extensions</a> publishes its own.
+				</p>
+				<p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1rem;">
+					See also: <a class="u-gold" href="/webguard/terms/">Terms of use</a>
 				</p>
 			</div>
 		</div>

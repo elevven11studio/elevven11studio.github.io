@@ -65,15 +65,19 @@ const PAGES = [
   ['/shopinspect/',          'monthly',  0.7],
   ['/shopinspect/try/',      'monthly',  0.6],
   ['/shopinspect/privacy/',  'yearly',   0.3],
+  ['/shopinspect/terms/',    'yearly',   0.3],
   ['/siteextract/',          'monthly',  0.7],
   ['/siteextract/try/',      'monthly',  0.6],
   ['/siteextract/privacy/',  'yearly',   0.3],
+  ['/siteextract/terms/',    'yearly',   0.3],
   ['/webguard/',             'monthly',  0.7],
   ['/webguard/try/',         'monthly',  0.6],
   ['/webguard/privacy/',     'yearly',   0.3],
+  ['/webguard/terms/',       'yearly',   0.3],
   ['/webinspect/',           'monthly',  0.7],
   ['/webinspect/try/',       'monthly',  0.6],
-  ['/webinspect/privacy/',   'yearly',   0.3]
+  ['/webinspect/privacy/',   'yearly',   0.3],
+  ['/webinspect/terms/',     'yearly',   0.3]
 ];
 
 // Every tool page comes from the registry, so a new tool is listed without

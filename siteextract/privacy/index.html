@@ -109,6 +109,10 @@
 		}
 
 		.policy-card strong { color: var(--text-primary); }
+		.policy-card { scroll-margin-top: 90px; }
+		.policy-toc { margin: 0; padding-left: 1.3rem; columns: 2 16rem; column-gap: 2rem; }
+		.policy-toc li { margin-bottom: 0.4rem; color: var(--text-secondary); font-size: 0.95rem; break-inside: avoid; }
+		.policy-toc a { color: var(--accent-gold); }
 	</style>
 
 	<script type="application/ld+json">
@@ -230,24 +234,51 @@
 
 	<section>
 		<div class="container" style="max-width: 820px;">
-			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 24 October 2026</p>
+			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 20 December 2026</p>
 
-			<div class="glass-card policy-card u-mb-2">
+			<div class="glass-card policy-card u-mb-2" id="in-short">
 				<h2 class="u-gold u-mb-1 u-h-sm">In short</h2>
 				<p class="u-text-2 u-mb-1">
-					SiteExtract is a browser extension that saves the page you are viewing as an editable starter
-					project and downloads it to your device as a ZIP.
+					SiteExtract saves the page you are viewing as an editable starter project and downloads it to
+					your device as a ZIP.
 				</p>
-				<p class="u-text-2">
-					<strong>SiteExtract has no servers.</strong> There is no account, no login, no analytics and no
-					telemetry. Nobody at Elevven11 Studio can see what you browse, what you extract, or what your
-					projects contain.
-				</p>
+				<ul class="policy-list">
+					<li><strong>No servers.</strong> No account, no login, no analytics and no telemetry. Nobody at
+						Elevven11 Studio can see what you browse, extract or keep.</li>
+					<li><strong>It runs only when you press Extract</strong>, and only on that page.</li>
+					<li><strong>It never reads 522 well-known sites</strong>, including banking, webmail and large
+						platforms.</li>
+					<li><strong>Passwords, card numbers, one-time codes and hidden field values</strong> are removed
+						before anything is saved.</li>
+					<li><strong>No history.</strong> Only your settings and a few counters stay on your device.</li>
+					<li><strong>Adverts are house adverts</strong> that ship inside the extension. Showing one sends
+						nothing.</li>
+				</ul>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">When SiteExtract runs
-				</h2>
+			<nav class="glass-card policy-card u-mb-2" aria-label="Contents">
+				<h2 class="u-gold u-mb-1 u-h-sm">Contents</h2>
+				<ol class="policy-toc">
+					<li><a href="#when-it-runs">When SiteExtract runs</a></li>
+					<li><a href="#blocked-sites">Sites it does not read</a></li>
+					<li><a href="#what-it-reads">What SiteExtract reads</a></li>
+					<li><a href="#signed-in-pages">Signed-in pages and form fields</a></li>
+					<li><a href="#network">The network</a></li>
+					<li><a href="#adverts">Adverts</a></li>
+					<li><a href="#rating-and-share">Rating and sharing</a></li>
+					<li><a href="#stored-data">What SiteExtract stores</a></li>
+					<li><a href="#project">What goes into the project</a></li>
+					<li><a href="#leaves-device">What leaves your device</a></li>
+					<li><a href="#permissions">Permissions</a></li>
+					<li><a href="#children">Children</a></li>
+					<li><a href="#deleting">Deleting your data</a></li>
+					<li><a href="#changes">Changes</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ol>
+			</nav>
+
+			<div class="glass-card policy-card u-mb-2" id="when-it-runs">
+				<h2 class="u-gold u-mb-1 u-h-sm">When SiteExtract runs</h2>
 				<p class="u-text-2 u-mb-1">
 					Only when you ask it to: when you open it from the toolbar button or the keyboard shortcut and
 					press Extract.
@@ -259,9 +290,8 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Sites it does not read
-					at all</h2>
+			<div class="glass-card policy-card u-mb-2" id="blocked-sites">
+				<h2 class="u-gold u-mb-1 u-h-sm">Sites it does not read</h2>
 				<p class="u-text-2 u-mb-1">
 					SiteExtract never reads 522 well-known sites. There is no setting to turn this off. Two reasons:
 				</p>
@@ -278,17 +308,15 @@
 					discarded without being processed.
 				</p>
 				<p class="u-text-2">
-					The list is curated and not exhaustive. There is no way to enumerate every bank in the world, and
-					the settings page says so rather than implying otherwise. Sites people deploy their own work to,
-					such as github.io, vercel.app and netlify.app, are never blocked.
+					The list is curated and not exhaustive. There is no way to list every bank in the world, and the
+					settings page says so. Sites people deploy their own work to, such as github.io, vercel.app and
+					netlify.app, are never blocked.
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What SiteExtract reads
-				</h2>
-				<p class="u-text-2 u-mb-1">When you press Extract, the page reader
-					collects:</p>
+			<div class="glass-card policy-card u-mb-2" id="what-it-reads">
+				<h2 class="u-gold u-mb-1 u-h-sm">What SiteExtract reads</h2>
+				<p class="u-text-2 u-mb-1">When you press Extract, the page reader collects:</p>
 				<ul class="policy-list">
 					<li>the page's address, its base address and its title;</li>
 					<li>in <strong>Snapshot</strong> mode, the page as it is rendered: its markup, including open and
@@ -307,29 +335,34 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Signed-in pages and form
-					fields</h2>
+			<div class="glass-card policy-card u-mb-2" id="signed-in-pages">
+				<h2 class="u-gold u-mb-1 u-h-sm">Signed-in pages and form fields</h2>
 				<p class="u-text-2 u-mb-1">
 					A snapshot saves the page as you see it. If you are signed in, the project contains what the
 					signed-in page shows you.
 				</p>
 				<p class="u-text-2 u-mb-1">
 					<strong>Password fields, and fields the page marks for card numbers or one-time codes, are never
-					written to the file.</strong> Their values are removed before the page leaves the tab.
+						written to the file, in either mode.</strong> In Snapshot mode their values are removed before
+					the page leaves the tab. In Source mode they are removed from the downloaded HTML before the
+					project is built.
 				</p>
 				<p class="u-text-2 u-mb-1">
-					<strong>Hidden form fields, and the content of meta tags named for a CSRF or other token, are also
-						removed</strong>, because they carry per-session secrets rather than page content. Text in other
-						fields is kept, because it is part of the page as shown. Clear anything you do not want saved
-						before you extract.
+					<strong>Hidden form field values, and the content of meta tags named for a CSRF or other token,
+						are also removed in both modes</strong>, because they carry per-session secrets rather than
+					page content. This covers the page's markup. In Source mode the page's scripts are saved as the
+					server sent them, so a token written inside a script stays there.
+				</p>
+				<p class="u-text-2 u-mb-1">
+					Text in other fields is kept, because it is part of the page as shown. Clear anything you do not
+					want saved before you extract.
 				</p>
 				<p class="u-text-2">
 					Everything the reader collects goes into the project on your device and nowhere else.
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
+			<div class="glass-card policy-card u-mb-2" id="network">
 				<h2 class="u-gold u-mb-1 u-h-sm">The network</h2>
 				<p class="u-text-2 u-mb-1">
 					Building a project means downloading the files the page uses. When you press Extract, the extract
@@ -340,14 +373,17 @@
 					<li>The requests go straight from your browser to the servers that host those files, as they did
 						when the page loaded. There is no SiteExtract server in between.</li>
 					<li>Cookies are sent only to the page's own site, so the files of a signed-in page load as they
-						did for you. Requests to any other domain carry no cookies. On shared hosts such as github.io, vercel.app and netlify.app, each
-							subdomain counts as its own site.</li>
-					<li>Files on the blocked sites, and on private network addresses such as your router, are never
-						requested, even when the page points at them. The check runs again if a request is
-						redirected. A page served from a private address may still use its own files.</li>
-						<li>That check reads the address, not DNS. It also refuses names that spell out an address, such
-							as <code>127.0.0.1.nip.io</code>, but a custom domain that someone has pointed at a private
-							address cannot be told apart from any other domain.</li>
+						did for you. Requests to any other domain carry no cookies. On shared hosts such as github.io,
+						vercel.app and netlify.app, each subdomain counts as its own site.</li>
+					<li>Files on the blocked sites, and on private network addresses such as your router, are not
+						requested when the page points at them. A redirected request has already reached the final
+						host by the time the check runs, because the browser does not tell an extension where a
+						redirect points beforehand. What the check stops is that response being read and saved.</li>
+					<li>A page served from a private address may use its own files, and a page on localhost may use
+						another local server, but neither may read other machines on the network.</li>
+					<li>That check reads the address, not DNS. It also refuses names that spell out an address, such
+						as <code>127.0.0.1.nip.io</code>, but a custom domain that someone has pointed at a private
+						address cannot be told apart from any other domain.</li>
 					<li>Each file is limited to 25 MB and 15 seconds, with one retry.</li>
 					<li>Nothing about the page, the project or you is uploaded. There is no endpoint to send anything
 						to.</li>
@@ -360,37 +396,77 @@
 				</p>
 			</div>
 
-				<div class="glass-card policy-card u-mb-2">
-					<h2 class="u-gold u-mb-1 u-h-sm">Adverts</h2>
-					<p class="u-text-2 u-mb-1">
-						SiteExtract carries one house advert at a time, labelled "Ad", for the studio's own work, its
-						sibling extensions and its apps. It appears:
-					</p>
-					<ul class="policy-list">
-						<li>at the foot of the popup;</li>
-						<li>on the extract tab once the ZIP is ready;</li>
-						<li>in a short section at the end of each project's <code>README.md</code>;</li>
-						<li>in a list on the Promotions tab of the settings page, so every advert in the rotation can be
-							read in advance.</li>
-					</ul>
-					<p class="u-text-2">
-						All of them come from a list that ships inside the extension. Showing one makes no request, runs no
-						third-party code and tells nobody it was shown. Clicking one opens its page in a new tab.
-						Promotions can be turned off from the cross beside the advert or from the settings page, and
-						turning them off removes all four placements.
-					</p>
-				</div>
+			<div class="glass-card policy-card u-mb-2" id="adverts">
+				<h2 class="u-gold u-mb-1 u-h-sm">Adverts</h2>
+				<p class="u-text-2 u-mb-1">
+					SiteExtract carries one house advert at a time, labelled "Ad", for the studio's own work, its
+					sibling extensions and its apps. It appears:
+				</p>
+				<ul class="policy-list">
+					<li>at the foot of the popup;</li>
+					<li>on the extract tab once the ZIP is ready;</li>
+					<li>in a short section at the end of each project's <code>README.md</code>;</li>
+					<li>in a list on the Promotions tab of the settings page, so every advert in the rotation can be
+						read in advance.</li>
+				</ul>
+				<p class="u-text-2 u-mb-1">
+					All of them come from a list that ships inside the extension. Showing one makes no request, runs
+					no third-party code and tells nobody it was shown. Clicking one opens its page in a new tab.
+				</p>
+				<p class="u-text-2 u-mb-1">Two differ:</p>
+				<ul class="policy-list">
+					<li><strong>Share</strong> copies a short message and the store listing's link, or hands them to
+						your browser's share sheet, and sends nothing to the studio. The message is picked at random
+						from a short list that ships inside the extension.</li>
+					<li><strong>Rate</strong> opens the Chrome Web Store's review page and counts as answering the
+						rating request below. It is in the rotation only while that request is due: not before five
+						finished extractions, not while Later is holding the request back, and not once you have
+						answered.</li>
+				</ul>
+				<p class="u-text-2">
+					Promotions can be turned off from the cross beside the advert or from the settings page. That
+					removes the first three placements and the rating request. The list on the Promotions tab stays,
+					so you can still read what the rotation holds.
+				</p>
+			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What SiteExtract stores
-				</h2>
+			<div class="glass-card policy-card u-mb-2" id="rating-and-share">
+				<h2 class="u-gold u-mb-1 u-h-sm">Rating and sharing</h2>
+				<p class="u-text-2 u-mb-1">
+					After you have finished five extractions, SiteExtract asks in the popup's footer whether you would
+					like to rate it. The request shows each time you open the popup until you answer.
+				</p>
+				<ul class="policy-list">
+					<li><strong>Rate</strong> opens the Chrome Web Store's own review page.</li>
+					<li><strong>Later</strong> holds the request back for two weeks, after which it returns once you
+						have finished five more extractions.</li>
+					<li><strong>No thanks</strong> stops the request for good, and takes the Rate advert out of the
+						rotation too.</li>
+				</ul>
+				<p class="u-text-2 u-mb-1">
+					A count of finished extractions, the time Later was pressed and your answer stay on your device to
+					decide when to ask, and nothing is sent. SiteExtract never asks for a star rating itself and
+					treats everyone the same. With promotions turned off, it does not ask at all.
+				</p>
+				<p class="u-text-2">
+					The share icon in the popup, and the Rate and Share buttons on the settings page, work like the
+					adverts: Rate opens the review page, and Share copies a short message and the listing's link, or
+					hands them to your browser's share sheet. Neither sends anything to the studio.
+				</p>
+			</div>
+
+			<div class="glass-card policy-card u-mb-2" id="stored-data">
+				<h2 class="u-gold u-mb-1 u-h-sm">What SiteExtract stores</h2>
 				<p class="u-text-2 u-mb-1">
 					In the extension's own <code>localStorage</code>, on your device, and nowhere else:
 				</p>
 				<ul class="policy-list">
 					<li>your extract defaults: mode, images, fonts and design tokens;</li>
 					<li>your settings: credit comment, badge, theme and promotions;</li>
-					<li>one number that rotates the house advert.</li>
+					<li>one number that rotates the house advert;</li>
+					<li>a count of finished extractions, your answer to the rating request and when Later was last
+						pressed;</li>
+					<li>the number of the Share message used last, so the same one is not offered twice running.</li>
 				</ul>
 				<p class="u-text-2 u-mb-1">
 					SiteExtract keeps <strong>no history of the sites you have extracted</strong>. There is no such
@@ -402,14 +478,14 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What goes into the
-					project</h2>
+			<div class="glass-card policy-card u-mb-2" id="project">
+				<h2 class="u-gold u-mb-1 u-h-sm">What goes into the project</h2>
 				<p class="u-text-2 u-mb-1">
 					The ZIP holds the page, its downloaded files, <code>tokens.css</code>, <code>report.json</code>
-					and <code>README.md</code>. The report and the README record every address, including the page's own, the stylesheets, the
-						iframes and any files that could not be downloaded, without its query string or fragment, which
-						can carry session tokens, along with the time of the extract.
+					and <code>README.md</code>. The report and the README record every address, including the page's
+					own, the stylesheets, the iframes and any files that could not be downloaded, along with the time
+					of the extract. Addresses are recorded without their query string or fragment, which can carry
+					session tokens.
 				</p>
 				<p class="u-text-2 u-mb-1">
 					SiteExtract can add three marks of its own, each labelled so it is easy to delete, and each
@@ -427,9 +503,8 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What leaves your device
-				</h2>
+			<div class="glass-card policy-card u-mb-2" id="leaves-device">
+				<h2 class="u-gold u-mb-1 u-h-sm">What leaves your device</h2>
 				<p class="u-text-2 u-mb-1">Nothing, unless you ask for it:</p>
 				<ul class="policy-list">
 					<li><strong>Extracting</strong> requests the page's files from the servers that host them, as
@@ -437,19 +512,18 @@
 					<li><strong>The ZIP</strong> is saved by your browser like any other download. Where it goes next
 						is up to you.</li>
 					<li><strong>Links</strong> to the studio site, the help page and the privacy policy open in a new
-							tab, with a tag naming the part of SiteExtract they came from. The tag identifies the
-							extension, not you. Links to the sibling extensions go to their Chrome Web Store listings and
-							carry no tag.</li>
-						<li><strong>Uninstalling</strong> SiteExtract makes your browser open the studio's support page
-							(<code>https://elevven11studio.github.io/extensions/support/</code>) in a new tab. The address
-							is tagged <code>utm_campaign=uninstall</code>, so the studio can count removals. SiteExtract
-							sends nothing itself, and the page is only registered once you have opened the popup.</li>
+						tab, with a tag naming the part of SiteExtract they came from. The tag identifies the
+						extension, not you. Links to the sibling extensions go to their Chrome Web Store listings and
+						carry no tag.</li>
+					<li><strong>Uninstalling</strong> SiteExtract makes your browser open the studio's
+						<a class="u-gold" href="/extensions/support/">support page</a> in a new tab. The address is
+						tagged <code>utm_campaign=uninstall</code>, so the studio can count removals. SiteExtract sends
+						nothing itself, and the page is only registered once you have opened the popup.</li>
 				</ul>
 			</div>
 
-			<div class="glass-card policy-card" style="margin-bottom: 2rem; overflow-x: auto;">
-				<h2 class="u-gold u-mb-1 u-h-sm">Permissions, and why
-				</h2>
+			<div class="glass-card policy-card" id="permissions" style="margin-bottom: 2rem; overflow-x: auto;">
+				<h2 class="u-gold u-mb-1 u-h-sm">Permissions</h2>
 				<table class="data-table">
 					<thead>
 						<tr>
@@ -480,7 +554,7 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
+			<div class="glass-card policy-card u-mb-2" id="children">
 				<h2 class="u-gold u-mb-1 u-h-sm">Children</h2>
 				<p class="u-text-2">
 					SiteExtract is a developer tool with no accounts, no content and no communication features. It
@@ -488,17 +562,17 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
+			<div class="glass-card policy-card u-mb-2" id="deleting">
 				<h2 class="u-gold u-mb-1 u-h-sm">Deleting your data</h2>
 				<p class="u-text-2">
 					Everything SiteExtract holds is in one store on your device. "Reset SiteExtract" in the settings
 					page empties it. Projects you have downloaded are ordinary files on your device and can be deleted
-					like any other. There is nothing held anywhere else, so there is nothing else to request, export
-					or delete.
+					like any other. Nothing is held anywhere else, so there is nothing else to request, export or
+					delete.
 				</p>
 			</div>
 
-			<div class="glass-card policy-card u-mb-2">
+			<div class="glass-card policy-card u-mb-2" id="changes">
 				<h2 class="u-gold u-mb-1 u-h-sm">Changes</h2>
 				<p class="u-text-2">
 					If this policy changes, the date at the top changes with it, and the change will be described in
@@ -506,7 +580,7 @@
 				</p>
 			</div>
 
-			<div class="glass-card policy-card">
+			<div class="glass-card policy-card" id="contact">
 				<h2 class="u-gold u-mb-1 u-h-sm">Contact</h2>
 				<p class="u-text-2 u-mb-1">
 					Questions about this policy go to
@@ -520,7 +594,8 @@
 				<p style="color: var(--text-muted); font-size: 0.9rem;">
 					This policy covers the SiteExtract extension only. The
 					<a class="u-gold" href="/privacy/">studio privacy policy</a> covers this
-					website and the enquiries you send through it.
+					website and the enquiries you send through it. See also the SiteExtract
+					<a class="u-gold" href="/siteextract/terms/">terms of use</a>.
 				</p>
 			</div>
 		</div>

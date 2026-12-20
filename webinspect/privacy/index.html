@@ -111,6 +111,25 @@
 		}
 
 		.policy-card strong { color: var(--text-primary); }
+
+		.policy-card h2 { scroll-margin-top: 90px; }
+
+		.policy-toc {
+			columns: 2 16rem;
+			column-gap: 2rem;
+			margin: 0;
+			padding-left: 1.3rem;
+		}
+
+		.policy-toc li {
+			margin-bottom: 0.4rem;
+			color: var(--text-muted);
+			font-size: 0.95rem;
+			break-inside: avoid;
+		}
+
+		.policy-toc a { color: var(--text-secondary); text-decoration: none; }
+		.policy-toc a:hover { color: var(--accent-gold); }
 	</style>
 
 	<script type="application/ld+json">
@@ -232,10 +251,10 @@
 
 	<section>
 		<div class="container" style="max-width: 820px;">
-			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 24 October 2026</p>
+			<p style="color: var(--text-muted); margin-bottom: 2.5rem;">Last updated: 9 December 2026 &middot; See also: <a class="u-gold" href="/webinspect/terms/">Terms of use</a></p>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">In short</h2>
+				<h2 id="in-short" class="u-gold u-mb-1 u-h-sm">In short</h2>
 				<p class="u-text-2 u-mb-1">
 					WebInspect is a browser extension that inspects the page you are looking at and reports its
 					technology, SEO, accessibility, performance, mobile readiness and technical configuration.
@@ -247,8 +266,29 @@
 				</p>
 			</div>
 
+			<nav class="glass-card policy-card u-mb-2" aria-labelledby="contents">
+				<h2 id="contents" class="u-gold u-mb-1 u-h-sm">Contents</h2>
+				<ol class="policy-toc">
+					<li><a href="#when-it-runs">When WebInspect runs</a></li>
+					<li><a href="#skipped-sites">Sites it does not read at all</a></li>
+					<li><a href="#what-it-reads">What WebInspect reads</a></li>
+					<li><a href="#never-reads">What WebInspect never reads</a></li>
+					<li><a href="#what-it-stores">What WebInspect stores</a></li>
+					<li><a href="#network">The network</a></li>
+					<li><a href="#promotions">Promotions and the uninstall page</a></li>
+					<li><a href="#rating">Asking for a rating</a></li>
+					<li><a href="#sharing">Sharing</a></li>
+					<li><a href="#what-leaves">What leaves your device</a></li>
+					<li><a href="#permissions">Permissions, and why</a></li>
+					<li><a href="#children">Children</a></li>
+					<li><a href="#deleting">Deleting your data</a></li>
+					<li><a href="#changes">Changes</a></li>
+					<li><a href="#contact">Contact</a></li>
+				</ol>
+			</nav>
+
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">When WebInspect runs</h2>
+				<h2 id="when-it-runs" class="u-gold u-mb-1 u-h-sm">When WebInspect runs</h2>
 				<p class="u-text-2 u-mb-1">
 					By default, only when you ask it to: when you click the toolbar button, use the keyboard
 					shortcut, or choose WebInspect from the right-click menu.
@@ -267,8 +307,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Sites it does not read
-					at all</h2>
+				<h2 id="skipped-sites" class="u-gold u-mb-1 u-h-sm">Sites it does not read at all</h2>
 				<p class="u-text-2 u-mb-1">
 					WebInspect skips 522 well-known sites unless you turn that off in settings. Two reasons, and the
 					second is the one that matters here:
@@ -294,8 +333,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebInspect reads
-				</h2>
+				<h2 id="what-it-reads" class="u-gold u-mb-1 u-h-sm">What WebInspect reads</h2>
 				<p class="u-text-2 u-mb-1">To inspect a page, it reads:</p>
 				<ul class="policy-list">
 					<li>the page's address, from the browser rather than from the page, and its title, language and
@@ -327,8 +365,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebInspect never
-					reads</h2>
+				<h2 id="never-reads" class="u-gold u-mb-1 u-h-sm">What WebInspect never reads</h2>
 				<ul class="policy-list">
 					<li><strong>The values of any form field.</strong> No password, no card number, no search term, no
 						message. Nothing in the codebase will accept one.</li>
@@ -339,15 +376,17 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What WebInspect stores
-				</h2>
+				<h2 id="what-it-stores" class="u-gold u-mb-1 u-h-sm">What WebInspect stores</h2>
 				<p class="u-text-2 u-mb-1">
 					On your device, in <code>chrome.storage.local</code>, and nowhere else:
 				</p>
 				<ul class="policy-list">
 					<li>your settings, including which sections run and your size thresholds;</li>
 					<li>a cache of the last few reports, keyed by page address, which expires after five minutes and
-						holds at most twelve entries.</li>
+						holds at most twelve entries;</li>
+					<li>a counter that says which advertisement comes next in the rotation;</li>
+					<li>the rating record: a count of finished inspections, your answer to the rating prompt, and the
+						date until which "Later" holds it back.</li>
 				</ul>
 				<p class="u-text-2 u-mb-1">
 					That cache is what makes reopening the popup on the same page instant. It holds counts, findings
@@ -363,7 +402,8 @@
 					An image address travels through <code>chrome.storage.session</code> when you use "Inspect this
 					image" from the right-click menu, so the popup knows which image you meant. That store lives in
 					memory for the life of the browser session, is never written to disk, and the entry is deleted the
-					moment the popup reads it.
+					moment the popup reads it. The same store holds the number of the share message last offered, so
+					the same one is not offered twice in a row. It holds nothing else about sharing.
 				</p>
 				<p class="u-text-2">
 					"Open printable report" hands the report to its tab the same way. The tab deletes the entry as
@@ -372,7 +412,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">The network</h2>
+				<h2 id="network" class="u-gold u-mb-1 u-h-sm">The network</h2>
 				<p class="u-text-2 u-mb-1">
 					One feature uses the network: the <strong>link checker</strong>.
 				</p>
@@ -390,12 +430,15 @@
 			</div>
 
 				<div class="glass-card policy-card u-mb-2">
-					<h2 class="u-gold u-mb-1 u-h-sm">Promotions and the uninstall page</h2>
+					<h2 id="promotions" class="u-gold u-mb-1 u-h-sm">Promotions and the uninstall page</h2>
 					<p class="u-text-2 u-mb-1">
 						WebInspect shows one advertisement, labelled "Ad", at the foot of the popup. It rotates through a
 						list stored inside the extension, so nothing is fetched to show it. Each entry links to a studio
 						page or to the Chrome Web Store listing of another Elevven11 extension, and opens only when you
-						click it. Links to studio pages carry the extension's name in the address
+						click it. Four entries ask instead of sell: one invites a sponsor, one asks for support, one
+						opens this extension's reviews page, and one shares the listing link (see
+						<a class="u-gold" href="#sharing">Sharing</a>). The reviews entry joins the rotation only once
+						the rating prompt is due, and leaves it for good when you answer. Links to studio pages carry the extension's name in the address
 						(<code>utm_source=webinspect</code>) so the site can tell which extension sent a visitor. You can
 						turn promotions off in settings, where the full list is shown on the Promotions tab.
 					</p>
@@ -407,14 +450,62 @@
 				</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">What leaves your device
-				</h2>
+				<h2 id="rating" class="u-gold u-mb-1 u-h-sm">Asking for a rating</h2>
+				<p class="u-text-2 u-mb-1">
+					After five finished inspections, the popup shows a request to rate WebInspect in place of the
+					advertisement. It shows each time the popup opens until you answer. "Rate" opens the Chrome Web
+					Store's own reviews page, "Later" waits 14 days and five more inspections, and "No thanks" ends it
+					for good. Reopening the popup on a page whose report is still cached does not count as an
+					inspection.
+				</p>
+				<p class="u-text-2">
+					The reviews advertisement follows the same rule: it is left out until the fifth inspection, while
+					"Later" is waiting, and for good once you answer. A count of finished inspections and your answer
+					are kept on this device to decide when to ask, and nothing is sent anywhere. The count holds no
+					addresses or results. The Rate button in settings opens the same reviews page.
+				</p>
+			</div>
+
+			<div class="glass-card policy-card u-mb-2">
+				<h2 id="sharing" class="u-gold u-mb-1 u-h-sm">Sharing</h2>
+				<p class="u-text-2 u-mb-1">
+					<strong>WebInspect itself.</strong> The share icon in the popup, the Share advertisement and the
+					Share buttons in settings pass a short message and the listing link to your browser's share sheet,
+					or copy both where there is no sheet. The message is picked at random from a fixed list built into
+					the extension. If it cannot be copied, the popup opens the listing and settings show the link in a
+					field to copy by hand.
+				</p>
+				<p class="u-text-2 u-mb-1">
+					<strong>A report.</strong> The Export view has a Share card. You choose how many findings go out,
+					then how:
+				</p>
+				<ul class="policy-list">
+					<li><strong>Share</strong> passes the report's short text (the score, the lowest areas and the
+						findings you chose) and the listing link to the share sheet, or copies them.</li>
+					<li><strong>Email</strong> opens a draft in your own mail app, addressed to nobody, with the same
+						text, or the full summary when every finding is chosen, and the listing link. A report too long
+						for a draft is copied instead, and the popup says so.</li>
+					<li><strong>Image</strong> and <strong>Slides</strong> are drawn in the popup from the report and
+						handed to the share sheet as PNG files, or saved to your downloads where the browser cannot
+						share files. <strong>Download</strong> saves the image as a PNG. The images carry the name
+						WebInspect in the corner.</li>
+				</ul>
+				<p class="u-text-2">
+					The text, images and drafts go only where you send them. WebInspect sends nothing to the studio
+					and does not learn that you shared, or where.
+				</p>
+			</div>
+
+			<div class="glass-card policy-card u-mb-2">
+				<h2 id="what-leaves" class="u-gold u-mb-1 u-h-sm">What leaves your device</h2>
 				<p class="u-text-2 u-mb-1">Nothing, unless you ask for it:</p>
 				<ul class="policy-list">
 					<li><strong>Export, copy and the printable report</strong> build a file, a clipboard entry or a
 						page in your browser. Where it goes next is up to you.</li>
 					<li><strong>Link checking</strong> sends requests to the sites a page links to, as described
 						above.</li>
+					<li><strong>Sharing</strong> hands text, images or a mail draft to the share sheet, clipboard,
+						downloads folder or mail app you pick, as described above.</li>
 				</ul>
 				<p class="u-text-2">
 					Report exports contain the scores, the findings, the evidence behind them, the technologies
@@ -423,8 +514,7 @@
 			</div>
 
 			<div class="glass-card policy-card" style="margin-bottom: 2rem; overflow-x: auto;">
-				<h2 class="u-gold u-mb-1 u-h-sm">Permissions, and why
-				</h2>
+				<h2 id="permissions" class="u-gold u-mb-1 u-h-sm">Permissions, and why</h2>
 				<table class="data-table">
 					<thead>
 						<tr>
@@ -460,7 +550,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Children</h2>
+				<h2 id="children" class="u-gold u-mb-1 u-h-sm">Children</h2>
 				<p class="u-text-2">
 					WebInspect is a developer tool with no accounts, no content and no communication features. It
 					collects nothing from anyone, of any age.
@@ -468,7 +558,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Deleting your data</h2>
+				<h2 id="deleting" class="u-gold u-mb-1 u-h-sm">Deleting your data</h2>
 				<p class="u-text-2">
 					Everything WebInspect holds is in one store on your device. "Reset WebInspect" in the settings
 					page empties it. There is nothing held anywhere else, so there is nothing else to request, export
@@ -477,7 +567,7 @@
 			</div>
 
 			<div class="glass-card policy-card u-mb-2">
-				<h2 class="u-gold u-mb-1 u-h-sm">Changes</h2>
+				<h2 id="changes" class="u-gold u-mb-1 u-h-sm">Changes</h2>
 				<p class="u-text-2">
 					If this policy changes, the date at the top changes with it, and the change will be described in
 					the extension's release notes.
@@ -485,7 +575,7 @@
 			</div>
 
 			<div class="glass-card policy-card">
-				<h2 class="u-gold u-mb-1 u-h-sm">Contact</h2>
+				<h2 id="contact" class="u-gold u-mb-1 u-h-sm">Contact</h2>
 				<p class="u-text-2 u-mb-1">
 					Questions about this policy go to
 					<a class="u-gold" href="mailto:elevven11studio@gmail.com">elevven11studio@gmail.com</a>,
