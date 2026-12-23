@@ -17,7 +17,8 @@
 .s-card { padding: 0; overflow: hidden; }
 .s-card img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
 .s-card .s-in { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.1rem 1.3rem 1.3rem; flex: 1; }
-.s-card p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.s-card .s-in p { flex: none; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.s-card .s-in > :last-child:not(p) { margin-top: auto; }
 .s-soon:hover { transform: none; box-shadow: none; border-color: var(--hairline); }
 .s-soon img { filter: grayscale(0.7) brightness(0.75); }
 .s-soon.s-ongoing img { filter: none; }
