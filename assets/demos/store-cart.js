@@ -46,7 +46,7 @@
 		font: 700 .95rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,.25); }
 	.sc-fab b { background: var(--bg); color: var(--text); border-radius: 999px; min-width: 1.5rem; padding: .2rem .45rem; font-size: .8rem; }
 	.sc-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .2s; }
-	.sc-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 1001; background: var(--bg); color: var(--text);
+	.sc-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 1001; text-align: left; background: var(--bg); color: var(--text);
 		display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s ease;
 		font-family: system-ui, sans-serif; }
 	.sc-open .sc-scrim { opacity: 1; pointer-events: auto; }
@@ -66,6 +66,7 @@
 	.sc-form label { font-size: .8rem; color: var(--muted); display: grid; gap: .25rem; }
 	.sc-form input, .sc-form select, .sc-form textarea { font: inherit; font-size: .92rem; padding: .6rem .7rem; border-radius: 8px;
 		border: 1px solid rgba(127,127,127,.35); background: rgba(127,127,127,.08); color: inherit; }
+	.sc-form select { color: var(--text); }
 	.sc-form option { color: #111; }
 	.sc-foot { padding: 1rem 1.25rem 1.25rem; border-top: 1px solid rgba(127,127,127,.25); }
 	.sc-row { display: flex; justify-content: space-between; font-size: .92rem; color: var(--muted); margin-bottom: .3rem; }
@@ -219,7 +220,8 @@
     if (F.delivery) F.delivery.innerHTML = deliveryOptions();
     render();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+  // Escape on an open delivery list closes the list, not the cart.
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && e.target.nodeName !== 'OPTION') setOpen(false); });
 
   render();
 })();
