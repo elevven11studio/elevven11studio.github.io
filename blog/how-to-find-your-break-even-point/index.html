@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -166,7 +166,7 @@
 				<p>You round up because you cannot sell part of a unit. If the answer is 333.3, you need 334 sales.</p>
 				<h2 id="worked-example-a-small-bakery">Worked example: a small bakery</h2>
 				<p>A bakery sells loaves of bread. Its monthly fixed costs are:</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Cost</th><th>Per month</th></tr></thead><tbody><tr><td>Rent</td><td>NGN 60,000</td></tr><tr><td>Staff</td><td>NGN 100,000</td></tr><tr><td>Power and other running costs</td><td>NGN 40,000</td></tr><tr><td><strong>Total fixed costs</strong></td><td><strong>NGN 200,000</strong></td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Cost, Per month"><table><thead><tr><th>Cost</th><th>Per month</th></tr></thead><tbody><tr><td>Rent</td><td>NGN 60,000</td></tr><tr><td>Staff</td><td>NGN 100,000</td></tr><tr><td>Power and other running costs</td><td>NGN 40,000</td></tr><tr><td><strong>Total fixed costs</strong></td><td><strong>NGN 200,000</strong></td></tr></tbody></table></div>
 				<p>Each loaf costs NGN 700 in flour, sugar, yeast and wrapping, and sells for NGN 1,200.</p>
 				<ol><li>Profit per loaf is 1,200 minus 700, which is <strong>NGN 500</strong>.</li><li>Break-even units are 200,000 / 500, which is <strong>400 loaves</strong>.</li><li>Break-even revenue is 400 x 1,200, which is <strong>NGN 480,000</strong>.</li></ol>
 				<p>So the bakery must sell 400 loaves a month just to cover its costs. Over 30 days that is 13.3 a day, so 14 loaves a day to be safe. Loaf number 401 is the first one that makes a profit.</p>
@@ -178,7 +178,7 @@
 				<p>That is 20 loaves a day. Now the owner can ask a useful question: can we really sell 20 a day?</p>
 				<h2 id="what-changes-the-number">What changes the number</h2>
 				<p>Small changes to price or cost move the break-even point a lot.</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Change</th><th>Profit per loaf</th><th>Break-even</th></tr></thead><tbody><tr><td>No change</td><td>NGN 500</td><td>400 loaves</td></tr><tr><td>Price up to NGN 1,300</td><td>NGN 600</td><td>334 loaves</td></tr><tr><td>Flour pushes cost to NGN 800</td><td>NGN 400</td><td>500 loaves</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Change, Profit per loaf, Break-even"><table><thead><tr><th>Change</th><th>Profit per loaf</th><th>Break-even</th></tr></thead><tbody><tr><td>No change</td><td>NGN 500</td><td>400 loaves</td></tr><tr><td>Price up to NGN 1,300</td><td>NGN 600</td><td>334 loaves</td></tr><tr><td>Flour pushes cost to NGN 800</td><td>NGN 400</td><td>500 loaves</td></tr></tbody></table></div>
 				<p>A NGN 100 rise in the cost of each loaf means 100 more loaves a month just to stand still. That is why it pays to recheck the numbers whenever suppliers raise prices. At NGN 1,300, the calculation is 200,000 / 600, which is 333.3, rounded up to 334.</p>
 				<h2 id="when-there-is-no-break-even-point">When there is no break-even point</h2>
 				<p>If the selling price is not higher than the variable cost, every sale loses money. Selling more only makes the loss bigger, so there is no break-even point at all. The fix is a higher price or a lower unit cost, not more sales. Our guide to <a href="/blog/profit-margin-vs-markup/">profit margin vs markup</a> helps with setting that price.</p>

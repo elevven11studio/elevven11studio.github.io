@@ -21,6 +21,7 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/online-store-3-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/demos/art/skincare.svg');
 			--bg: #101412;
 			--text: #ecefe9;
 			--muted: #9aa59c;
@@ -28,13 +29,11 @@
 			--on-accent: #101412;
 			--card: #171d1a;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
 		.serif { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -48,101 +47,78 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero { padding: 6rem 0 5rem; border-bottom: 1px solid rgba(236,239,233,.08);
-			background: radial-gradient(ellipse at 80% 30%, rgba(185,211,168,.18), transparent 55%); }
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 5px; font-size: 0.75rem; margin-bottom: 1.5rem; }
-		h1 { font-size: 4rem; line-height: 1.05; margin-bottom: 1.25rem; max-width: 640px; }
-		h1 i { color: var(--accent); }
-		.tagline { color: var(--muted); font-size: 1.05rem; max-width: 460px; margin-bottom: 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.2rem; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; font-weight: 700; }
-		.btn:hover { background: var(--accent); color: var(--on-accent); }
-
-		section { padding: 4.5rem 0; }
-		.section-title { font-family: Georgia, serif; font-weight: 400; font-size: 2.2rem; margin-bottom: 1.75rem; text-align: center; }
-
 		.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.75rem; margin-bottom: 2.5rem; }
 		.filters button { background: none; border: 0; border-bottom: 1px solid transparent; color: var(--muted); padding: .3rem 0; font: 600 .78rem inherit; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
 		.filters button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
-
 		.shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: rgba(236,239,233,.08); border: 1px solid rgba(236,239,233,.08); }
 		.product { background: var(--bg); padding: 1.5rem; display: flex; flex-direction: column; gap: .55rem; }
 		.pic { aspect-ratio: 1; margin-bottom: .6rem; display: grid; place-items: center; background: var(--card); }
 		.pic::after { content: ''; width: 26%; height: 58%; border-radius: 10px 10px 6px 6px; background: var(--c, #b9d3a8); box-shadow: inset 0 18px 0 rgba(0,0,0,.25); }
 		.pic.jar::after { width: 42%; height: 30%; border-radius: 8px; }
 		.tag { color: var(--accent); font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; }
-		.product h3 { font-family: Georgia, serif; font-weight: 400; font-size: 1.3rem; }
+		.product h3 { font-size: 1.3rem; }
 		.product p { color: var(--muted); font-size: .88rem; }
 		.price { font-weight: 600; }
 		.variant { font: inherit; font-size: .85rem; padding: .45rem .55rem; border: 1px solid rgba(236,239,233,.18); background: var(--card); color: var(--text); }
 		.add { margin-top: auto; border: 1px solid var(--accent); background: none; color: var(--accent); padding: .7rem; font: 700 .75rem inherit; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; }
 		.add:hover { background: var(--accent); color: var(--on-accent); }
 		.add:disabled { border-color: rgba(236,239,233,.15); color: var(--muted); background: none; cursor: not-allowed; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.75rem; }
-
 		footer { padding: 2.5rem 0 5rem; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(236,239,233,0.08); }
 		footer a { color: var(--accent); }
-
-		@media (max-width: 900px) { .shop { grid-template-columns: repeat(2, 1fr); } }
+		@media (max-width: 900px) {
+			.shop { grid-template-columns: repeat(2, 1fr); }
+		}
 		@media (max-width: 700px) {
-			h1 { font-size: 2.6rem; }
-			header.hero { padding: 4rem 0 3.5rem; }
 			.shop { grid-template-columns: 1fr; }
 			.filters { gap: 1.1rem; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/swiss.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Store">Get a store like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Glow Theory</div>
+				<div class="nav-links"><a href="#shop">Shop</a><a href="#build-your-routine">Routine</a><a href="#why-it-works">Why it works</a><a href="#from-customers">Reviews</a></div>
+				<button class="top-cart" type="button" data-open-cart>View cart</button>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Skincare for melanin-rich skin</div>
-			<h1 class="serif">Less routine. <i>More glow.</i></h1>
+			<h1>Less routine. <i>More glow.</i></h1>
 			<p class="tagline" data-intl="Small-batch serums and creams, formulated in Dubai for heat, humidity and hyperpigmentation.">Small-batch serums and creams, formulated in Kano for heat, harmattan and hyperpigmentation.</p>
 			<a class="btn" href="#shop">Shop the range</a>
 		</div>
 	</header>
 
-	<section id="shop">
+	<main>
+	<section class="s-tool" id="build-your-routine">
+		<div class="wrap">
+			<h2 class="section-title">Build your routine</h2>
+			<div class="t-panel" data-tool="ask"><div class="t-ask"><div class="t-qs"><button type="button" aria-pressed="true" data-a="Vitamin C Serum, then Invisible SPF 50" data-n="Serum in the morning, sunscreen on top, every day."><span>Dark spots</span></button><button type="button" aria-pressed="false" data-a="Niacinamide 10%, then Aloe Gel Moisturiser" data-n="Morning and night, on clean skin."><span>Oily and breaking out</span></button><button type="button" aria-pressed="false" data-a="Whipped Shea Cream" data-n="At night, while your skin is still damp."><span>Dry and flaky</span></button><button type="button" aria-pressed="false" data-a="Glow Starter Set" data-n="Three steps, in order, on the box."><span>I am starting from zero</span></button></div><div class="t-ans" aria-live="polite"><strong>Vitamin C Serum, then Invisible SPF 50</strong><p>Serum in the morning, sunscreen on top, every day.</p></div></div></div>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="shop">
 		<div class="wrap">
 			<h2 class="section-title">The range</h2>
 			<div class="filters">
@@ -151,8 +127,8 @@
 				<button type="button" data-filter="moisturisers" aria-pressed="false">Moisturisers</button>
 				<button type="button" data-filter="sets" aria-pressed="false">Sets</button>
 			</div>
-			<div class="shop">
-				<article class="product" data-id="vitc" data-name="Vitamin C Serum" data-price="14000" data-price-intl="34" data-cat="serums">
+			<div class="shop cards">
+				<article class="product card" data-id="vitc" data-name="Vitamin C Serum" data-price="14000" data-price-intl="34" data-cat="serums">
 					<div class="pic" style="--c:#e8b04b"></div>
 					<span class="tag">Brightening</span>
 					<h3>Vitamin C Serum</h3>
@@ -161,7 +137,7 @@
 					<select class="variant" aria-label="Size"><option>30ml</option><option>50ml</option></select>
 					<button class="add" type="button">Add to bag</button>
 				</article>
-				<article class="product" data-id="niacin" data-name="Niacinamide 10% Serum" data-price="11500" data-price-intl="28" data-cat="serums">
+				<article class="product card" data-id="niacin" data-name="Niacinamide 10% Serum" data-price="11500" data-price-intl="28" data-cat="serums">
 					<div class="pic" style="--c:#b9d3a8"></div>
 					<span class="tag">Oil control</span>
 					<h3>Niacinamide 10%</h3>
@@ -169,7 +145,7 @@
 					<span class="price" data-intl="$28">₦11,500</span>
 					<button class="add" type="button">Add to bag</button>
 				</article>
-				<article class="product" data-id="shea" data-name="Whipped Shea Cream" data-price="9000" data-price-intl="24" data-cat="moisturisers">
+				<article class="product card" data-id="shea" data-name="Whipped Shea Cream" data-price="9000" data-price-intl="24" data-cat="moisturisers">
 					<div class="pic jar" style="--c:#efe2cf"></div>
 					<span class="tag">Barrier repair</span>
 					<h3>Whipped Shea Cream</h3>
@@ -177,7 +153,7 @@
 					<span class="price" data-intl="$24">₦9,000</span>
 					<button class="add" type="button">Add to bag</button>
 				</article>
-				<article class="product" data-id="gel" data-name="Aloe Gel Moisturiser" data-price="8000" data-price-intl="22" data-cat="moisturisers" data-soldout>
+				<article class="product card" data-id="gel" data-name="Aloe Gel Moisturiser" data-price="8000" data-price-intl="22" data-cat="moisturisers" data-soldout>
 					<div class="pic jar" style="--c:#8fc7b1"></div>
 					<span class="tag">Lightweight</span>
 					<h3>Aloe Gel Moisturiser</h3>
@@ -185,7 +161,7 @@
 					<span class="price" data-intl="$22">₦8,000</span>
 					<button class="add" type="button">Add to bag</button>
 				</article>
-				<article class="product" data-id="spf" data-name="Invisible SPF 50" data-price="12500" data-price-intl="30" data-cat="moisturisers">
+				<article class="product card" data-id="spf" data-name="Invisible SPF 50" data-price="12500" data-price-intl="30" data-cat="moisturisers">
 					<div class="pic" style="--c:#f2c6b4"></div>
 					<span class="tag">No white cast</span>
 					<h3>Invisible SPF 50</h3>
@@ -193,7 +169,7 @@
 					<span class="price" data-intl="$30">₦12,500</span>
 					<button class="add" type="button">Add to bag</button>
 				</article>
-				<article class="product" data-id="set" data-name="Glow Starter Set" data-price="30000" data-price-intl="76" data-cat="sets">
+				<article class="product card" data-id="set" data-name="Glow Starter Set" data-price="30000" data-price-intl="76" data-cat="sets">
 					<div class="pic jar" style="--c:#b9d3a8"></div>
 					<span class="tag" data-intl="Save $12">Save ₦5,000</span>
 					<h3>Glow Starter Set</h3>
@@ -205,20 +181,20 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section id="why-it-works" class="s-cards">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Why it works</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<h3>Made for our climate</h3>
 					<p data-intl="Tested through Dubai summers and Singapore humidity, not a lab in Europe.">Tested through Kano harmattan and the hot months before the rains, not a lab in Europe.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<h3>Small batches</h3>
 					<p>Mixed every two weeks, so nothing sits on a shelf for months.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<h3>Free skin check</h3>
 					<p>Send a photo with your order and we suggest a routine.</p>
 				</div>
@@ -226,7 +202,14 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-steps" id="morning-in-ninety-seconds">
+		<div class="wrap">
+			<h2 class="section-title">Morning, in ninety seconds</h2>
+			<ol class="t-steps"><li><h3>Cleanse</h3><p>Lukewarm water, no scrubbing.</p></li><li><h3>Treat</h3><p>Two drops of serum, pressed in.</p></li><li><h3>Protect</h3><p>Two fingers of SPF. Yes, on cloudy days too.</p></li></ol>
+		</div>
+	</section>
+
+	<section id="from-customers" class="s-quote beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">From customers</h2>
@@ -245,28 +228,28 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-				<div class="e11-faq-item">
-					<h3>How much is delivery?</h3>
+				<details class="e11-faq-item" open>
+				<summary class="q"><h3>How much is delivery?</h3></summary>
 					<p data-intl="$6 within Dubai, $10 to the other emirates. Most orders arrive in 1 to 3 days.">₦2,000 within Kano, ₦4,000 to other states. Most orders arrive in 1 to 3 days.</p>
-				</div>
-				<div class="e11-faq-item">
-					<h3>Is it safe during pregnancy?</h3>
+				</details>
+				<details class="e11-faq-item">
+				<summary class="q"><h3>Is it safe during pregnancy?</h3></summary>
 					<p>The shea cream and SPF are. Ask us before using the serums.</p>
-				</div>
-				<div class="e11-faq-item">
-					<h3>How do I pay?</h3>
+				</details>
+				<details class="e11-faq-item">
+				<summary class="q"><h3>How do I pay?</h3></summary>
 					<p>Transfer or card link, sent on WhatsApp once we confirm your order.</p>
-				</div>
+				</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Not sure where to start?</h2>
 			<p>Tell us your skin concern and we will build a routine. Pickup at Nassarawa GRA, Kano.</p>
@@ -274,10 +257,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Glow Theory. Fictional brand for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Glow Theory</p>
+				<div><h2>Find us</h2><address><span data-intl="Al Quoz, Dubai">Nassarawa GRA, Kano</span></address></div>
+				<div><h2>Hours</h2><ul><li>Orders, any time</li><li>Pickup, Mon to Sat</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#shop">Shop</a></li><li><a href="#build-your-routine">Routine</a></li><li><a href="#why-it-works">Why it works</a></li><li><a href="#from-customers">Reviews</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Glow Theory. Fictional brand for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -303,6 +293,8 @@
 	</script>
 	<script src="/assets/demos/store-cart.js"></script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

@@ -93,7 +93,7 @@
     }).join('');
 
     sheet.innerHTML =
-      '<div class="inv-top"><div><h3>INVOICE</h3>' +
+      '<div class="inv-top"><div><h2>INVOICE</h2>' +
       (d.fromName ? '<div class="inv-name">' + esc(d.fromName) + '</div>' : '') +
       (d.fromDetails ? '<div class="inv-text">' + esc(d.fromDetails) + '</div>' : '') + '</div>' +
       '<div class="inv-meta">' +

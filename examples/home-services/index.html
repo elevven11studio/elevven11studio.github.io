@@ -21,17 +21,16 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/home-services-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/demos/art/plumbing.svg');
 			--bg: #fbfaf5;
 			--text: #16140f;
 			--muted: #5f5a4d;
 			--accent: #f5b301;
-			--on-accent: #16140f;
+			--ink: #886301;
+			--on-accent: #121214;
 			--card: #fff;
-			--hero: #16140f;
-			--hero-text: #fbfaf5;
 			--accent2: #f5b301;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -51,18 +50,13 @@
 		body { background: var(--bg); color: var(--text); line-height: 1.6; }
 		nav.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; gap: 1rem; }
 		.brand { font-size: 1.35rem; font-weight: 800; }
-		.brand span { color: var(--accent); }
+		.brand span { color: var(--ink); }
 		.nav-links { display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
 		.nav-links a { text-decoration: none; }
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; }
-		.btn { display: inline-block; padding: .9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
-		.btn-ghost { background: none; color: var(--text); border: 1px solid currentColor; }
-		.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 		.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 760px; margin: 0 auto; }
 		.chips span { border: 1px solid rgba(127,127,127,.3); padding: .45rem 1rem; font-size: .9rem; }
-		.meta { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
-		.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+		.meta { color: var(--ink); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
+		.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); margin-bottom: .5rem; }
 		.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 		.tile { aspect-ratio: 4/3; position: relative; overflow: hidden; }
 		.tile span { position: absolute; left: .75rem; bottom: .75rem; background: var(--bg); color: var(--text); font-size: .8rem; font-weight: 700; padding: .3rem .7rem; }
@@ -73,10 +67,8 @@
 		.wa-form option { color: #111; }
 		.wa-form .btn { background: #25d366; color: #0b1f12; }
 		.form-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .8rem; }
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(127,127,127,0.18); }
-		footer a { color: var(--accent); }
+		footer a { color: var(--ink); }
 		@media (max-width: 800px) {
 			.nav-links { display: none; }
 			.tiles { grid-template-columns: 1fr 1fr; }
@@ -85,140 +77,91 @@
 			.wa-form { grid-template-columns: 1fr; }
 			.tiles { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--on-accent);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 800px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-
 		body { font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
-		.top-wrap { background: var(--hero); color: var(--hero-text); }
-		.top-wrap .nav-links { color: inherit; opacity: .8; }
-		.top-wrap .brand span { color: var(--accent2); }
-		header.hero { text-align: center; padding: 3.5rem 0 6rem; position: relative; overflow: hidden; }
-		header.hero::before, header.hero::after { content: ''; position: absolute; border-radius: 50%; }
-		header.hero::before { width: 240px; height: 240px; left: -70px; bottom: -90px; background: var(--accent); }
-		header.hero::after { width: 150px; height: 150px; right: 7%; top: -40px; background: var(--accent2); }
-		header.hero .inner { position: relative; z-index: 1; }
-		.eyebrow { display: inline-block; background: var(--accent2); color: #1b1b1b; font-weight: 800; font-size: .8rem; padding: .35rem .9rem; border-radius: 999px; transform: rotate(-2deg); margin-bottom: 1.25rem; }
-		h1 { font-size: 3.3rem; line-height: 1.05; font-weight: 900; margin-bottom: 1rem; }
-		.tagline { opacity: .85; font-size: 1.1rem; max-width: 540px; margin: 0 auto 2rem; }
-		.hero-actions { justify-content: center; }
-		.btn { border-radius: 14px; box-shadow: 0 5px 0 rgba(0,0,0,.25); font-weight: 800; }
-		.btn-ghost { color: inherit; box-shadow: none; }
-		.hero-art, .hero-badge { display: none; }
-		.section-title { font-weight: 900; }
-		.e11-x-card { border: 2px solid var(--text); border-radius: 20px; box-shadow: 6px 6px 0 var(--text); }
 		.chips span { border: 2px solid var(--text); border-radius: 12px; font-weight: 700; background: var(--card); }
 		.tile { border: 2px solid var(--text); border-radius: 18px; }
 		.wa-form input, .wa-form select, .wa-form textarea { border: 2px solid rgba(0,0,0,.2); border-radius: 12px; }
-		@media (max-width: 700px) { h1 { font-size: 2.4rem; } header.hero { padding: 2.5rem 0 4.5rem; } }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/brutal.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800;900&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
-	</div>
+	</aside>
 
-	<div class="top-wrap">
+	<div class="topbar">
 		<div class="wrap">
-		<nav class="top">
-			<div class="brand">Fix<span>Right</span></div>
-			<div class="nav-links"><a href="#services">Services</a><a href="#areas">Areas</a><a href="#quote">Get a quote</a></div>
-		</nav>
-		<header class="hero">
-			<div class="inner">
-				<div class="eyebrow">Same-day call-outs</div>
-				<h1>Leaks, faults and fittings. Fixed right.</h1>
-				<p class="tagline" data-intl="Licensed plumbers and electricians across Melbourne. Upfront prices, no surprises.">Licensed plumbers and electricians across Lagos. Upfront prices, no surprises.</p>
-				<div class="hero-actions"><a class="btn" href="#quote">Get a quote</a><a class="btn btn-ghost demo-cta" href="#">Call now</a></div>
-			</div>
-			<div class="hero-art" style="background: " aria-hidden="true"><span class="hero-badge"></span></div>
-		</header>
+			<nav class="top" aria-label="Main">
+				<div class="brand">Fix<span>Right</span></div>
+				<div class="nav-links"><a href="#services">Services</a><a href="#what-will-it-cost">Prices</a><a href="#areas">Areas</a><a href="#quote">Get a quote</a></div>
+				<span class="open-now" data-open="0-6 7-21"></span>
+			</nav>
 		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow">Same-day call-outs</div>
+			<h1>Leaks, faults and fittings. Fixed right.</h1>
+			<p class="tagline" data-intl="Licensed plumbers and electricians across Melbourne. Upfront prices, no surprises.">Licensed plumbers and electricians across Lagos. Upfront prices, no surprises.</p>
+			<div class="hero-actions"><a class="btn" href="#quote">Get a quote</a><a class="btn btn-ghost demo-cta" href="#">Call now</a></div>
+		</div>
+	</header>
 
-	<section class="e11-x" id="services">
+	<main>
+	<section class="s-tool" id="what-will-it-cost">
+		<div class="wrap">
+			<h2 class="section-title">What will it cost?</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello FixRight. What will it cost?" data-usd=1><div class="t-calc"><div class="t-body"><fieldset><legend>The job</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Leak or blockage" data-p="15000" data-u="120" checked /><span>Leak or blockage</span><b><span data-intl="$120">₦15,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Water heater" data-p="20000" data-u="150" /><span>Water heater</span><b><span data-intl="$150">₦20,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Faulty wiring" data-p="18000" data-u="130" /><span>Faulty wiring</span><b><span data-intl="$130">₦18,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Lights and fans" data-p="8000" data-u="60" /><span>Lights and fans</span><b><span data-intl="$60">₦8,000</span></b></label></div></fieldset><div><span class="t-lab" id="q-how-many">How many?</span><div class="t-qty"><button type="button" value="-1" aria-label="Less">&minus;</button><input type="number" data-mult aria-labelledby="q-how-many" min="1" max="8" value="1" inputmode="numeric" /><button type="button" value="1" aria-label="More">+</button></div></div><fieldset><legend>Extras</legend><div class="t-opts"><label class="t-opt"><input type="checkbox" data-add="Nights, weekends or holidays" data-p="10000" data-u="75" /><span>Nights, weekends or holidays</span><b>+<span data-intl="$75">₦10,000</span></b></label></div></fieldset></div><div class="t-side"><div><p>Your estimate</p><output aria-live="polite" tabindex="-1">&nbsp;</output></div><button class="btn" type="submit">Book this job</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="services">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">What we fix</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<span class="tag">Plumbing</span>
 					<h3>Leaks and blockages</h3>
 					<p>Burst pipes, dripping taps and blocked drains.</p>
 					<span class="meta" data-intl="From $120">From ₦15,000</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Plumbing</span>
 					<h3>Water heaters</h3>
 					<p>Installation, repair and descaling.</p>
 					<span class="meta" data-intl="From $150">From ₦20,000</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Electrical</span>
 					<h3>Faults and wiring</h3>
 					<p>Tripping breakers, dead sockets and rewiring.</p>
 					<span class="meta" data-intl="From $130">From ₦18,000</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Electrical</span>
 					<h3>Inverters and solar</h3>
 					<p>Sizing, installation and battery checks.</p>
 					<span class="meta">Free site visit</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Fittings</span>
 					<h3>Lights and fans</h3>
 					<p>Chandeliers, ceiling fans and outdoor lights.</p>
 					<span class="meta" data-intl="From $60">From ₦8,000</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Emergency</span>
 					<h3>After-hours call-out</h3>
 					<p>Nights, weekends and public holidays.</p>
@@ -228,22 +171,22 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-cards">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">How it works</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">1</div>
 					<h3>Tell us the problem</h3>
 					<p>Send a photo or short video on WhatsApp.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">2</div>
 					<h3>Get a fixed price</h3>
 					<p>We quote before anyone picks up a tool.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">3</div>
 					<h3>Fixed and guaranteed</h3>
 					<p>Every job comes with a 90-day guarantee.</p>
@@ -252,15 +195,14 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="areas">
+	<section class="s-part p-checks" id="before-we-knock">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Areas we cover</h2>
-			<div class="chips"><span data-intl="Fitzroy">Ikeja</span><span data-intl="Carlton">Surulere</span><span data-intl="Richmond">Yaba</span><span data-intl="St Kilda">Gbagada</span><span data-intl="Brunswick">Magodo</span><span data-intl="Footscray">Lekki</span><span data-intl="Box Hill">Ajah</span><span data-intl="Melbourne CBD">Victoria Island</span></div>
+			<h2 class="section-title">Before we knock</h2>
+			<ul class="t-checks"><li>Licensed and insured</li><li>Photo and name sent ahead</li><li>Price agreed first</li><li>90-day guarantee</li></ul>
 		</div>
 	</section>
 
-	<section class="e11-x" id="quote">
+	<section class="s-form beside" id="quote">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Get a quote</h2>
@@ -276,24 +218,32 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-				<div class="e11-faq-item">
-					<h3>Do you charge for the visit?</h3>
+				<details class="e11-faq-item" open>
+				<summary class="q"><h3>Do you charge for the visit?</h3></summary>
 					<p data-intl="A $49 call-out fee, taken off the bill if you go ahead.">A ₦5,000 call-out fee, taken off the bill if you go ahead.</p>
-				</div>
-				<div class="e11-faq-item">
-					<h3>Do you supply parts?</h3>
+				</details>
+				<details class="e11-faq-item">
+				<summary class="q"><h3>Do you supply parts?</h3></summary>
 					<p>Yes, at market price with receipts. Or use your own.</p>
-				</div>
+				</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section class="s-text beside" id="areas">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Areas we cover</h2>
+			<div class="chips"><span data-intl="Fitzroy">Ikeja</span><span data-intl="Carlton">Surulere</span><span data-intl="Richmond">Yaba</span><span data-intl="St Kilda">Gbagada</span><span data-intl="Brunswick">Magodo</span><span data-intl="Footscray">Lekki</span><span data-intl="Box Hill">Ajah</span><span data-intl="Melbourne CBD">Victoria Island</span></div>
+		</div>
+	</section>
+
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Water everywhere right now?</h2>
 			<p>Turn off the main valve, then call us.</p>
@@ -301,10 +251,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 FixRight Plumbing &amp; Electrical. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Fix<span>Right</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Richmond, Melbourne">Ikeja, Lagos</span></address></div>
+				<div><h2>Hours</h2><ul><li>Every day, 7am to 9pm</li><li>Emergencies, any hour</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#services">Services</a></li><li><a href="#what-will-it-cost">Prices</a></li><li><a href="#areas">Areas</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 FixRight Plumbing &amp; Electrical. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -329,6 +286,8 @@
 		});
 	</script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

@@ -12,7 +12,73 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactFab();
   initFaqAccordions();
   initCopyButtons();
+  initHolidayTheme();
+  initReveal();
+  initSamePageLinks();
 });
+
+/**
+ * Fades blocks in as they scroll into view. Only blocks that start below the
+ * fold are hidden, and only from here, so nothing is invisible without JS and
+ * nothing already on screen flickers. Played with the Web Animations API so the
+ * cards' own hover transitions are left alone.
+ */
+function initReveal() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const blocks = document.querySelectorAll('.section-tag, .section-title, .section-subtitle, .glass-card, '
+    + '.t-card, .example-card, .more-ext-card, .step-item, .faq-item, .badge-strip, .slider');
+
+  const observer = new IntersectionObserver((entries) => {
+    // Blocks arriving together, such as a row of cards, follow one another.
+    entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+      observer.unobserve(entry.target);
+      entry.target.classList.remove('reveal');
+      entry.target.animate(
+        [{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 500, delay: Math.min(i, 5) * 60, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)', fill: 'backwards' }
+      );
+    });
+  }, { rootMargin: '0px 0px -6% 0px' });
+
+  // Measure everything first, then hide, so the browser lays out only once.
+  const below = Array.from(blocks).filter((el) => el.getBoundingClientRect().top > innerHeight);
+  below.forEach((el) => {
+    if (el.parentElement.closest('.reveal')) return; // its parent brings it in
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+}
+
+/**
+ * A link to the page you are already on scrolls to the top. Reloading it would
+ * replay the entrance animations and clear a half-filled form.
+ */
+function initSamePageLinks() {
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    const link = e.target.closest('a[href]');
+    if (!link || link.target || link.hasAttribute('download') || link.getAttribute('href').includes('#')) return;
+    if (link.href !== location.href.split('#')[0]) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0 }); // smooth or instant, as the stylesheet sets
+  });
+}
+
+/**
+ * Christmas and New Year decorations, by the visitor's own date: 1 December to
+ * 6 January. ?holiday=christmas|newyear previews them, ?holiday=off hides them.
+ */
+function initHolidayTheme() {
+  const now = new Date();
+  const inSeason = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
+  const preview = new URLSearchParams(location.search).get('holiday');
+  if (preview ? !['christmas', 'newyear'].includes(preview) : !inSeason) return;
+
+  const script = document.createElement('script');
+  script.src = '/assets/holiday.js';
+  document.head.appendChild(script);
+}
 
 const WHATSAPP_NUMBER = '2349120925909';
 
@@ -123,32 +189,39 @@ function initNavbar() {
   }
 
   if (hamburger && navLinks) {
-    hamburger.addEventListener('click', (e) => {
-      e.preventDefault();
-      navLinks.classList.toggle('active');
-      hamburger.classList.toggle('active');
+    const spans = hamburger.querySelectorAll('span');
 
-      const spans = hamburger.querySelectorAll('span');
-      if (hamburger.classList.contains('active')) {
-        spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
-        spans[1].style.opacity = '0';
-        spans[2].style.transform = 'rotate(-45deg) translate(6px, -6px)';
-      } else {
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
-      }
+    const setMenu = (open) => {
+      navLinks.classList.toggle('active', open);
+      hamburger.classList.toggle('active', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      spans[0].style.transform = open ? 'rotate(45deg) translate(5px, 5px)' : 'none';
+      spans[1].style.opacity = open ? '0' : '1';
+      spans[2].style.transform = open ? 'rotate(-45deg) translate(6px, -6px)' : 'none';
+    };
+
+    hamburger.addEventListener('click', (e) => {
+      const open = !navLinks.classList.contains('active');
+      setMenu(open);
+      // The links come before the button in the page, so a keyboard user
+      // (detail is 0 for Enter and Space) is taken to the first one.
+      if (open && e.detail === 0) navLinks.querySelector('a').focus();
     });
 
     navLinks.addEventListener('click', (e) => {
-      if (e.target.tagName === 'A') {
-        navLinks.classList.remove('active');
-        hamburger.classList.remove('active');
-        const spans = hamburger.querySelectorAll('span');
-        spans[0].style.transform = 'none';
-        spans[1].style.opacity = '1';
-        spans[2].style.transform = 'none';
+      if (e.target.tagName === 'A') setMenu(false);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('active')) {
+        setMenu(false);
+        hamburger.focus();
       }
+    });
+
+    // The open menu covers the page, so close it when focus moves past it.
+    header.addEventListener('focusout', (e) => {
+      if (e.relatedTarget && !header.contains(e.relatedTarget)) setMenu(false);
     });
   }
 
@@ -197,6 +270,8 @@ function initContactFab() {
 
   const fab = document.createElement('div');
   fab.className = 'fab';
+  fab.setAttribute('role', 'region');
+  fab.setAttribute('aria-label', 'Quick contact');
   fab.innerHTML = `
     <div class="fab-menu">
       <a class="fab-action fab-action-whatsapp" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}"

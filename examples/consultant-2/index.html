@@ -23,17 +23,18 @@
 		:root {
 			--bg: #fef9f6;
 			--text: #2e2622;
-			--muted: #7a6f66;
+			--muted: #70665e;
 			--accent: #ec6a5e;
-			--accent2: #2dd4bf;
+			--ink: #c92717;
+			--accent2: #187468;
 			--card: #ffffff;
+			--on-accent: #121214;
+			--photo: url('/assets/images/consultant-2.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -46,198 +47,89 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5.5rem 0 4rem; text-align: center; color: #fff;
-			background:
-				linear-gradient(160deg, rgba(236,106,94,.84), rgba(35,22,20,.62)),
-				url('/assets/images/consultant-2.webp') center/cover no-repeat;
-		}
-		.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; opacity: 0.9; }
-		h1 { font-size: 2.85rem; margin-bottom: 1rem; }
-		.tagline { font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem; opacity: 0.92; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 30px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #fff; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; text-align: center; }
-
 		.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.service-card { background: var(--card); border-radius: 16px; padding: 1.75rem; text-align: center; box-shadow: 0 4px 16px rgba(236,106,94,0.08); }
 		.service-card .icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-		.service-card h4 { color: var(--accent2); margin-bottom: 0.5rem; }
+		.service-card h3 { color: var(--accent2); margin-bottom: 0.5rem; }
 		.service-card p { color: var(--muted); font-size: 0.9rem; }
-
 		.testimonial { text-align: center; background: #fff0ee; border-radius: 16px; padding: 2.5rem; }
 		.testimonial blockquote { font-size: 1.15rem; font-style: italic; max-width: 560px; margin: 0 auto 1rem; }
 		.testimonial cite { color: var(--muted); font-style: normal; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(0,0,0,0.06); }
-		footer a { color: var(--accent); }
-
+		footer a { color: var(--ink); }
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.services-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/soft.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Nunito:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Nunito:wght@400;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Adaeze Nwankwo</div>
+				<div class="nav-links"><a href="#coaching-areas">Coaching</a><a href="#coaching-packages">Packages</a><a href="#how-sessions-run">How it runs</a><a href="#about-adaeze">About</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Career Coach · Enugu</div>
-			<h1>Adaeze Nwankwo</h1>
-			<p class="tagline">I help ambitious professionals get unstuck: clearer direction, stronger
-				interviews, and offers that match your worth.</p>
-			<a href="#" class="btn btn-primary demo-cta">Book a Discovery Call</a>
+			<h1>You are not stuck. You are one plan away.</h1>
+			<p class="tagline">Career coaching for professionals who want clearer direction, stronger interviews and better offers.</p>
+			<a href="#contact" class="btn btn-primary">Book a Discovery Call</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="where-are-you-right-now">
+		<div class="wrap">
+			<h2 class="section-title">Where are you right now?</h2>
+			<div class="t-panel" data-tool="ask"><div class="t-ask"><div class="t-qs"><button type="button" aria-pressed="true" data-a="Career reset" data-n="Six sessions over three months."><span>I hate my job but do not know what is next</span></button><button type="button" aria-pressed="false" data-a="Interview sprint" data-n="Three mock interviews with written feedback."><span>I get interviews but no offers</span></button><button type="button" aria-pressed="false" data-a="CV and LinkedIn rewrite" data-n="Ready in five working days."><span>Nobody replies to my applications</span></button><button type="button" aria-pressed="false" data-a="Offer review" data-n="One session before you sign."><span>I have an offer and it feels low</span></button></div><div class="t-ans" aria-live="polite"><strong>Career reset</strong><p>Six sessions over three months.</p></div></div></div>
+		</div>
+	</section>
+
+
+	<section id="coaching-areas" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">Coaching Areas</h2>
-			<div class="services-grid">
-				<div class="service-card">
+			<div class="services-grid cards">
+				<div class="service-card card">
 					<div class="icon">🧭</div>
-					<h4>Career Direction</h4>
+					<h3 class="h-small">Career Direction</h3>
 					<p>Get clarity on what you actually want next.</p>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">🎯</div>
-					<h4>Interview Prep</h4>
+					<h3 class="h-small">Interview Prep</h3>
 					<p>Practice and feedback that actually builds confidence.</p>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">💰</div>
-					<h4>Salary Negotiation</h4>
+					<h3 class="h-small">Salary Negotiation</h3>
 					<p>Ask for what you're worth, and get it more often.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section>
-		<div class="wrap">
-			<div class="testimonial">
-				<blockquote>"Adaeze helped me negotiate a 30% raise. I would've never asked without her
-					coaching."</blockquote>
-				<cite>A client, marketing professional</cite>
-			</div>
-		</div>
-	</section>
-
-
-
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Coaching packages</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Interview sprint</span>
-						<span class="e11-sched-note">3 mock interviews with written feedback</span>
-					</div>
-					<div class="e11-sched-value">₦150,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">CV and LinkedIn rewrite</span>
-						<span class="e11-sched-note">Ready in 5 working days</span>
-					</div>
-					<div class="e11-sched-value">₦85,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Career reset</span>
-						<span class="e11-sched-note">6 sessions over 3 months</span>
-					</div>
-					<div class="e11-sched-value">₦420,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Offer review</span>
-						<span class="e11-sched-note">One session, before you reply to an offer</span>
-					</div>
-					<div class="e11-sched-value">₦60,000</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section id="how-sessions-run" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">How sessions run</h2>
@@ -250,28 +142,83 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-case s-inv" id="about-adaeze">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Common questions</h2>
-			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>Do you coach people outside Nigeria?</h3>
-				<p>Yes. Sessions are online, and overseas clients can pay by card in their own currency.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Can my employer pay?</h3>
-				<p>Yes. I can invoice your company directly against a training or development budget.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>What if I don&#39;t know what I want next?</h3>
-				<p>Start with Career reset. We settle direction before any CV or interview work.</p>
-			</div>
+			<h2 class="section-title">About Adaeze</h2>
+			<p class="t-sub">Career coach, Enugu</p>
+			<div class="t-case"><div><h3>Before coaching</h3><p>Eleven years in hiring, on the side of the table you are nervous about.</p></div><div><h3>How I work</h3><p>Direct feedback, real practice, and homework you can finish in an evening.</p></div><div><h3>Who it suits</h3><p>People three to fifteen years into work who want a change they can plan for.</p></div></div>
+		</div>
+	</section>
+
+	<section class="s-quote beside">
+		<div class="wrap">
+			<div class="testimonial">
+				<blockquote>"Adaeze helped me negotiate a 30% raise. I would've never asked without her
+					coaching."</blockquote>
+				<cite>A client, marketing professional</cite>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="coaching-packages" class="s-rows beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Coaching packages</h2>
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Interview sprint</span>
+						<span class="e11-sched-note">3 mock interviews with written feedback</span>
+					</div>
+					<div class="e11-sched-value">₦150,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">CV and LinkedIn rewrite</span>
+						<span class="e11-sched-note">Ready in 5 working days</span>
+					</div>
+					<div class="e11-sched-value">₦85,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Career reset</span>
+						<span class="e11-sched-note">6 sessions over 3 months</span>
+					</div>
+					<div class="e11-sched-value">₦420,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Offer review</span>
+						<span class="e11-sched-note">One session, before you reply to an offer</span>
+					</div>
+					<div class="e11-sched-value">₦60,000</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-faq beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Common questions</h2>
+			<div class="e11-faq">
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>Do you coach people outside Nigeria?</h3></summary>
+				<p>Yes. Sessions are online, and overseas clients can pay by card in their own currency.</p>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Can my employer pay?</h3></summary>
+				<p>Yes. I can invoice your company directly against a training or development budget.</p>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>What if I don&#39;t know what I want next?</h3></summary>
+				<p>Start with Career reset. We settle direction before any CV or interview work.</p>
+			</details>
+			</div>
+		</div>
+	</section>
+
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Ready for a Change?</h2>
 			<p>Book a free 20-minute discovery call.</p>
@@ -279,10 +226,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Adaeze Nwankwo Coaching. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Adaeze Nwankwo</p>
+				<div><h2>Find us</h2><address>Enugu, and online</address></div>
+				<div><h2>Hours</h2><ul><li>Sessions, Tue to Sat</li><li>Evenings available</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#coaching-areas">Coaching</a></li><li><a href="#coaching-packages">Packages</a></li><li><a href="#how-sessions-run">How it runs</a></li><li><a href="#about-adaeze">About</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Adaeze Nwankwo Coaching. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -294,6 +248,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

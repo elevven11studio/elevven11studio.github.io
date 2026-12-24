@@ -21,19 +21,18 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/online-store-2-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/images/restaurant-2.webp');
 			--bg: #fff4f6;
 			--text: #3b1f1a;
-			--muted: #8a5f58;
-			--accent: #e8467c;
+			--muted: #855c55;
+			--accent: #c61852;
 			--on-accent: #fff;
 			--card: #fff;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 1050px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -47,25 +46,9 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero { background: var(--text); color: #fff4f6; text-align: center; padding: 5rem 0 6.5rem; position: relative; overflow: hidden; }
-		header.hero::before, header.hero::after { content: ''; position: absolute; border-radius: 50%; background: var(--accent); opacity: .9; }
-		header.hero::before { width: 220px; height: 220px; left: -60px; bottom: -80px; }
-		header.hero::after { width: 140px; height: 140px; right: 8%; top: -50px; background: #ffc857; }
-		.hero .wrap { position: relative; z-index: 1; }
-		.badge { display: inline-block; background: #ffc857; color: var(--text); font-weight: 800; font-size: .8rem; padding: .35rem .9rem; border-radius: 999px; transform: rotate(-3deg); margin-bottom: 1.25rem; }
-		h1 { font-size: 3.4rem; line-height: 1.05; margin-bottom: 1rem; font-weight: 900; }
-		h1 em { font-style: normal; color: var(--accent); }
-		.tagline { color: #f3c9d2; font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.95rem 2.1rem; background: var(--accent); color: var(--on-accent); font-weight: 800; text-decoration: none; border-radius: 16px; box-shadow: 0 5px 0 #a8204f; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2.1rem; font-weight: 900; margin-bottom: 1.5rem; text-align: center; }
-
 		.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: .6rem; margin-bottom: 2rem; }
 		.filters button { border: 2px solid var(--text); background: var(--card); color: var(--text); border-radius: 14px; padding: .45rem 1.1rem; font: 800 .9rem inherit; cursor: pointer; }
 		.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
-
 		.shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.product { background: var(--card); border: 2px solid var(--text); border-radius: 22px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 6px 6px 0 var(--text); }
 		.pic { aspect-ratio: 16/11; position: relative; display: grid; place-items: center; }
@@ -83,73 +66,56 @@
 		.variant { font: inherit; font-size: .88rem; padding: .45rem .6rem; border-radius: 10px; border: 2px solid rgba(59,31,26,.2); background: var(--bg); color: var(--text); }
 		.add { margin-top: auto; border: 0; border-radius: 14px; padding: .7rem; background: var(--accent); color: #fff; font: 800 .92rem inherit; cursor: pointer; }
 		.add:disabled { background: rgba(59,31,26,.15); color: var(--muted); cursor: not-allowed; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.75rem; }
-
 		footer { padding: 2.5rem 0 5rem; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 2px dashed rgba(59,31,26,0.15); }
 		footer a { color: var(--accent); }
-
-		@media (max-width: 900px) { .shop { grid-template-columns: repeat(2, 1fr); } }
+		@media (max-width: 900px) {
+			.shop { grid-template-columns: repeat(2, 1fr); }
+		}
 		@media (max-width: 700px) {
-			h1 { font-size: 2.4rem; }
-			header.hero { padding: 3.5rem 0 4.5rem; }
 			.shop { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/retro.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Work+Sans:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Work+Sans:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Store">Get a store like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Crumb <em>&amp;</em> Co.</div>
+				<div class="nav-links"><a href="#menu">Menu</a><a href="#pickup-delivery">Delivery</a><a href="#custom-cakes">Custom cakes</a><a href="#what-is-in-it">Allergens</a></div>
+				<button class="top-cart" type="button" data-open-cart>View cart</button>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<span class="badge">Baked fresh every morning</span>
-			<h1>Crumb <em>&amp;</em> Co.</h1>
+			<h1>Cake for breakfast is allowed.</h1>
 			<p class="tagline" data-intl="Cakes, pastries and party bites from our Leslieville kitchen. Order by 6pm for tomorrow.">Cakes, pastries and small chops from our Zoo Road kitchen in Kano. Order by 6pm for tomorrow.</p>
 			<a class="btn" href="#menu">Start your order</a>
 		</div>
 	</header>
 
-	<section id="menu">
+	<main>
+	<div class="t-strip"><ul><li>Baked from 4am daily</li><li>Order by 6pm for tomorrow</li><li>Eggless on request</li></ul></div>
+
+
+	<section class="s-cards" id="menu">
 		<div class="wrap">
 			<h2 class="section-title">Today's menu</h2>
 			<div class="filters">
@@ -158,9 +124,9 @@
 				<button type="button" data-filter="pastries" aria-pressed="false">Pastries</button>
 				<button type="button" data-filter="chops" aria-pressed="false">Small chops</button>
 			</div>
-			<div class="shop">
-				<article class="product" data-id="choc" data-name="Chocolate Fudge Cake" data-price="15000" data-price-intl="38" data-cat="cakes">
-					<div class="pic p1"></div>
+			<div class="shop cards">
+				<article class="product card" data-id="choc" data-name="Chocolate Fudge Cake" data-price="15000" data-price-intl="38" data-cat="cakes">
+					<div class="pic p1 has-art" style="--art: url('/assets/demos/art/items/cake.svg')"></div>
 					<div class="info">
 						<h3>Chocolate Fudge Cake</h3>
 						<p>Three layers, ganache, sprinkles on request.</p>
@@ -169,8 +135,8 @@
 						<button class="add" type="button">Add to order</button>
 					</div>
 				</article>
-				<article class="product" data-id="puff" data-name="Puff-Puff (30 pcs)" data-price="3000" data-price-intl="9" data-cat="chops">
-					<div class="pic p2"></div>
+				<article class="product card" data-id="puff" data-name="Puff-Puff (30 pcs)" data-price="3000" data-price-intl="9" data-cat="chops">
+					<div class="pic p2 has-art" style="--art: url('/assets/demos/art/items/puff.svg')"></div>
 					<div class="info">
 						<h3>Puff-Puff (30 pcs)</h3>
 						<p>Soft, golden, dusted with sugar if you like.</p>
@@ -178,8 +144,8 @@
 						<button class="add" type="button">Add to order</button>
 					</div>
 				</article>
-				<article class="product" data-id="velvet" data-name="Red Velvet Cupcakes (6)" data-price="6500" data-price-intl="18" data-cat="cakes">
-					<div class="pic p3"></div>
+				<article class="product card" data-id="velvet" data-name="Red Velvet Cupcakes (6)" data-price="6500" data-price-intl="18" data-cat="cakes">
+					<div class="pic p3 has-art" style="--art: url('/assets/demos/art/items/cupcake.svg')"></div>
 					<div class="info">
 						<h3>Red Velvet Cupcakes (6)</h3>
 						<p>Cream cheese frosting, boxed for gifting.</p>
@@ -187,8 +153,8 @@
 						<button class="add" type="button">Add to order</button>
 					</div>
 				</article>
-				<article class="product" data-id="meatpie" data-name="Meat Pies (6)" data-price="4800" data-price-intl="14" data-cat="pastries">
-					<div class="pic p4"></div>
+				<article class="product card" data-id="meatpie" data-name="Meat Pies (6)" data-price="4800" data-price-intl="14" data-cat="pastries">
+					<div class="pic p4 has-art" style="--art: url('/assets/demos/art/items/meatpie.svg')"></div>
 					<div class="info">
 						<h3>Meat Pies (6)</h3>
 						<p>Buttery crust, minced beef and potato.</p>
@@ -196,8 +162,8 @@
 						<button class="add" type="button">Add to order</button>
 					</div>
 				</article>
-				<article class="product" data-id="samosa" data-name="Samosa &amp; Spring Roll Tray" data-price="9000" data-price-intl="28" data-cat="chops">
-					<div class="pic p5"></div>
+				<article class="product card" data-id="samosa" data-name="Samosa &amp; Spring Roll Tray" data-price="9000" data-price-intl="28" data-cat="chops">
+					<div class="pic p5 has-art" style="--art: url('/assets/demos/art/items/samosa.svg')"></div>
 					<div class="info">
 						<h3>Samosa &amp; Spring Roll Tray</h3>
 						<p>40 pieces with sweet chilli dip. Feeds 10.</p>
@@ -205,8 +171,8 @@
 						<button class="add" type="button">Add to order</button>
 					</div>
 				</article>
-				<article class="product" data-id="croissant" data-name="Butter Croissants (4)" data-price="5200" data-price-intl="16" data-cat="pastries" data-soldout>
-					<div class="pic p6"></div>
+				<article class="product card" data-id="croissant" data-name="Butter Croissants (4)" data-price="5200" data-price-intl="16" data-cat="pastries" data-soldout>
+					<div class="pic p6 has-art" style="--art: url('/assets/demos/art/items/croissant.svg')"></div>
 					<div class="info">
 						<h3>Butter Croissants (4)</h3>
 						<p>Back on Saturday.</p>
@@ -218,7 +184,44 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section id="pickup-delivery" class="s-rows beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Pickup &amp; delivery</h2>
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label" data-intl="Pickup in Leslieville">Pickup on Zoo Road</span>
+						<span class="e11-sched-note">Ready from 10am</span>
+					</div>
+					<div class="e11-sched-value">Free</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label" data-intl="Downtown Toronto delivery">Central Kano delivery</span>
+						<span class="e11-sched-note" data-intl="Yorkville, The Annex, Liberty Village, Kensington">Nassarawa GRA, Sabon Gari, Bompai, Tarauni</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$6">₦2,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label" data-intl="Greater Toronto delivery">Outer Kano delivery</span>
+						<span class="e11-sched-note" data-intl="Mississauga, Markham, Vaughan">Hotoro, Kumbotso, Ungogo</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$10">₦3,500</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-part p-table beside" id="what-is-in-it">
+		<div class="wrap">
+			<h2 class="section-title">What is in it</h2>
+			<div class="t-scroll" tabindex="0" role="region" aria-label="What is in it"><table class="t-table"><thead><tr><td></td><th scope="col">Eggs</th><th scope="col">Nuts</th><th scope="col">Dairy</th></tr></thead><tbody><tr><th scope="row">Fudge cake</th><td>Yes</td><td>No</td><td>Yes</td></tr><tr><th scope="row">Puff-puff</th><td>No</td><td>No</td><td>No</td></tr><tr><th scope="row">Red velvet</th><td>Yes</td><td>No</td><td>Yes</td></tr><tr><th scope="row">Meat pies</th><td>Yes</td><td>No</td><td>Yes</td></tr><tr><th scope="row">Croissants</th><td>Yes</td><td>No</td><td>Yes</td></tr></tbody></table></div>
+		</div>
+	</section>
+
+	<section id="custom-cakes" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Custom cakes</h2>
@@ -231,37 +234,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Pickup &amp; delivery</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label" data-intl="Pickup in Leslieville">Pickup on Zoo Road</span>
-						<span class="e11-sched-note">Ready from 10am</span>
-					</div>
-					<div class="e11-sched-value">Free</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label" data-intl="Downtown Toronto delivery">Central Kano delivery</span>
-						<span class="e11-sched-note" data-intl="Yorkville, The Annex, Liberty Village, Kensington">Nassarawa GRA, Sabon Gari, Bompai, Tarauni</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$6">₦2,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label" data-intl="Greater Toronto delivery">Outer Kano delivery</span>
-						<span class="e11-sched-note" data-intl="Mississauga, Markham, Vaughan">Hotoro, Kumbotso, Ungogo</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$10">₦3,500</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -282,7 +255,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Planning a party?</h2>
 			<p>Trays for 50 guests and above get a custom quote. Book early for Sallah, Christmas and wedding season.</p>
@@ -290,10 +263,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Crumb &amp; Co. Fictional brand for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Crumb <em>&amp;</em> Co.</p>
+				<div><h2>Find us</h2><address><span data-intl="Leslieville, Toronto">Zoo Road, Kano</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 8am to 7pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#menu">Menu</a></li><li><a href="#pickup-delivery">Delivery</a></li><li><a href="#custom-cakes">Custom cakes</a></li><li><a href="#what-is-in-it">Allergens</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Crumb &amp; Co. Fictional brand for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -323,6 +303,8 @@
 	</script>
 	<script src="/assets/demos/store-cart.js"></script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

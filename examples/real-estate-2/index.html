@@ -25,13 +25,13 @@
 			--text: #f5f2ec;
 			--muted: #9a938a;
 			--accent: #d4af37;
+			--on-accent: #121214;
+			--photo: url('/assets/images/real-estate-2.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -44,142 +44,91 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 6.5rem 0 4rem; text-align: center;
-			background:
-				linear-gradient(180deg, rgba(10,10,10,.55), rgba(10,10,10,.96) 90%),
-				url('/assets/images/real-estate-2.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 4px; font-size: 0.75rem; margin-bottom: 1.5rem; font-family: 'Segoe UI', sans-serif; font-weight: 700; }
-		h1 { font-size: 3rem; margin-bottom: 1rem; font-weight: 400; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 auto; font-style: italic; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; color: var(--accent); font-style: italic; }
-
 		.listings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 		.listing-card { border: 1px solid rgba(212,175,55,0.2); }
 		.listing-thumb { aspect-ratio: 16/9; }
 		.t1 { background: linear-gradient(160deg, #2a2418, #0a0806); }
 		.t2 { background: linear-gradient(160deg, #241c14, #0a0806); }
 		.listing-body { padding: 1.5rem; }
-		.listing-body h4 { margin-bottom: 0.4rem; font-size: 1.15rem; }
+		.listing-body h3 { margin-bottom: 0.4rem; font-size: 1.15rem; }
 		.listing-body p { color: var(--muted); font-size: 0.95rem; margin-bottom: 0.6rem; font-family: 'Segoe UI', sans-serif; }
 		.listing-body .price { color: var(--accent); font-family: 'Segoe UI', sans-serif; font-weight: 700; }
-
-		.about { text-align: center; }
-		.about p { color: var(--muted); max-width: 600px; margin: 0 auto; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; font-family: 'Segoe UI', sans-serif; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border: 1px solid var(--accent); color: var(--accent); text-decoration: none; font-family: 'Segoe UI', sans-serif; font-weight: 700; letter-spacing: 1px; font-size: 0.85rem; text-transform: uppercase; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(212,175,55,0.1); font-family: 'Segoe UI', sans-serif; }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.25rem; }
 			.listings-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/luxe.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand"><span data-intl="Sarah Mitchell Properties">Halima Yusuf Properties</span></div>
+				<div class="nav-links"><a href="#current-collection">Collection</a><a href="#off-market-homes">Off-market</a><a href="#how-an-introduction-works">How we work</a><a href="#contact">Contact</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Luxury Property Advisory</div>
-			<h1><span data-intl="Sarah Mitchell Properties">Halima Yusuf Properties</span></h1>
+			<h1>The finest homes are rarely advertised.</h1>
 			<p class="tagline">Curated homes for discerning buyers in
 				<span data-intl="Scottsdale and the Sonoran Desert">Abuja's most sought-after districts</span>.</p>
+			<a href="#tell-us-your-brief" class="btn">Request an introduction</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="tell-us-your-brief">
+		<div class="wrap">
+			<h2 class="section-title">Tell us your brief</h2>
+			<form class="t-panel" data-tool="book" data-intro="Hello Halima Yusuf Properties. Tell us your brief"><div class="t-body t-fields"><label><span class="t-lab">I am</span><select name="i-am"><option>Buying</option><option>Selling</option><option>Leasing</option></select></label><label><span class="t-lab" data-intl="Area">District</span><select name="district"><option data-intl="Paradise Valley">Maitama</option><option data-intl="Troon">Asokoro</option><option data-intl="Cave Creek">Guzape</option><option>Open to advice</option></select></label><label><span class="t-lab">Bedrooms</span><select name="bedrooms"><option>4 or more</option><option>5 or more</option><option>6 or more</option></select></label><label><span class="t-lab">Name</span><input type="text" name="name" /></label><div class="t-send"><button class="btn" type="submit">Request an introduction</button><span class="t-err" role="status"></span></div></div></form>
+		</div>
+	</section>
+
+
+	<section class="s-text beside about">
+		<div class="wrap">
+			<h2 class="section-title">Discretion & Expertise</h2>
+			<p>We work with a select portfolio of properties and buyers, offering the discretion and market
+				knowledge that high-value transactions require.</p>
+		</div>
+	</section>
+
+	<section id="current-collection" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">Current Collection</h2>
-			<div class="listings-grid">
-				<div class="listing-card">
-					<div class="listing-thumb t1"></div>
+			<div class="listings-grid cards">
+				<div class="listing-card card">
+					<div class="listing-thumb t1 has-photo" style="--tile: url('/assets/images/real-estate-2.webp')"></div>
 					<div class="listing-body">
-						<h4><span data-intl="Desert Modern Estate">Maitama Villa</span></h4>
+						<h3 class="h-small"><span data-intl="Desert Modern Estate">Maitama Villa</span></h3>
 						<p><span data-intl="6 bed &#183; 7 bath &#183; 6,200 sqft">6 bed &#183; 7 bath &#183; private garden</span></p>
 						<div class="price"><span data-intl="$2,850,000">₦950,000,000</span></div>
 					</div>
 				</div>
-				<div class="listing-card">
-					<div class="listing-thumb t2"></div>
+				<div class="listing-card card">
+					<div class="listing-thumb t2 has-photo" style="--tile: url('/assets/images/real-estate.webp')"></div>
 					<div class="listing-body">
-						<h4><span data-intl="Hillside Retreat">Asokoro Residence</span></h4>
+						<h3 class="h-small"><span data-intl="Hillside Retreat">Asokoro Residence</span></h3>
 						<p><span data-intl="5 bed &#183; 5 bath &#183; pool">5 bed &#183; 5 bath &#183; pool</span></p>
 						<div class="price"><span data-intl="$1,975,000">₦620,000,000</span></div>
 					</div>
@@ -188,43 +137,41 @@
 		</div>
 	</section>
 
-	<section class="about">
+	<section class="s-part p-steps" id="how-an-introduction-works">
 		<div class="wrap">
-			<h2 class="section-title">Discretion & Expertise</h2>
-			<p>We work with a select portfolio of properties and buyers, offering the discretion and market
-				knowledge that high-value transactions require.</p>
+			<h2 class="section-title">How an introduction works</h2>
+			<ol class="t-steps"><li><h3>A private meeting</h3><p>At our office or by video, under NDA.</p></li><li><h3>A short list</h3><p>Three homes at most, chosen for you.</p></li><li><h3>Accompanied viewings</h3><p>Arranged around you and the owner.</p></li></ol>
 		</div>
 	</section>
 
 
-
-	<section class="e11-x">
+	<section id="off-market-homes" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Off-market homes</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Penthouse, Wuse II</span>
 						<span class="e11-sched-note">4 bed · rooftop terrace · private lift</span>
 					</div>
 					<div class="e11-sched-value">₦480m</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Lakeside house, Jabi</span>
 						<span class="e11-sched-note">5 bed · lake view · staff quarters</span>
 					</div>
 					<div class="e11-sched-value">₦540m</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Hillside estate, Guzape</span>
 						<span class="e11-sched-note">7 bed · cinema room · 2,000 sqm plot</span>
 					</div>
 					<div class="e11-sched-value">₦1.4bn</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Furnished lease, Maitama</span>
 						<span class="e11-sched-note">6 bed · embassy district · 2-year minimum</span>
@@ -235,20 +182,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Viewings</h2>
-			<div class="e11-feature">
-				<div class="e11-feature-eyebrow">Before you view</div>
-				<h3 class="e11-feature-title">We meet you first, then open the doors</h3>
-				<div class="e11-feature-meta">Proof of funds · NDA · accompanied visits</div>
-				<p>A short meeting at our Maitama office, or by video, to understand your brief. Once proof of funds is in place, we arrange viewings around the owner&#39;s schedule and yours.</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -269,7 +203,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Private Consultation</h2>
 			<p>Available by appointment for qualified buyers and sellers.</p>
@@ -277,11 +211,18 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 <span data-intl="Sarah Mitchell Properties">Halima Yusuf Properties</span>. Fictional
-				business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand"><span data-intl="Sarah Mitchell Properties">Halima Yusuf Properties</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Old Town, Scottsdale">Maitama, Abuja</span></address></div>
+				<div><h2>Hours</h2><ul><li>By appointment</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#current-collection">Collection</a></li><li><a href="#off-market-homes">Off-market</a></li><li><a href="#how-an-introduction-works">How we work</a></li><li><a href="#contact">Contact</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 <span data-intl="Sarah Mitchell Properties">Halima Yusuf Properties</span>. Fictional
+				business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -294,6 +235,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

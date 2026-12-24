@@ -21,17 +21,15 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/clinic-2-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/demos/art/dental.svg');
 			--bg: #f5f8ff;
 			--text: #14213d;
 			--muted: #56627d;
-			--accent: #2563eb;
+			--accent: #1c5cea;
 			--on-accent: #fff;
 			--card: #fff;
-			--hero: #14213d;
-			--hero-text: #f5f8ff;
 			--accent2: #fcd34d;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -54,11 +52,6 @@
 		.brand span { color: var(--accent); }
 		.nav-links { display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
 		.nav-links a { text-decoration: none; }
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; }
-		.btn { display: inline-block; padding: .9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
-		.btn-ghost { background: none; color: var(--text); border: 1px solid currentColor; }
-		.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 		.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 760px; margin: 0 auto; }
 		.chips span { border: 1px solid rgba(127,127,127,.3); padding: .45rem 1rem; font-size: .9rem; }
 		.meta { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
@@ -73,8 +66,6 @@
 		.wa-form option { color: #111; }
 		.wa-form .btn { background: #25d366; color: #0b1f12; }
 		.form-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .8rem; }
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(127,127,127,0.18); }
 		footer a { color: var(--accent); }
 		@media (max-width: 800px) {
@@ -85,135 +76,86 @@
 			.wa-form { grid-template-columns: 1fr; }
 			.tiles { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--on-accent);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 800px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-
 		body { font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
-		.top-wrap { background: var(--hero); color: var(--hero-text); }
-		.top-wrap .nav-links { color: inherit; opacity: .8; }
-		.top-wrap .brand span { color: var(--accent2); }
-		header.hero { text-align: center; padding: 3.5rem 0 6rem; position: relative; overflow: hidden; }
-		header.hero::before, header.hero::after { content: ''; position: absolute; border-radius: 50%; }
-		header.hero::before { width: 240px; height: 240px; left: -70px; bottom: -90px; background: var(--accent); }
-		header.hero::after { width: 150px; height: 150px; right: 7%; top: -40px; background: var(--accent2); }
-		header.hero .inner { position: relative; z-index: 1; }
-		.eyebrow { display: inline-block; background: var(--accent2); color: #1b1b1b; font-weight: 800; font-size: .8rem; padding: .35rem .9rem; border-radius: 999px; transform: rotate(-2deg); margin-bottom: 1.25rem; }
-		h1 { font-size: 3.3rem; line-height: 1.05; font-weight: 900; margin-bottom: 1rem; }
-		.tagline { opacity: .85; font-size: 1.1rem; max-width: 540px; margin: 0 auto 2rem; }
-		.hero-actions { justify-content: center; }
-		.btn { border-radius: 14px; box-shadow: 0 5px 0 rgba(0,0,0,.25); font-weight: 800; }
-		.btn-ghost { color: inherit; box-shadow: none; }
-		.hero-art, .hero-badge { display: none; }
-		.section-title { font-weight: 900; }
-		.e11-x-card { border: 2px solid var(--text); border-radius: 20px; box-shadow: 6px 6px 0 var(--text); }
 		.chips span { border: 2px solid var(--text); border-radius: 12px; font-weight: 700; background: var(--card); }
 		.tile { border: 2px solid var(--text); border-radius: 18px; }
 		.wa-form input, .wa-form select, .wa-form textarea { border: 2px solid rgba(0,0,0,.2); border-radius: 12px; }
-		@media (max-width: 700px) { h1 { font-size: 2.4rem; } header.hero { padding: 2.5rem 0 4.5rem; } }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/soft.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Nunito:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&amp;family=Nunito:wght@400;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
-	</div>
+	</aside>
 
-	<div class="top-wrap">
+	<div class="topbar">
 		<div class="wrap">
-		<nav class="top">
-			<div class="brand">BrightSmile <span>Dental</span></div>
-			<div class="nav-links"><a href="#treatments">Treatments</a><a href="#prices">Prices</a><a href="#book">Book</a></div>
-		</nav>
-		<header class="hero">
-			<div class="inner">
-				<div class="eyebrow">New patients welcome</div>
-				<h1>Smile like you mean it.</h1>
-				<p class="tagline" data-intl="Gentle dentistry in Dublin for kids, adults and nervous patients.">Gentle dentistry in Jimeta, Yola for kids, adults and nervous patients.</p>
-				<div class="hero-actions"><a class="btn" href="#book">Book a check-up</a><a class="btn btn-ghost demo-cta" href="#">Chat with us</a></div>
-			</div>
-			<div class="hero-art" style="background: " aria-hidden="true"><span class="hero-badge"></span></div>
-		</header>
+			<nav class="top" aria-label="Main">
+				<div class="brand">BrightSmile <span>Dental</span></div>
+				<div class="nav-links"><a href="#treatments">Treatments</a><a href="#prices">Prices</a><a href="#your-dentists">Dentists</a><a href="#book">Book</a></div>
+				<span class="open-now" data-open="1-6 9-18"></span>
+			</nav>
 		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow">New patients welcome</div>
+			<h1>Smile like you mean it.</h1>
+			<p class="tagline" data-intl="Gentle dentistry in Dublin for kids, adults and nervous patients.">Gentle dentistry in Jimeta, Yola for kids, adults and nervous patients.</p>
+			<div class="hero-actions"><a class="btn" href="#book">Book a check-up</a><a class="btn btn-ghost demo-cta" href="#">Chat with us</a></div>
+		</div>
+	</header>
 
-	<section class="e11-x" id="treatments">
+	<main>
+	<section class="s-tool" id="what-brings-you-in">
+		<div class="wrap">
+			<h2 class="section-title">What brings you in?</h2>
+			<div class="t-panel" data-tool="ask"><div class="t-ask"><div class="t-qs"><button type="button" aria-pressed="true" data-a="Same-day appointment" data-n="Call before 11am and we will fit you in."><span>It hurts right now</span></button><button type="button" aria-pressed="false" data-a="Longer first visit" data-n="We talk first. Nothing happens until you say so."><span>I am nervous</span></button><button type="button" aria-pressed="false" data-a="Whitening check" data-n="We check your gums first, then whiten in one visit."><span>I want whiter teeth</span></button><button type="button" aria-pressed="false" data-a="Children&#x27;s first visit" data-n="They count teeth, ride the chair and go home with a sticker."><span>It is for my child</span></button></div><div class="t-ans" aria-live="polite"><strong>Same-day appointment</strong><p>Call before 11am and we will fit you in.</p></div></div></div>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="treatments">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Treatments</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<span class="tag">Most booked</span>
 					<h3>Scale and polish</h3>
 					<p>A deep clean that takes 30 minutes and leaves you feeling brand new.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Cosmetic</span>
 					<h3>Teeth whitening</h3>
 					<p>Up to eight shades brighter in one visit.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Kids</span>
 					<h3>Children's dentistry</h3>
 					<p>Fun first visits so they are not scared of the dentist later.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Restorative</span>
 					<h3>Fillings and crowns</h3>
 					<p>Tooth-coloured fillings that nobody will notice.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Straightening</span>
 					<h3>Clear aligners</h3>
 					<p>Straighter teeth without metal braces.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Urgent</span>
 					<h3>Toothache</h3>
 					<p>Same-day appointments for pain and broken teeth.</p>
@@ -222,59 +164,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="prices">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Prices</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Check-up and X-ray</span>
-						<span class="e11-sched-note">Includes a treatment plan</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$120">₦15,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Scale and polish</span>
-						<span class="e11-sched-note">30 minutes</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$140">₦20,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Teeth whitening</span>
-						<span class="e11-sched-note">In-chair, one visit</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$450">₦90,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Clear aligners</span>
-						<span class="e11-sched-note">Full course, paid monthly</span>
-					</div>
-					<div class="e11-sched-value" data-intl="From $3,800">From ₦850,000</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x" id="book">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Book a check-up</h2>
-			<form class="wa-form" data-intro="Hello BrightSmile, I would like to book an appointment.">
-				<label>Full name<input name="name" type="text" required /></label>
-				<label>Phone<input name="phone" type="tel" required /></label>
-				<label>Treatment<select name="treatment"><option>Check-up</option><option>Scale and polish</option><option>Whitening</option><option>Toothache</option><option>Aligners consultation</option></select></label>
-				<label>Preferred day<select name="day"><option>Weekday morning</option><option>Weekday evening</option><option>Saturday</option></select></label>
-				<button class="btn full" type="submit">Book on WhatsApp</button>
-				<p class="form-note">Demo: pick any WhatsApp chat to see the message.</p>
-			</form>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-quote beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Happy patients</h2>
@@ -293,24 +183,83 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-team" id="your-dentists">
+		<div class="wrap">
+			<h2 class="section-title">Your dentists</h2>
+			<ul class="t-team"><li><span class="t-face" aria-hidden="true" data-intl="AB">MB</span><h3 data-intl="Dr. Aoife Byrne">Dr. Maryam Bello</h3><p class="role">Principal dentist</p><p>Nervous patients and crowns</p></li><li><span class="t-face" aria-hidden="true" data-intl="SW">JV</span><h3 data-intl="Dr. Sean Walsh">Dr. John Vandi</h3><p class="role">Children's dentist</p><p>First visits to braces</p></li><li><span class="t-face" aria-hidden="true" data-intl="NK">HM</span><h3 data-intl="Niamh Kelly">Hadiza Musa</h3><p class="role">Hygienist</p><p>Cleaning and gum care</p></li></ul>
+		</div>
+	</section>
+
+	<section class="s-rows beside" id="prices">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Common questions</h2>
-			<div class="e11-faq">
-				<div class="e11-faq-item">
-					<h3>Does whitening damage teeth?</h3>
-					<p>No. We use a gel that is safe for enamel and check sensitivity first.</p>
+			<h2 class="section-title">Prices</h2>
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Check-up and X-ray</span>
+						<span class="e11-sched-note">Includes a treatment plan</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$120">₦15,000</div>
 				</div>
-				<div class="e11-faq-item">
-					<h3>Can I pay in instalments?</h3>
-					<p>Yes, for aligners and larger treatment plans.</p>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Scale and polish</span>
+						<span class="e11-sched-note">30 minutes</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$140">₦20,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Teeth whitening</span>
+						<span class="e11-sched-note">In-chair, one visit</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$450">₦90,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Clear aligners</span>
+						<span class="e11-sched-note">Full course, paid monthly</span>
+					</div>
+					<div class="e11-sched-value" data-intl="From $3,800">From ₦850,000</div>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section class="s-form beside" id="book">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Book a check-up</h2>
+			<form class="wa-form" data-intro="Hello BrightSmile, I would like to book an appointment.">
+				<label>Full name<input name="name" type="text" required /></label>
+				<label>Phone<input name="phone" type="tel" required /></label>
+				<label>Treatment<select name="treatment"><option>Check-up</option><option>Scale and polish</option><option>Whitening</option><option>Toothache</option><option>Aligners consultation</option></select></label>
+				<label>Preferred day<select name="day"><option>Weekday morning</option><option>Weekday evening</option><option>Saturday</option></select></label>
+				<button class="btn full" type="submit">Book on WhatsApp</button>
+				<p class="form-note">Demo: pick any WhatsApp chat to see the message.</p>
+			</form>
+		</div>
+	</section>
+
+	<section class="s-faq beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Common questions</h2>
+			<div class="e11-faq">
+				<details class="e11-faq-item" open>
+				<summary class="q"><h3>Does whitening damage teeth?</h3></summary>
+					<p>No. We use a gel that is safe for enamel and check sensitivity first.</p>
+				</details>
+				<details class="e11-faq-item">
+				<summary class="q"><h3>Can I pay in instalments?</h3></summary>
+					<p>Yes, for aligners and larger treatment plans.</p>
+				</details>
+			</div>
+		</div>
+	</section>
+
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Got a question first?</h2>
 			<p>Send a photo of your smile and we will tell you what is possible. We are near Jimeta Modern Market, and a female dentist is available on request.</p>
@@ -318,10 +267,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 BrightSmile Dental. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">BrightSmile <span>Dental</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Ranelagh, Dublin">Near Jimeta Modern Market, Yola</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 9am to 6pm</li><li>Sunday, closed</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#treatments">Treatments</a></li><li><a href="#prices">Prices</a></li><li><a href="#your-dentists">Dentists</a></li><li><a href="#book">Book</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 BrightSmile Dental. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -346,6 +302,8 @@
 		});
 	</script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

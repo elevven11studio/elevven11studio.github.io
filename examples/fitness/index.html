@@ -25,13 +25,13 @@
 			--text: #f2f2f2;
 			--muted: #999;
 			--accent: #ff4d29;
+			--on-accent: #121214;
+			--photo: url('/assets/images/fitness.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -44,180 +44,62 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 6rem 0 4rem; text-align: center;
-			background:
-				linear-gradient(180deg, rgba(12,12,12,.55), var(--bg) 92%),
-				url('/assets/images/fitness.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 800; margin-bottom: 1rem; }
-		h1 { font-size: 3rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: -1px; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 4px; font-weight: 800; text-decoration: none; text-transform: uppercase; font-size: 0.9rem; }
-		.btn-primary { background: var(--accent); color: #fff; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
-
 		.programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.program-card { background: #171717; border-radius: 10px; padding: 1.75rem; text-align: center; border: 1px solid rgba(255,77,41,0.2); }
-		.program-card h4 { color: var(--accent); margin-bottom: 0.5rem; }
+		.program-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
 		.program-card p { color: var(--muted); font-size: 0.9rem; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.25rem; }
 			.programs-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/poster.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand"><span data-intl="Jake Anderson Fitness">Kelvin Okoye Fitness</span></div>
+				<div class="nav-links"><a href="#coaching-options">Coaching</a><a href="#class-timetable">Timetable</a><a href="#pick-a-plan">Plans</a><a href="#start-here">Start</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow"><span data-intl="Personal Training">Personal Training · Uyo</span></div>
-			<h1><span data-intl="Jake Anderson Fitness">Kelvin Okoye Fitness</span></h1>
-			<p class="tagline">Custom training programs to help you lose fat, build muscle, and actually stick
-				with it.</p>
-			<a href="#" class="btn btn-primary demo-cta">Start Your Free Trial</a>
+			<h1>Stronger in twelve weeks. Not someday.</h1>
+			<p class="tagline">Training and food plans that fit around your job, your knees and your real life.</p>
+			<a href="#contact" class="btn btn-primary">Start Your Free Trial</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="class-timetable">
 		<div class="wrap">
-			<h2 class="section-title">Coaching Options</h2>
-			<div class="programs-grid">
-				<div class="program-card">
-					<h4>1-on-1 Training</h4>
-					<p>In-person sessions across Uyo, fully customized to your goals.</p>
-				</div>
-				<div class="program-card">
-					<h4>Online Coaching</h4>
-					<p>Custom plans, weekly check-ins, from anywhere.</p>
-				</div>
-				<div class="program-card">
-					<h4>Group Bootcamp</h4>
-					<p>High-energy group sessions, 3x a week.</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-
-
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Class timetable</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Morning HIIT</span>
-						<span class="e11-sched-note">45 minutes, all levels</span>
-					</div>
-					<div class="e11-sched-value">Mon · Wed · Fri 6:00am</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Strength &amp; conditioning</span>
-						<span class="e11-sched-note">Small group, max 8 people</span>
-					</div>
-					<div class="e11-sched-value">Tue · Thu 7:00am</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Evening bootcamp</span>
-						<span class="e11-sched-note">Outdoor, bring water. Indoors when it rains</span>
-					</div>
-					<div class="e11-sched-value">Mon · Wed · Fri 6:30pm</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Saturday session</span>
-						<span class="e11-sched-note">Longer format, open to guests</span>
-					</div>
-					<div class="e11-sched-value">Sat 8:00am</div>
-				</div>
-			</div>
+			<div class="t-panel" data-tool="week" data-intro="Hello Kelvin Okoye Fitness. Class timetable"><div class="t-week"><div class="t-day" data-day="Mon"><h3>Mon</h3><button type="button" aria-pressed="false"><b>6:00am</b><span class="nm">Morning HIIT</span><span>45 min</span></button><button type="button" aria-pressed="false"><b>6:30pm</b><span class="nm">Evening bootcamp</span><span>60 min</span></button></div><div class="t-day" data-day="Tue"><h3>Tue</h3><button type="button" aria-pressed="false"><b>7:00am</b><span class="nm">Strength &amp; conditioning</span><span>8 people max</span></button></div><div class="t-day" data-day="Wed"><h3>Wed</h3><button type="button" aria-pressed="false"><b>6:00am</b><span class="nm">Morning HIIT</span><span>45 min</span></button><button type="button" aria-pressed="false"><b>6:30pm</b><span class="nm">Evening bootcamp</span><span>60 min</span></button></div><div class="t-day" data-day="Thu"><h3>Thu</h3><button type="button" aria-pressed="false"><b>7:00am</b><span class="nm">Strength &amp; conditioning</span><span>8 people max</span></button></div><div class="t-day" data-day="Fri"><h3>Fri</h3><button type="button" aria-pressed="false"><b>6:00am</b><span class="nm">Morning HIIT</span><span>45 min</span></button><button type="button" aria-pressed="false"><b>6:30pm</b><span class="nm">Evening bootcamp</span><span>60 min</span></button></div><div class="t-day" data-day="Sat"><h3>Sat</h3><button type="button" aria-pressed="false"><b>8:00am</b><span class="nm">Saturday session</span><span>Open to guests</span></button></div></div><div class="t-send"><button class="btn" type="button">Save my spot</button><span class="t-err" role="status"></span></div></div>
 		</div>
 	</section>
 
-	<section class="e11-x">
+
+	<section id="start-here" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Start here</h2>
@@ -230,7 +112,35 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section id="coaching-options" class="s-cards">
+		<div class="wrap">
+			<h2 class="section-title">Coaching Options</h2>
+			<div class="programs-grid cards">
+				<div class="program-card card">
+					<h3 class="h-small">1-on-1 Training</h3>
+					<p>In-person sessions across Uyo, fully customized to your goals.</p>
+				</div>
+				<div class="program-card card">
+					<h3 class="h-small">Online Coaching</h3>
+					<p>Custom plans, weekly check-ins, from anywhere.</p>
+				</div>
+				<div class="program-card card">
+					<h3 class="h-small">Group Bootcamp</h3>
+					<p>High-energy group sessions, 3x a week.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-part p-plans" id="pick-a-plan">
+		<div class="wrap">
+			<h2 class="section-title">Pick a plan</h2>
+			<div class="t-plans"><div class="t-plan"><h3>Online</h3><p class="cost"><b data-intl="$79">₦35,000</b>a month</p><ul><li>Custom program</li><li>Weekly check-in</li><li>Food guide</li></ul></div><div class="t-plan top"><h3>Bootcamp</h3><p class="cost"><b data-intl="$99">₦45,000</b>a month</p><ul><li>12 group classes</li><li>Body check every month</li><li>Food guide</li></ul></div><div class="t-plan"><h3>1-on-1</h3><p class="cost"><b data-intl="$290">₦120,000</b>a month</p><ul><li>8 private sessions</li><li>Custom program</li><li data-intl="Message Jake any time">Message Kelvin any time</li></ul></div></div>
+		</div>
+	</section>
+
+
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -251,7 +161,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Ready to Start?</h2>
 			<p>Book a free consultation. No pressure, just a plan.</p>
@@ -259,11 +169,18 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 <span data-intl="Jake Anderson Fitness">Kelvin Okoye Fitness</span>. Fictional business
-				for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand"><span data-intl="Jake Anderson Fitness">Kelvin Okoye Fitness</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Denver, Colorado">Uyo, Akwa Ibom</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Fri, 6am to 8pm</li><li>Saturday, 8am to 11am</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#coaching-options">Coaching</a></li><li><a href="#class-timetable">Timetable</a></li><li><a href="#pick-a-plan">Plans</a></li><li><a href="#start-here">Start</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 <span data-intl="Jake Anderson Fitness">Kelvin Okoye Fitness</span>. Fictional business
+				for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -276,6 +193,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

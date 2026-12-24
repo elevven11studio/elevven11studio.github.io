@@ -242,15 +242,21 @@ stops.
 
 ### `slides` — picture sliders
 
-Builds the 29 slider images used on the agents, how-it-works, faq and contact
+Builds the 30 slider images used on the agents, how-it-works, faq and contact
 pages, at 1200x675.
 
-**Three of the four sets are parsed straight out of the live pages** — the
+**Three of the four sets are parsed from the live pages** — the
 how-it-works steps, the FAQ questions and answers, and the contact channels.
-Edit the page copy, re-run this, and the slides follow. They cannot drift from
-the text they illustrate. The agents set is authored inside the script, because
+Edit the page copy, re-run this, and the slides follow. FAQ answers are the
+exception: they use short versions kept in `FAQ_SHORT`, so update both.
+The agents set is authored inside the script, because
 the signup journey is a narrative that is not written out step-by-step anywhere
 on the page.
+
+Every slide has its own illustration in `slide-scenes.js`, looked up by step,
+question or channel title. Rename or add one and the script
+stops and names the missing picture. To rebuild some sets only, name them:
+`node generate-slides.js agents how-it-works`.
 
 Each set also writes a `manifest.json` holding the alt text, which is what the
 page markup was generated from. If you add or remove a step, re-run this and

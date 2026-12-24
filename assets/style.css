@@ -9,14 +9,26 @@
    parsed, which put the fonts a full round trip behind the stylesheet. */
 
 /* Stand-in for Outfit while it downloads, sized to Outfit's metrics so the
-   swap does not move the text (layout shift). Measured: Outfit runs about 3%
-   narrower than Arial at the weights used, with a taller ascent and descent. */
+   swap does not move the text (layout shift). Regular and bold differ from
+   Arial by different amounts, so each gets its own face. Measured on real page
+   text: 98.3% for regular, and 93-96% across the three bold weights. */
 @font-face {
   font-family: 'Outfit Fallback';
+  font-weight: 100 500;
   src: local('Arial'), local('Helvetica Neue'), local('Helvetica');
-  size-adjust: 97%;
-  ascent-override: 103%;
-  descent-override: 27%;
+  size-adjust: 98.3%;
+  ascent-override: 101.7%;
+  descent-override: 26.4%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Outfit Fallback';
+  font-weight: 600 900;
+  src: local('Arial Bold'), local('Arial-BoldMT'), local('Helvetica Neue Bold'), local('Helvetica Bold');
+  size-adjust: 94.8%;
+  ascent-override: 105.5%;
+  descent-override: 27.4%;
   line-gap-override: 0%;
 }
 
@@ -119,8 +131,10 @@
      clear 4.5:1 (~4.65:1). */
   --text-muted: #736b60;
 
-  --accent-gold: #1f9d55;
-  --accent-orange: #137a40;
+  /* Dark enough for AA both ways round: as text on every cream surface
+     (4.7:1 or better) and under white button labels (6.6:1). */
+  --accent-gold: #116b38;
+  --accent-orange: #0d5a2e;
   --accent-purple: #0d7d72;
   --accent-green: #16a34a;
   --accent-danger: #b91c1c;
@@ -242,6 +256,16 @@ p, li, blockquote { text-wrap: pretty; }
 }
 
 a { color: inherit; text-decoration: none; transition: var(--transition-fast); }
+
+/* Links inside a sentence are underlined, so they don't rely on colour alone.
+   .strip-link and .contact-info-text hold standalone links, not sentences. */
+p:where(:not(.strip-link)) a:where(:not(.btn)),
+.lg li a,
+label a,
+li .u-gold {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 img { max-width: 100%; height: auto; display: block; }
 ul { list-style: none; }
 
@@ -270,6 +294,9 @@ section { padding: 5rem 0; position: relative; }
   text-align: center;
   margin-bottom: 1.25rem;
 }
+
+/* With no subtitle to space it out, the title sat right on top of the cards. */
+.section-title:not(:has(+ p, + .btn-group)) { margin-bottom: 2.5rem; }
 
 .section-subtitle {
   text-align: center;
@@ -372,11 +399,18 @@ header.scrolled {
 
 .hamburger {
   display: none;
-  margin-left: 0.9rem;
+  margin-left: 0.3rem;
   flex-direction: column;
   justify-content: space-between;
+  /* A 24x18 icon with padding out to a 44px tap target. The negative margin
+     keeps the icon itself on the container edge. */
+  box-sizing: content-box;
   width: 24px;
   height: 18px;
+  padding: 13px 10px;
+  margin-right: -10px;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
@@ -721,7 +755,7 @@ header.scrolled {
   max-width: 720px;
 }
 
-.cookie-banner p a { color: var(--accent-gold); }
+.cookie-banner p a { color: var(--text-primary); }
 
 .cookie-banner-actions {
   display: flex;
@@ -960,7 +994,21 @@ body:has(.cookie-banner) .fab { bottom: 84px; }
    doesn't out-specificity the responsive .steps-list media queries below. */
 .steps-list-4 { grid-template-columns: repeat(4, 1fr); }
 
-.step-item { text-align: center; }
+.step-item { text-align: center; position: relative; }
+
+/* Line joining each step to the next, only where the full row fits */
+@media (min-width: 1025px) {
+  .steps-list:not(.steps-list-4) .step-item:not(:last-child, :nth-child(5n))::before,
+  .steps-list-4 .step-item:not(:last-child, :nth-child(4n))::before {
+    content: '';
+    position: absolute;
+    top: 27px;
+    left: calc(50% + 40px);
+    width: calc(100% + 1.5rem - 80px);
+    height: 2px;
+    background: rgba(var(--accent-rgb), 0.25);
+  }
+}
 
 .step-number {
   width: 56px;
@@ -1000,6 +1048,7 @@ body:has(.cookie-banner) .fab { bottom: 84px; }
 }
 
 .data-table td { color: var(--text-secondary); }
+.data-table td[data-ngn] { white-space: nowrap; }
 
 .data-table tr:last-child td { border-bottom: none; }
 
@@ -1689,6 +1738,7 @@ body:has(.cookie-banner) .fab { bottom: 84px; }
 
 .contact-info-text h3 { font-size: 1.05rem; margin-bottom: 0.2rem; }
 .contact-info-text p, .contact-info-text a { font-size: 0.98rem; color: var(--text-secondary); }
+.contact-info-text a { text-decoration: none; }
 .contact-info-text a:hover { color: var(--accent-gold); }
 
 /* These are the page's primary actions on a phone - tap to mail, tap to call,
@@ -1910,13 +1960,21 @@ footer a:hover { color: var(--accent-gold); }
        "elements wider than a phone screen" audit finding. A transform is
        paint-only and doesn't expand the ancestor's scrollable area. */
     transform: translateX(100%);
-    transition: transform var(--transition-normal);
+    /* Hidden once it has slid away, so Tab skips the closed menu. */
+    visibility: hidden;
+    transition: transform var(--transition-normal), visibility 0s linear 0.3s;
     border-top: var(--border-subtle);
   }
 
-  .nav-links.active { transform: translateX(0); }
+  .nav-links.active {
+    transform: translateX(0);
+    visibility: visible;
+    transition: transform var(--transition-normal), visibility 0s;
+  }
 
-  .nav-item a { font-size: 1.1rem; }
+  /* Colour only: transitioning everything also delays visibility, and a link
+     that is still hidden can't take focus when the menu opens. */
+  .nav-item a { font-size: 1.1rem; transition-property: color; }
 }
 
 @media (max-width: 1024px) {
@@ -1976,6 +2034,9 @@ footer a:hover { color: var(--accent-gold); }
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
+
+/* Drawn inside the edge, where the track's own overflow can't clip it */
+.slider-track:focus-visible { outline-offset: -3px; }
 
 .slider-track::-webkit-scrollbar {
   display: none;
@@ -2385,7 +2446,7 @@ footer > * {
 .u-text-1 { color: var(--text-primary) !important; }
 .u-text-2 { color: var(--text-secondary) !important; }
 .u-gold { color: var(--accent-gold) !important; }
-.link-sep { display: inline-block; width: 0.3em; height: 0.3em; margin: 0 0.5cm; border-radius: 50%; background: currentColor; vertical-align: middle; }
+.link-sep { display: inline-block; width: 0.3em; height: 0.3em; margin: 0 0.6em; border-radius: 50%; background: currentColor; vertical-align: middle; }
 .u-inherit { color: inherit !important; }
 .u-mb-1 { margin-bottom: 1rem !important; }
 .u-mb-2 { margin-bottom: 2rem !important; }
@@ -2416,3 +2477,50 @@ footer > * {
   color: var(--text-secondary);
 }
 .tool-links a:hover { color: var(--text-primary); border-color: var(--accent-gold); }
+
+/* ---------------------------------------------------------------------------
+   Motion. Everything that moves on its own is in here, and only applies when
+   the visitor has not asked for reduced motion.
+   --------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero text rises in on load. It starts faintly visible rather than at 0, so
+     the browser still counts the heading as painted straight away (LCP). */
+  .hero-content > * { animation: rise-in 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  .hero-content > :nth-child(2) { animation-delay: 0.06s; }
+  .hero-content > :nth-child(3) { animation-delay: 0.12s; }
+  .hero-content > :nth-child(4) { animation-delay: 0.18s; }
+  .hero-content > :nth-child(n+5) { animation-delay: 0.24s; }
+
+  /* Set by initReveal() in shell.js on blocks below the fold, and removed as
+     each one scrolls in. */
+  .reveal { opacity: 0; }
+
+  .example-card img { transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .example-card:hover img { transform: scale(1.04); }
+
+  .step-number { transition: transform var(--transition-normal); }
+  .step-item:hover .step-number { transform: scale(1.1); }
+
+  .theme-toggle svg { animation: icon-turn 0.35s ease-out; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 1150px) {
+  .nav-links.active .nav-item { animation: rise-in 0.35s ease-out backwards; }
+  .nav-links.active .nav-item:nth-child(n+3) { animation-delay: 0.04s; }
+  .nav-links.active .nav-item:nth-child(n+5) { animation-delay: 0.08s; }
+  .nav-links.active .nav-item:nth-child(n+7) { animation-delay: 0.12s; }
+  .nav-links.active .nav-item:nth-child(n+9) { animation-delay: 0.16s; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0.15; transform: translateY(14px); }
+}
+
+@keyframes icon-turn {
+  from { opacity: 0; transform: rotate(-60deg) scale(0.7); }
+}
+
+@media print {
+  /* No transition: the cards' own one would leave them half faded on paper */
+  .reveal { opacity: 1; transition: none !important; }
+}

@@ -26,13 +26,13 @@
 			--muted: #8fae9a;
 			--accent: #d4af37;
 			--card: #16241c;
+			--on-accent: #121214;
+			--photo: url('/assets/images/consultant-3.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,126 +45,66 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5.5rem 0 3.5rem; text-align: center;
-			background:
-				radial-gradient(circle at 50% 0%, rgba(212,175,55,0.2), transparent 60%),
-				linear-gradient(180deg, rgba(15,26,20,.5), rgba(15,26,20,.95) 88%),
-				url('/assets/images/consultant-3.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.75rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.05rem; max-width: 500px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 4px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #14210c; }
-
 		.stats-strip { display: flex; justify-content: center; gap: 3rem; padding: 2.5rem 0; border-top: 1px solid rgba(212,175,55,0.15); border-bottom: 1px solid rgba(212,175,55,0.15); flex-wrap: wrap; }
 		.stat { text-align: center; }
 		.stat .num { font-size: 2rem; font-weight: 800; color: var(--accent); }
 		.stat .label { color: var(--muted); font-size: 0.85rem; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; text-align: center; }
-
 		.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.service-card { background: var(--card); border-radius: 8px; padding: 1.75rem; border: 1px solid rgba(212,175,55,0.15); }
-		.service-card h4 { color: var(--accent); margin-bottom: 0.5rem; }
+		.service-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
 		.service-card p { color: var(--muted); font-size: 0.9rem; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(212,175,55,0.1); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.services-grid { grid-template-columns: 1fr; }
 			.stats-strip { gap: 1.75rem; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/editorial.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">TaxWise Advisory</div>
+				<div class="nav-links"><a href="#advisory-services">Services</a><a href="#key-dates">Deadlines</a><a href="#your-month-with-us">Monthly</a><a href="#who-does-your-books">Team</a></div>
+				<span class="open-now" data-open="1-4 9-17;5 9-13"></span>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Tax & Financial Advisory</div>
-			<h1>TaxWise Advisory</h1>
-			<p class="tagline">Straightforward tax planning, compliance, and financial advisory for small
-				businesses and individuals in Kano.</p>
-			<a href="#" class="btn btn-primary demo-cta">Book a Consultation</a>
+			<h1>Taxes filed. Penalties avoided. Sleep restored.</h1>
+			<p class="tagline">Tax and accounting for small businesses and individuals in Kano.</p>
+			<a href="#contact" class="btn btn-primary">Book a Consultation</a>
 		</div>
 	</header>
+
+	<main>
+	<section class="s-tool" id="estimate-your-monthly-fee">
+		<div class="wrap">
+			<h2 class="section-title">Estimate your monthly fee</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello TaxWise Advisory. Estimate your monthly fee"><div class="t-calc"><div class="t-body"><fieldset><legend>Your business</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Sole trader" data-p="25000" data-u="0" checked /><span>Sole trader</span><b>₦25,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Company, under 10 staff" data-p="75000" data-u="0" /><span>Company, under 10 staff</span><b>₦75,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Company, 10 to 50 staff" data-p="160000" data-u="0" /><span>Company, 10 to 50 staff</span><b>₦160,000</b></label></div></fieldset><fieldset><legend>Extras</legend><div class="t-opts"><label class="t-opt"><input type="checkbox" data-add="Payroll" data-p="20000" data-u="0" /><span>Payroll</span><b>+₦20,000</b></label><label class="t-opt"><input type="checkbox" data-add="Bookkeeping" data-p="35000" data-u="0" /><span>Bookkeeping</span><b>+₦35,000</b></label><label class="t-opt"><input type="checkbox" data-add="Fix past years" data-p="50000" data-u="0" /><span>Fix past years</span><b>+₦50,000</b></label></div></fieldset></div><div class="t-side"><div><p>Your estimate</p><output aria-live="polite" tabindex="-1">&nbsp;</output></div><button class="btn" type="submit">Send this estimate</button></div></div></form>
+		</div>
+	</section>
+
 
 	<div class="stats-strip">
 		<div class="stat"><div class="num">15+ yrs</div><div class="label">Practice Experience</div></div>
@@ -172,55 +112,53 @@
 		<div class="stat"><div class="num">₦0</div><div class="label">Penalties on Filed Returns</div></div>
 	</div>
 
-	<section>
+	<section id="advisory-services" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">Advisory Services</h2>
-			<div class="services-grid">
-				<div class="service-card">
-					<h4>Tax Filing & Compliance</h4>
+			<div class="services-grid cards">
+				<div class="service-card card">
+					<h3 class="h-small">Tax Filing & Compliance</h3>
 					<p>Accurate, on-time filing for individuals and businesses.</p>
 				</div>
-				<div class="service-card">
-					<h4>Financial Planning</h4>
+				<div class="service-card card">
+					<h3 class="h-small">Financial Planning</h3>
 					<p>Structured plans to grow and protect what you earn.</p>
 				</div>
-				<div class="service-card">
-					<h4>Business Advisory</h4>
+				<div class="service-card card">
+					<h3 class="h-small">Business Advisory</h3>
 					<p>Bookkeeping setup and financial health reviews.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-
-
-	<section class="e11-x">
+	<section id="your-month-with-us" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Your month with us</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Send your records</span>
 						<span class="e11-sched-note">Sales, expenses and payroll for last month</span>
 					</div>
 					<div class="e11-sched-value">By the 3rd</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Draft returns ready</span>
 						<span class="e11-sched-note">We prepare them and flag anything unusual</span>
 					</div>
 					<div class="e11-sched-value">By the 7th</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Review call</span>
 						<span class="e11-sched-note">15 minutes to approve before we file</span>
 					</div>
 					<div class="e11-sched-value">Before filing</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Year-end accounts</span>
 						<span class="e11-sched-note">Prepared and filed for you</span>
@@ -231,20 +169,22 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-dates" id="key-dates">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Monthly compliance</h2>
-			<div class="e11-feature">
-				<div class="e11-feature-eyebrow">For businesses</div>
-				<h3 class="e11-feature-title">We file, you get a one-page summary</h3>
-				<div class="e11-feature-meta">VAT · PAYE · WHT · annual returns</div>
-				<p>Send your sales and payroll records by the 5th. We prepare and file every return, pay on your instruction, and tell you what is due next. Fixed monthly fee from ₦75,000.</p>
-			</div>
+			<h2 class="section-title">Key dates</h2>
+			<ol class="t-dates"><li><div class="when">10th</div><h3>PAYE</h3><p>For the month before</p></li><li><div class="when">21st</div><h3>VAT and withholding tax</h3><p>For the month before</p></li><li><div class="when">31 Mar</div><h3>Personal income tax</h3><p>Yearly return</p></li></ol>
 		</div>
 	</section>
 
-	<section class="e11-x">
+
+	<section class="s-part p-team" id="who-does-your-books">
+		<div class="wrap">
+			<h2 class="section-title">Who does your books</h2>
+			<ul class="t-team"><li><span class="t-face" aria-hidden="true">AK</span><h3>Aisha Kabir</h3><p class="role">Chartered tax adviser</p><p>Business tax and audits</p></li><li><span class="t-face" aria-hidden="true">IS</span><h3>Ibrahim Sule</h3><p class="role">Accountant</p><p>Payroll and monthly returns</p></li><li><span class="t-face" aria-hidden="true">MJ</span><h3>Mercy John</h3><p class="role">Client manager</p><p>Your first call, every time</p></li></ul>
+		</div>
+	</section>
+
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -265,7 +205,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Get Your Finances in Order</h2>
 			<p>Visit our office on Zoo Road, Kano, or book a call. Closed Fridays 1pm to 2:30pm for Jumu'ah.</p>
@@ -273,10 +213,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 TaxWise Advisory. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">TaxWise Advisory</p>
+				<div><h2>Find us</h2><address>Zoo Road, Kano</address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Thu, 9am to 5pm</li><li>Friday, 9am to 1pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#advisory-services">Services</a></li><li><a href="#key-dates">Deadlines</a></li><li><a href="#your-month-with-us">Monthly</a></li><li><a href="#who-does-your-books">Team</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 TaxWise Advisory. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -288,6 +235,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

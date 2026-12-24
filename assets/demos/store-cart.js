@@ -48,9 +48,9 @@
 	.sc-scrim { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity .2s; }
 	.sc-drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(420px, 100%); z-index: 1001; background: var(--bg); color: var(--text);
 		display: flex; flex-direction: column; transform: translateX(100%); transition: transform .25s ease;
-		font-family: system-ui, sans-serif; box-shadow: -10px 0 30px rgba(0,0,0,.3); }
+		font-family: system-ui, sans-serif; }
 	.sc-open .sc-scrim { opacity: 1; pointer-events: auto; }
-	.sc-open .sc-drawer { transform: none; }
+	.sc-open .sc-drawer { transform: none; box-shadow: -10px 0 30px rgba(0,0,0,.3); }
 	.sc-head { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.25rem; border-bottom: 1px solid rgba(127,127,127,.25); }
 	.sc-head h2 { font-size: 1.15rem; margin: 0; }
 	.sc-x { background: none; border: 0; color: inherit; font-size: 1.6rem; line-height: 1; cursor: pointer; }
@@ -88,7 +88,7 @@
   document.body.insertAdjacentHTML('beforeend', `
 	<button class="sc-fab" type="button" aria-label="Open cart">Cart <b class="sc-count">0</b></button>
 	<div class="sc-scrim"></div>
-	<aside class="sc-drawer" role="dialog" aria-modal="true" aria-labelledby="sc-title" aria-hidden="true">
+	<aside class="sc-drawer" role="dialog" aria-modal="true" aria-labelledby="sc-title" inert>
 		<div class="sc-head"><h2 id="sc-title">Your order</h2><button class="sc-x" type="button" aria-label="Close cart">&times;</button></div>
 		<div class="sc-body">
 			<div class="sc-lines"></div>
@@ -153,7 +153,7 @@
 
   function setOpen(open) {
     document.documentElement.classList.toggle('sc-open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
+    drawer.inert = !open; // closed, it is off screen: keep Tab and screen readers out
     if (open) $('.sc-x').focus();
   }
 

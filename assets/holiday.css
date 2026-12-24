@@ -1,0 +1,116 @@
+/* Holiday theme. Loaded by holiday.js, in season only. */
+
+:root[data-holiday="christmas"] {
+  --holiday-glow: rgba(239, 68, 68, 0.14);
+  --holiday-bulbs-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Crect x='18.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='20' cy='14' rx='3.2' ry='4.6' fill='%23ef4444'/%3E%3Crect x='98.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='100' cy='14' rx='3.2' ry='4.6' fill='%23f5b82e'/%3E%3C/svg%3E");
+  --holiday-bulbs-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Crect x='58.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='60' cy='14' rx='3.2' ry='4.6' fill='%2322c55e'/%3E%3Crect x='138.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='140' cy='14' rx='3.2' ry='4.6' fill='%2338a5f8'/%3E%3C/svg%3E");
+}
+
+:root[data-holiday="newyear"] {
+  --holiday-glow: rgba(240, 200, 102, 0.16);
+  --holiday-bulbs-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Crect x='18.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='20' cy='14' rx='3.2' ry='4.6' fill='%23f0b93a'/%3E%3Crect x='98.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='100' cy='14' rx='3.2' ry='4.6' fill='%23f0b93a'/%3E%3C/svg%3E");
+  --holiday-bulbs-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Crect x='58.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='60' cy='14' rx='3.2' ry='4.6' fill='%23c3cad4'/%3E%3Crect x='138.5' y='6.5' width='3' height='3.5' fill='%2366756b'/%3E%3Cellipse cx='140' cy='14' rx='3.2' ry='4.6' fill='%23c3cad4'/%3E%3C/svg%3E");
+}
+
+/* String of lights along the bottom edge of the header. Behind the header's
+   own content, so the open mobile menu covers it. */
+.holiday-lights {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 22px;
+  z-index: -1;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='22'%3E%3Cpath d='M0 1Q40 17 80 1Q120 17 160 1' fill='none' stroke='%2366756b' stroke-width='1.3'/%3E%3C/svg%3E") repeat-x;
+}
+
+.holiday-lights::before,
+.holiday-lights::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--holiday-bulbs-a) repeat-x;
+}
+
+.holiday-lights::after { background-image: var(--holiday-bulbs-b); }
+
+/* Snow or confetti, hero only */
+.holiday-fall {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 15%, var(--holiday-glow) 0%, transparent 45%);
+}
+
+.holiday-fall i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  opacity: 0.6;
+  animation: holiday-fall linear infinite;
+}
+
+.holiday-fall i::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: #f7f3ec;
+}
+
+/* White snow disappears on the light theme's cream */
+:root[data-theme="light"] .holiday-fall i::before { background: #8fa9bd; }
+
+:root[data-holiday="newyear"] .holiday-fall i::before {
+  height: calc(var(--size) * 1.8);
+  border-radius: 1px;
+  background: #f0b93a;
+  transform: rotate(30deg);
+}
+
+:root[data-holiday="newyear"] .holiday-fall i:nth-child(even)::before {
+  background: #aab3bf;
+  transform: rotate(-40deg);
+}
+
+.holiday-greeting {
+  position: absolute;
+  bottom: 1.25rem; /* inside the hero's own bottom padding */
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+@keyframes holiday-fall {
+  from { transform: translate(0, -3%); }
+  to { transform: translate(var(--drift), 100%); }
+}
+
+@keyframes holiday-twinkle {
+  50% { opacity: 0.4; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .holiday-lights::before { animation: holiday-twinkle 4s ease-in-out infinite; }
+  .holiday-lights::after { animation: holiday-twinkle 4s ease-in-out -2s infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-fall i { display: none; }
+}
+
+/* Fewer flakes on a narrow screen, where they crowd the text */
+@media (max-width: 768px) {
+  .holiday-fall i:nth-child(n+15) { display: none; }
+}
+
+@media print {
+  .holiday-lights, .holiday-fall, .holiday-greeting { display: none; }
+}

@@ -1315,6 +1315,9 @@ function initSliders() {
     slider.setAttribute('aria-roledescription', 'carousel');
     slider.setAttribute('aria-label', label);
 
+    // Focusable, so the arrow keys work from the artwork itself.
+    track.tabIndex = 0;
+
     const caption = slider.querySelector('.slider-caption');
 
     // The buttons must centre on the TRACK, not on .slider - the dots and

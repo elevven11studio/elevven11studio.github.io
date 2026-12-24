@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -185,7 +185,7 @@
 				<p>Five wrong PINs lock that person out for 30 seconds, then longer each time, up to 15 minutes. The <a href="/counterbook/docs/">Counterbook docs</a> recommend 6-digit PINs for owners and managers, and deactivating people the day they leave.</p>
 				<h3 id="the-activity-log-and-its-watch-list">The activity log and its watch list</h3>
 				<p>Owners, managers and accountants can open the activity log. Its watch list collects the actions worth checking:</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>On the watch list</th><th>Why it matters</th></tr></thead><tbody><tr><td>Voids and refunds</td><td>Cancelled sales are the easiest way to hide taken cash</td></tr><tr><td>Large discounts</td><td>A friend's &quot;discount&quot; is lost money</td></tr><tr><td>Price changes</td><td>A price dropped just before a sale</td></tr><tr><td>Stock losses</td><td>Goods leaving without a sale</td></tr><tr><td>No-sale drawer opens</td><td>Cash access with no record</td></tr><tr><td>Repeated wrong PINs</td><td>Someone trying another person's login</td></tr><tr><td>Receipt reprints</td><td>Old receipts used to fake refunds</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: On the watch list, Why it matters"><table><thead><tr><th>On the watch list</th><th>Why it matters</th></tr></thead><tbody><tr><td>Voids and refunds</td><td>Cancelled sales are the easiest way to hide taken cash</td></tr><tr><td>Large discounts</td><td>A friend's &quot;discount&quot; is lost money</td></tr><tr><td>Price changes</td><td>A price dropped just before a sale</td></tr><tr><td>Stock losses</td><td>Goods leaving without a sale</td></tr><tr><td>No-sale drawer opens</td><td>Cash access with no record</td></tr><tr><td>Repeated wrong PINs</td><td>Someone trying another person's login</td></tr><tr><td>Receipt reprints</td><td>Old receipts used to fake refunds</td></tr></tbody></table></div>
 				<p>You can also see activity by person, so a pattern stands out quickly.</p>
 				<h3 id="tamper-detection">Tamper detection</h3>
 				<p>Log entries are chained together. If anyone changes or deletes an old entry, the change is detected and reported. Entries cannot be edited or deleted in the app at all.</p>

@@ -23,16 +23,17 @@
 		:root {
 			--bg: #fdfdfb;
 			--text: #1a1d1a;
-			--muted: #6b7268;
+			--muted: #666d63;
 			--accent: #16a34a;
+			--ink: #117b38;
 			--card: #ffffff;
+			--on-accent: #121214;
+			--photo: url('/assets/images/logistics-3.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,184 +46,95 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5.5rem 0 4rem; text-align: center;
-			background:
-				linear-gradient(180deg, rgba(253,253,251,.7), var(--bg) 92%),
-				url('/assets/images/logistics-3.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.85rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 30px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #fff; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; }
-
 		.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 		.service-card { background: var(--card); border-radius: 10px; padding: 1.5rem 1rem; text-align: center; box-shadow: 0 2px 10px rgba(22,163,74,0.08); }
 		.service-card .icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
-		.service-card h4 { font-size: 0.95rem; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
+		.service-card h3 { font-size: 0.95rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(0,0,0,0.06); }
-		footer a { color: var(--accent); }
-
+		footer a { color: var(--ink); }
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.services-grid { grid-template-columns: repeat(2, 1fr); }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/bento.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">QuickErrand</div>
+				<div class="nav-links"><a href="#what-we-handle">Errands</a><a href="#price-an-errand">Prices</a><a href="#how-runners-work">Runners</a></div>
+				<span class="open-now" data-open="1-6 8-19"></span>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">On-Demand Errands</div>
-			<h1>QuickErrand</h1>
-			<p class="tagline">Groceries, payments, pickups. Whatever you don't have time for, we'll handle
-				it. <span data-intl="Serving Kuala Lumpur.">Serving Abuja and environs.</span></p>
-			<a href="#" class="btn btn-primary demo-cta">Request an Errand</a>
+			<h1>Your to-do list, done by someone else.</h1>
+			<p class="tagline">Groceries, payments and pickups. Send the list and get on with your day.</p>
+			<a href="#price-an-errand" class="btn btn-primary">Request an Errand</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="price-an-errand">
+		<div class="wrap">
+			<h2 class="section-title">Price an errand</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello QuickErrand. Price an errand" data-usd=1><div class="t-calc"><div class="t-body"><fieldset><legend>Errand</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Grocery run, up to 15 items" data-p="3000" data-u="12" checked /><span>Grocery run, up to 15 items</span><b><span data-intl="$12">₦3,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Bill payment" data-p="2000" data-u="8" /><span>Bill payment</span><b><span data-intl="$8">₦2,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Document pickup" data-p="1500" data-u="6" /><span>Document pickup</span><b><span data-intl="$6">₦1,500</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Gift delivery" data-p="4000" data-u="15" /><span>Gift delivery</span><b><span data-intl="$15">₦4,000</span></b></label></div></fieldset><div><span class="t-lab" id="q-extra-stops">Extra stops</span><div class="t-qty"><button type="button" value="-1" aria-label="Less">&minus;</button><input type="number" data-each="Extra stops" data-p="1000" data-u="4" aria-labelledby="q-extra-stops" min="0" max="5" value="0" inputmode="numeric" /><button type="button" value="1" aria-label="More">+</button></div></div><fieldset><legend>Extras</legend><div class="t-opts"><label class="t-opt"><input type="checkbox" data-add="Within 2 hours" data-p="1500" data-u="6" /><span>Within 2 hours</span><b>+<span data-intl="$6">₦1,500</span></b></label></div></fieldset></div><div class="t-side"><div><p>Your estimate</p><output aria-live="polite" tabindex="-1">&nbsp;</output></div><button class="btn" type="submit">Send a runner</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section id="what-we-handle" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">What We Handle</h2>
-			<div class="services-grid">
-				<div class="service-card">
+			<div class="services-grid cards">
+				<div class="service-card card">
 					<div class="icon">🛒</div>
-					<h4>Grocery Runs</h4>
+					<h3 class="h-small">Grocery Runs</h3>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">💳</div>
-					<h4>Bill Payments</h4>
+					<h3 class="h-small">Bill Payments</h3>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">📄</div>
-					<h4>Document Pickup</h4>
+					<h3 class="h-small">Document Pickup</h3>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">🎁</div>
-					<h4>Gift Delivery</h4>
+					<h3 class="h-small">Gift Delivery</h3>
 				</div>
 			</div>
 		</div>
 	</section>
 
-
-
-	<section class="e11-x">
+	<section class="s-part p-steps" id="how-runners-work">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Errand rates</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Grocery run</span>
-						<span class="e11-sched-note">Up to 15 items, receipt included</span>
-					</div>
-					<div class="e11-sched-value">From ₦3,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Bill payment</span>
-						<span class="e11-sched-note">Bank, AEDC or council office, queue included</span>
-					</div>
-					<div class="e11-sched-value">From ₦2,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Document pickup</span>
-						<span class="e11-sched-note">Collected and dropped the same day</span>
-					</div>
-					<div class="e11-sched-value">From ₦1,500</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Gift delivery</span>
-						<span class="e11-sched-note">Wrapped, with your note attached</span>
-					</div>
-					<div class="e11-sched-value">From ₦4,000</div>
-				</div>
-			</div>
+			<h2 class="section-title">How runners work</h2>
+			<ol class="t-steps"><li><h3>Send the list</h3><p>Type it, photograph it, or record a voice note.</p></li><li><h3>Meet your runner</h3><p>Name, photo and number before they set off.</p></li><li><h3>Watch it happen</h3><p>Photos at the shelf if something is out of stock.</p></li></ol>
 		</div>
 	</section>
 
-	<section class="e11-x">
+
+	<section class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Your money, accounted for</h2>
@@ -235,28 +147,28 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>Which areas do you cover?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>Which areas do you cover?</h3></summary>
 				<p>Central Abuja the same day. Kubwa, Lugbe and Gwagwalada cost a little more and may run the next morning.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>How soon can a runner start?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>How soon can a runner start?</h3></summary>
 				<p>Most requests sent before 3pm are picked up within two hours.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Do I pay for items upfront?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Do I pay for items upfront?</h3></summary>
 				<p>For shopping above ₦20,000, yes. Smaller runs can be paid by transfer on delivery.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Need an Errand Run?</h2>
 			<p>Send us the details on WhatsApp and we'll take it from there.</p>
@@ -264,10 +176,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 QuickErrand. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">QuickErrand</p>
+				<div><h2>Find us</h2><address><span data-intl="Bangsar, Kuala Lumpur">Garki, Abuja</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 8am to 7pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#what-we-handle">Errands</a></li><li><a href="#price-an-errand">Prices</a></li><li><a href="#how-runners-work">Runners</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 QuickErrand. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -280,6 +199,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

@@ -26,13 +26,13 @@
 			--muted: #8fada2;
 			--accent: #34d399;
 			--card: #132621;
+			--on-accent: #121214;
+			--photo: url('/assets/images/church-2.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,126 +45,68 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5.5rem 0 4rem; text-align: center;
-			background:
-				linear-gradient(180deg, rgba(6,14,12,0.6) 0%, var(--bg) 92%),
-				url('/assets/images/church-2.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.85rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #06251b; }
-
 		.stats-strip { display: flex; justify-content: center; gap: 3rem; padding: 2.5rem 0; border-top: 1px solid rgba(52,211,153,0.15); border-bottom: 1px solid rgba(52,211,153,0.15); flex-wrap: wrap; }
 		.stat { text-align: center; }
 		.stat .num { font-size: 2rem; font-weight: 800; color: var(--accent); }
 		.stat .label { color: var(--muted); font-size: 0.85rem; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; }
-
 		.programs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.program-card { background: var(--card); border-radius: 10px; padding: 1.75rem; text-align: center; }
 		.program-card .icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-		.program-card h4 { margin-bottom: 0.5rem; }
+		.program-card h3 { margin-bottom: 0.5rem; }
 		.program-card p { color: var(--muted); font-size: 0.9rem; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.programs-grid { grid-template-columns: 1fr; }
 			.stats-strip { gap: 1.75rem; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/slant.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&amp;family=Barlow:wght@400;600;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&amp;family=Barlow:wght@400;600;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Hope Relief Foundation</div>
+				<div class="nav-links"><a href="#our-programs">Programs</a><a href="#this-weeks-outreach">Outreach</a><a href="#where-your-money-goes">Where money goes</a><a href="#contact">Volunteer</a></div>
+				<a class="nav-cta" href="#see-what-your-gift-does">Donate</a>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Community Relief & Development</div>
-			<h1>Hope Relief Foundation</h1>
+			<h1>No family should go to bed hungry.</h1>
 			<p class="tagline">Providing food, education, and healthcare support to underserved communities in
 				<span data-intl="Nairobi and beyond">Abuja and beyond</span>.</p>
-			<a href="#" class="btn btn-primary demo-cta">Support Our Work</a>
+			<a href="#see-what-your-gift-does" class="btn btn-primary">Support Our Work</a>
 		</div>
 	</header>
+
+	<main>
+	<section class="s-tool" id="see-what-your-gift-does">
+		<div class="wrap">
+			<h2 class="section-title">See what your gift does</h2>
+			<form class="t-panel" data-tool="give" data-intro="Hello Hope Relief Foundation. I would like to give."><div class="t-calc"><div class="t-body"><fieldset><legend>Amount</legend><div class="t-chips"><label class="t-chip"><input type="radio" name="amount" data-what="a health screening for one adult" /><span data-intl="$10">₦5,000</span></label><label class="t-chip"><input type="radio" name="amount" data-what="a food pack for a family of five, for a week" checked /><span data-intl="$30">₦15,000</span></label><label class="t-chip"><input type="radio" name="amount" data-what="a full school kit for one child" /><span data-intl="$40">₦20,000</span></label><label class="t-chip"><input type="radio" name="amount" data-what="a term of school fees for one child" /><span data-intl="$120">₦60,000</span></label></div></fieldset><fieldset><legend>How often</legend><div class="t-chips"><label class="t-chip"><input type="radio" name="often" value="once" checked />Once</label><label class="t-chip"><input type="radio" name="often" value="monthly" />Monthly</label></div></fieldset></div><div class="t-side"><p class="t-big" aria-live="polite"></p><button class="btn" type="submit">Give this</button></div></div></form>
+		</div>
+	</section>
+
 
 	<div class="stats-strip">
 		<div class="stat"><div class="num">12,000+</div><div class="label">People Reached</div></div>
@@ -172,32 +114,30 @@
 		<div class="stat"><div class="num">8 yrs</div><div class="label">Active in the Field</div></div>
 	</div>
 
-	<section>
+	<section id="our-programs" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">Our Programs</h2>
-			<div class="programs-grid">
-				<div class="program-card">
+			<div class="programs-grid cards">
+				<div class="program-card card">
 					<div class="icon">🍲</div>
-					<h4>Food Security</h4>
+					<h3 class="h-small">Food Security</h3>
 					<p>Monthly food distribution for vulnerable families.</p>
 				</div>
-				<div class="program-card">
+				<div class="program-card card">
 					<div class="icon">📚</div>
-					<h4>Education Support</h4>
+					<h3 class="h-small">Education Support</h3>
 					<p>School supplies and scholarships for children in need.</p>
 				</div>
-				<div class="program-card">
+				<div class="program-card card">
 					<div class="icon">🏥</div>
-					<h4>Health Outreach</h4>
+					<h3 class="h-small">Health Outreach</h3>
 					<p>Free basic health screenings in rural communities.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-
-
-	<section class="e11-x">
+	<section id="this-weeks-outreach" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">This week&rsquo;s outreach</h2>
@@ -210,65 +150,36 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-bars beside" id="where-your-money-goes">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">What your gift covers</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Food pack</span>
-						<span class="e11-sched-note">Feeds a family of five for a week</span>
-					</div>
-					<div class="e11-sched-value">₦15,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">School kit</span>
-						<span class="e11-sched-note">Bag, uniform, books and sandals for one child</span>
-					</div>
-					<div class="e11-sched-value">₦20,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Health screening</span>
-						<span class="e11-sched-note">Blood pressure, sugar and malaria test for one adult</span>
-					</div>
-					<div class="e11-sched-value">₦5,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Scholarship</span>
-						<span class="e11-sched-note">One term of fees, paid straight to the school</span>
-					</div>
-					<div class="e11-sched-value">₦60,000</div>
-				</div>
-			</div>
+			<h2 class="section-title">Where your money goes</h2>
+			<ul class="t-bars"><li><div><span>Food and supplies</span><span>62%</span></div><i style="--w:62%"></i></li><li><div><span>School fees and kits</span><span>21%</span></div><i style="--w:21%"></i></li><li><div><span>Health outreach</span><span>11%</span></div><i style="--w:11%"></i></li><li><div><span>Running costs</span><span>6%</span></div><i style="--w:6%"></i></li></ul>
 		</div>
 	</section>
 
-	<section class="e11-x">
+
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>How can I donate?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>How can I donate?</h3></summary>
 				<p>By bank transfer. Message us for account details and we send a receipt once your gift arrives.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Can I volunteer?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Can I volunteer?</h3></summary>
 				<p>Yes. Sign up for one outreach at a time. Most roles need no experience, just a free Saturday morning.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>How do you choose communities?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>How do you choose communities?</h3></summary>
 				<p>Local leaders and health workers refer families to us. We visit each community before the first outreach.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Get Involved</h2>
 			<p>Volunteer, partner with us, or make a donation.</p>
@@ -276,10 +187,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Hope Relief Foundation. Fictional nonprofit for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Hope Relief Foundation</p>
+				<div><h2>Find us</h2><address><span data-intl="Westlands, Nairobi">Kubwa, Abuja</span></address></div>
+				<div><h2>Hours</h2><ul><li>Office, Mon to Fri, 9am to 4pm</li><li>Outreach, Saturdays</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#our-programs">Programs</a></li><li><a href="#this-weeks-outreach">Outreach</a></li><li><a href="#where-your-money-goes">Where money goes</a></li><li><a href="#contact">Volunteer</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Hope Relief Foundation. Fictional nonprofit for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -292,6 +210,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

@@ -1,0 +1,52 @@
+/* Poster: giant condensed capitals over a full photo, hard edges, solid bands. */
+body { font-family: 'Inter', system-ui, sans-serif; }
+h1, .section-title, .e11-feature-title, .card h3, .e11-sched-value { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+
+header.hero { isolation: isolate; background: #0a0a0a; color: #fff; }
+header.hero::before { position: absolute; inset: 0; z-index: -2; background-position: center 38%; }
+header.hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(5, 5, 5, 0.92) 12%, rgba(5, 5, 5, 0.5) 60%, rgba(5, 5, 5, 0.25)); }
+header.hero .wrap { max-width: none; padding: 0; display: grid; grid-template-columns: 1fr auto; min-height: 88vh; grid-template-rows: 1fr auto auto; }
+.eyebrow { grid-column: 1 / -1; align-self: end; padding: 0 4vw 0.75rem; text-transform: uppercase; letter-spacing: 0.12em; color: #fff; }
+h1 { grid-column: 1 / -1; padding: 0 4vw 1.5rem; font-size: clamp(3.4rem, 13vw, 12rem); line-height: 0.95; color: #fff; }
+.tagline { max-width: none; padding: 1.75rem 4vw; background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.tagline:last-child { grid-column: 1 / -1; }
+header.hero .btn { display: grid; place-items: center; padding: 1rem 4vw; border: 0; background: var(--on-accent); color: var(--accent); }
+.btn { text-transform: uppercase; letter-spacing: 0.04em; }
+
+.section-title { font-size: clamp(2.8rem, 8vw, 6rem); line-height: 1; text-align: left; margin-bottom: 2.5rem; }
+.s-text p { font-size: clamp(1.25rem, 2.4vw, 1.8rem); line-height: 1.5; max-width: 52rem; color: var(--text); text-align: left; margin: 0; }
+
+.cards { gap: 0; border-top: 6px solid var(--accent); }
+.card { border-radius: 0; background: none; border: 0; border-right: 1px solid var(--line); padding: 2rem 1.75rem 2.5rem; text-align: left; box-shadow: none; }
+.card:last-child { border-right: 0; }
+.card:hover { background: var(--accent); }
+.card:hover :is(h3, p, .icon) { color: var(--on-accent); }
+.card h3 { font-size: 1.9rem; line-height: 1.1; color: var(--text); }
+.pics { gap: 0; max-width: none; }
+
+.rows { max-width: none; }
+.row { border-bottom: 2px solid var(--line); padding: 1.5rem 0; }
+.e11-sched-label { font-size: 1.35rem; }
+.e11-sched-value { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+
+.s-feature { background: var(--accent); color: var(--on-accent); }
+.s-feature .section-title { font-family: inherit; font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+.e11-feature-title { font-size: clamp(3rem, 9vw, 7.5rem); line-height: 0.98; }
+.s-faq .e11-faq { display: grid; gap: 0 3rem; }
+.e11-faq-item { border-top: 2px solid var(--text); }
+.contact .wrap { border-top: 6px solid var(--accent); padding-top: 3rem; }
+.contact { text-align: left; }
+.contact p { color: var(--muted); }
+.contact .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+@media (min-width: 801px) { .s-faq .e11-faq { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 800px) {
+  header.hero .wrap { grid-template-columns: 1fr; min-height: 80vh; grid-template-rows: 1fr; }
+  .card { border-right: 0; border-bottom: 1px solid var(--line); padding: 1.5rem 0; }
+  .card:hover { background: none; }
+  .card:hover :is(h3, p, .icon) { color: inherit; }
+}
+@media (prefers-reduced-motion: no-preference) { header.hero::before { animation: d-zoom 10s ease-out; } }
+
+/* what parts.css borrows */
+.d { --hf: 'Anton', Impact, sans-serif; --rad: 0px; --edge: 0; --lift: none; }

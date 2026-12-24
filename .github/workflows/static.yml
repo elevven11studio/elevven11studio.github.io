@@ -93,6 +93,8 @@ jobs:
           npx --yes esbuild@0.28 _site/assets/style.css --minify --allow-overwrite --outfile=_site/assets/style.css
           npx --yes esbuild@0.28 _site/assets/main.js --minify --allow-overwrite --outfile=_site/assets/main.js
           npx --yes esbuild@0.28 _site/assets/shell.js --minify --allow-overwrite --outfile=_site/assets/shell.js
+          npx --yes esbuild@0.28 _site/assets/holiday.css _site/assets/holiday.js --minify --allow-overwrite --outdir=_site/assets
+          npx --yes esbuild@0.28 _site/assets/demos/demo.css _site/assets/demos/parts.css _site/assets/demos/looks/*.css _site/assets/demos/demo.js _site/assets/demos/parts.js --minify --allow-overwrite --outdir=_site/assets/demos
           ls -l _site/assets/style.css _site/assets/main.js _site/assets/shell.js
 
       # Same for the Tools section: shared files first, then the per-tool

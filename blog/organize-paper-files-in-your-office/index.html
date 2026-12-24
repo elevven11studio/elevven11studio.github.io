@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -175,7 +175,7 @@
 				<h2 id="track-every-check-out">Track every check-out</h2>
 				<p>This is where most offices fail. Files leave the records room and never come back. Fix it with a simple rule: <strong>no file leaves without being signed out.</strong></p>
 				<p>Record each check-out with:</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Detail</th><th>Example</th></tr></thead><tbody><tr><td>File reference</td><td><code>CL-0145</code></td></tr><tr><td>Taken by</td><td>Mrs. Okafor, Legal</td></tr><tr><td>Date out</td><td>3 November</td></tr><tr><td>Return by</td><td>10 November</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Detail, Example"><table><thead><tr><th>Detail</th><th>Example</th></tr></thead><tbody><tr><td>File reference</td><td><code>CL-0145</code></td></tr><tr><td>Taken by</td><td>Mrs. Okafor, Legal</td></tr><tr><td>Date out</td><td>3 November</td></tr><tr><td>Return by</td><td>10 November</td></tr></tbody></table></div>
 				<p>When the file comes back, record the return. Once a week, check for anything past its return date and follow up. Treat a file nobody can find as <strong>missing</strong> and write that down too, so it does not quietly disappear from memory.</p>
 				<h2 id="scan-what-you-search-often">Scan what you search often</h2>
 				<p>Scanning does not replace the paper archive, but it saves trips to the records room. Start with files people ask for most: contracts, title documents, staff appointment letters. Keep the paper original and note in your register that a scan exists.</p>

@@ -1,0 +1,54 @@
+/* Luxe: fine serif, wide spacing, a framed photo and thin lines. Dark palettes. */
+body { font-family: 'Montserrat', system-ui, sans-serif; font-size: 0.97rem; text-align: center; }
+h1, .section-title, .e11-feature-title, .card h3, .brand, .e11-quote p { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; text-transform: none; font-style: normal; }
+
+header.hero { isolation: isolate; display: grid; place-items: center; min-height: 92vh; padding: 5rem 1.5rem; color: #fff; }
+header.hero::before { position: absolute; inset: 0; z-index: -2; }
+header.hero::after { content: ''; position: absolute; inset: clamp(0.9rem, 2.5vw, 2rem); z-index: -1; border: 1px solid var(--accent); outline: 6rem solid rgba(8, 7, 6, 0.58); background: rgba(8, 7, 6, 0.58); }
+header.hero { overflow: clip; }
+.eyebrow { text-transform: uppercase; letter-spacing: 0.38em; font-size: 0.74rem; font-weight: 500; color: #fff; margin-bottom: 1.5rem; }
+h1 { font-size: clamp(3.4rem, 9vw, 7.6rem); line-height: 0.98; color: #fff; }
+h1 :is(em, i) { color: var(--accent); font-style: italic; }
+.tagline { margin: 1.75rem auto 2.25rem; color: #f1ede6; font-size: 1.05rem; }
+.hero-actions { justify-content: center; }
+.btn { border-width: 1px; border-radius: 0; padding: 1rem 2.4rem; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.74rem; font-weight: 600; }
+header.hero .btn { background: transparent; color: #fff; border-color: var(--accent); }
+header.hero .btn:first-of-type:hover { background: var(--accent); color: var(--on-accent); }
+
+.section-title { font-size: clamp(2.6rem, 5vw, 4rem); color: var(--text); }
+.section-title::after { content: ''; display: block; width: 1px; height: 3.5rem; margin: 1.25rem auto 0; background: var(--accent); }
+section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+.s-text p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.45; color: var(--text); max-width: 44rem; margin: 0 auto; }
+
+.card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0.5rem 1.5rem 1.5rem; text-align: center; }
+.card h3 { font-size: 1.75rem; color: var(--text); }
+.card.product .info { padding: 1.25rem 0 0; }
+.card.product { padding-inline: 0; }
+.e11-x-num { background: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; }
+.row { flex-direction: column; align-items: center; gap: 0.4rem; padding: 1.75rem 0; border: 0; }
+.row + .row::before { content: '◆'; font-size: 0.5rem; color: var(--accent); transform: translateY(-1.75rem); }
+.e11-sched-label { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 1.8rem; }
+.e11-sched-value { font-size: 0.95rem; letter-spacing: 0.08em; font-weight: 500; }
+
+.e11-feature { max-width: 760px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; border: 1px solid var(--accent); outline: 1px solid var(--line); outline-offset: 10px; }
+.e11-feature-eyebrow { text-transform: uppercase; letter-spacing: 0.3em; font-size: 0.72rem; font-weight: 500; color: var(--label); }
+.e11-feature-title { font-size: clamp(2.4rem, 5vw, 3.8rem); }
+.e11-feature-meta { color: var(--label); font-weight: 500; }
+.e11-feature p { margin: 0 auto; color: var(--muted); }
+.e11-quote { border: 0; background: none; padding: 0 1.5rem; }
+.e11-quote p { font-size: 1.7rem; line-height: 1.35; }
+.e11-faq-item h3 { font-weight: 600; }
+.contact { border-top: 1px solid var(--line); }
+.contact p { color: var(--muted); }
+.contact .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.wa-form { text-align: left; }
+
+@media (min-width: 801px) {
+  .cards:not(.shop) { gap: 0; }
+  .cards:not(.shop) > .card + .card { border-left: 1px solid var(--line); }
+  .e11-faq { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0 3rem; }
+}
+@media (prefers-reduced-motion: no-preference) { header.hero::before { animation: d-zoom 14s ease-out; } }
+
+/* what parts.css borrows */
+.d { --hf: 'Cormorant Garamond', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }

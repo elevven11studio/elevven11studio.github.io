@@ -24,15 +24,15 @@
 			--bg: #0a1128;
 			--text: #eef1f8;
 			--muted: #9aa4c2;
-			--accent: #4f7cff;
+			--accent: #527eff;
 			--card: #101a3d;
+			--on-accent: #121214;
+			--photo: url('/assets/images/consultant.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -46,130 +46,68 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5rem 0 3.5rem; text-align: center;
-			background:
-				radial-gradient(circle at 50% 0%, rgba(79,124,255,0.25), transparent 60%),
-				linear-gradient(180deg, rgba(10,17,40,.5), rgba(10,17,40,.94) 88%),
-				url('/assets/images/consultant.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.75rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #fff; }
-
 		.stats-strip { display: flex; justify-content: center; gap: 3rem; padding: 2.5rem 0; border-top: 1px solid rgba(255,255,255,0.08); border-bottom: 1px solid rgba(255,255,255,0.08); flex-wrap: wrap; }
 		.stat { text-align: center; }
 		.stat .num { font-size: 2rem; font-weight: 800; color: var(--accent); }
 		.stat .label { color: var(--muted); font-size: 0.85rem; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; text-align: center; }
-
 		.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.service-card { background: var(--card); border-radius: 10px; padding: 1.75rem; }
-		.service-card h4 { color: var(--accent); margin-bottom: 0.5rem; }
+		.service-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
 		.service-card p { color: var(--muted); font-size: 0.9rem; }
-
 		.testimonial { text-align: center; }
 		.testimonial blockquote { font-size: 1.2rem; font-style: italic; max-width: 620px; margin: 0 auto 1rem; }
 		.testimonial cite { color: var(--muted); font-style: normal; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.services-grid { grid-template-columns: 1fr; }
 			.stats-strip { gap: 1.75rem; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/swiss.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Femi Balogun</div>
+				<div class="nav-links"><a href="#how-i-help">How I help</a><a href="#one-client-three-months">Results</a><a href="#ways-to-work-together">Ways to work</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Business Growth Consultant</div>
-			<h1>Femi Balogun</h1>
-			<p class="tagline">I help small businesses fix what's leaking revenue: pricing, operations, and
-				growth strategy that actually gets implemented.</p>
-			<a href="#" class="btn btn-primary demo-cta">Book a Free Call</a>
+			<h1>Find the leak. Fix the leak. Keep the profit.</h1>
+			<p class="tagline">Pricing, operations and growth work for small businesses, taken all the way to done.</p>
+			<a href="#book-a-20-minute-call" class="btn btn-primary">Book a Free Call</a>
 		</div>
 	</header>
+
+	<main>
+	<section class="s-tool" id="book-a-20-minute-call">
+		<div class="wrap">
+			<h2 class="section-title">Book a 20-minute call</h2>
+			<form class="t-panel" data-tool="book" data-intro="Hello Femi Balogun. Book a 20-minute call"><div class="t-body t-fields"><label><span class="t-lab">What is the problem?</span><select name="what-is-the-problem"><option>Sales are flat</option><option>Costs keep rising</option><option>I set prices by guessing</option><option>Everything depends on me</option></select></label><label><span class="t-lab">Day</span><select name="Day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></label><fieldset class="t-slots"><legend>Time</legend><div class="t-chips"><label class="t-chip"><input type="radio" name="time" value="9:00" />9:00</label><label class="t-chip"><input type="radio" name="time" value="10:30" />10:30</label><label class="t-chip"><input type="radio" name="time" value="12:00" />12:00</label><label class="t-chip"><input type="radio" name="time" value="2:30" />2:30</label><label class="t-chip"><input type="radio" name="time" value="4:00" />4:00</label></div></fieldset><div class="t-send"><button class="btn" type="submit">Request this time</button><span class="t-err" role="status"></span></div></div></form>
+		</div>
+	</section>
+
 
 	<div class="stats-strip">
 		<div class="stat"><div class="num">60+</div><div class="label">Businesses Advised</div></div>
@@ -177,63 +115,53 @@
 		<div class="stat"><div class="num">₦200M+</div><div class="label">Client Revenue Impact</div></div>
 	</div>
 
-	<section>
+	<section id="how-i-help" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">How I Help</h2>
-			<div class="services-grid">
-				<div class="service-card">
-					<h4>Growth Strategy</h4>
+			<div class="services-grid cards">
+				<div class="service-card card">
+					<h3 class="h-small">Growth Strategy</h3>
 					<p>A clear, practical plan to grow revenue over the next 6–12 months.</p>
 				</div>
-				<div class="service-card">
-					<h4>Operations Review</h4>
+				<div class="service-card card">
+					<h3 class="h-small">Operations Review</h3>
 					<p>Find the bottlenecks quietly costing you time and money.</p>
 				</div>
-				<div class="service-card">
-					<h4>Pricing & Positioning</h4>
+				<div class="service-card card">
+					<h3 class="h-small">Pricing & Positioning</h3>
 					<p>Price with confidence and stand out from competitors.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="testimonial">
-		<div class="wrap">
-			<blockquote>"Femi restructured our pricing in one session and we saw the difference in the next
-				month's numbers."</blockquote>
-			<cite>A client, retail business owner</cite>
-		</div>
-	</section>
-
-
-
-	<section class="e11-x">
+	<section id="ways-to-work-together" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Ways to work together</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Discovery call</span>
 						<span class="e11-sched-note">Understand the problem, no charge</span>
 					</div>
 					<div class="e11-sched-value">20 minutes</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Strategy intensive</span>
 						<span class="e11-sched-note">One session, one decision made</span>
 					</div>
 					<div class="e11-sched-value">Half day</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Project engagement</span>
 						<span class="e11-sched-note">Scoped work with clear deliverables</span>
 					</div>
 					<div class="e11-sched-value">4 – 12 weeks</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Advisory retainer</span>
 						<span class="e11-sched-note">Ongoing counsel, monthly</span>
@@ -244,41 +172,45 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-case" id="one-client-three-months">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Start with a call</h2>
-			<div class="e11-feature">
-				<div class="e11-feature-eyebrow">First step</div>
-				<h3 class="e11-feature-title">A free 20-minute discovery call</h3>
-				<div class="e11-feature-meta">No pitch deck · no obligation</div>
-				<p>We talk through what you are facing and I tell you honestly whether I can help, and what it would take. If I am not the right person, I will say so.</p>
-			</div>
+			<h2 class="section-title">One client, three months</h2>
+			<p class="t-sub">Retail business, 2 shops</p>
+			<div class="t-case"><div><h3>Before</h3><p>Twelve percent of stock sold below cost and nobody knew which items.</p></div><div><h3>What we did</h3><p>Repriced 340 items, dropped 60, and gave each shop a weekly margin sheet.</p></div><div><h3>After</h3><p>Margins up by a third, with the same customers and the same rent.</p></div></div>
 		</div>
 	</section>
 
-	<section class="e11-x">
+
+	<section class="s-quote beside testimonial">
+		<div class="wrap">
+			<blockquote>"Femi restructured our pricing in one session and we saw the difference in the next
+				month's numbers."</blockquote>
+			<cite>A client, retail business owner</cite>
+		</div>
+	</section>
+
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>How do engagements work?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>How do engagements work?</h3></summary>
 				<p>A short discovery call first, then a written proposal with scope, timeline and cost.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Do you work with small businesses?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Do you work with small businesses?</h3></summary>
 				<p>Yes. Scope is sized to the business, not the other way round.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>What are your rates?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>What are your rates?</h3></summary>
 				<p>Quoted per engagement rather than hourly, so the cost is known before we start.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Let's Talk About Your Business</h2>
 			<p>Based in Lagos. Book a free 20-minute call to see if we're a fit.</p>
@@ -286,10 +218,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Femi Balogun Consulting. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Femi Balogun</p>
+				<div><h2>Find us</h2><address>Yaba, Lagos</address></div>
+				<div><h2>Hours</h2><ul><li>Calls, Mon to Fri, 9am to 5pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#how-i-help">How I help</a></li><li><a href="#one-client-three-months">Results</a></li><li><a href="#ways-to-work-together">Ways to work</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Femi Balogun Consulting. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -301,6 +240,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

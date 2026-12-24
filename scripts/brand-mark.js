@@ -60,4 +60,4 @@ function roundIconSvg() {
 `;
 }
 
-module.exports = { markShapes, watermark, iconSvg, roundIconSvg, GRADIENT };
+module.exports = { digits, markShapes, watermark, iconSvg, roundIconSvg, GRADIENT };

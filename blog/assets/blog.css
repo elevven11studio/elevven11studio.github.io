@@ -5,6 +5,7 @@
 
 .blog-page .b-head { padding-bottom: 0; }
 .blog-page .b-head h1 { max-width: 760px; line-height: 1.15; }
+.blog-page .b-head .crumbs { margin-bottom: 1.25rem; }
 .b-byline { color: var(--text-muted); font-size: 0.92rem; }
 .blog-page .b-body { padding-top: 1.5rem; }
 
@@ -39,6 +40,7 @@
 .b-table th, .b-table td { padding: 0.65rem 0.9rem; text-align: left; border-bottom: 1px solid var(--hairline); vertical-align: top; }
 .b-table th { color: var(--text-primary); background: var(--bg-secondary); font-weight: 700; white-space: nowrap; }
 .b-table td { color: var(--text-secondary); }
+.b-table thead td { background: var(--bg-secondary); }
 .b-table tr:last-child td { border-bottom: 0; }
 
 .b-share { max-width: 760px; margin-top: 2.5rem; padding-top: 1.5rem; border-top: 1px solid var(--hairline); }

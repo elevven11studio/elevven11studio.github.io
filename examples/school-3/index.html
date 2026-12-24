@@ -26,13 +26,13 @@
 			--muted: #8f97b3;
 			--accent: #818cf8;
 			--card: #12172a;
+			--on-accent: #121214;
+			--photo: url('/assets/images/school-3.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,138 +45,78 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 6rem 0 4rem; text-align: center;
-			background:
-				radial-gradient(circle at 50% 0%, rgba(129,140,248,0.2), transparent 60%),
-				linear-gradient(180deg, rgba(6,8,16,0.6) 0%, var(--bg) 92%),
-				url('/assets/images/school-3.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.85rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 500px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #0b0f19; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; }
-
 		.tracks-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.track-card { background: var(--card); border-radius: 10px; padding: 1.75rem; border: 1px solid rgba(129,140,248,0.15); }
-		.track-card h4 { color: var(--accent); margin-bottom: 0.5rem; }
+		.track-card h3 { color: var(--accent); margin-bottom: 0.5rem; }
 		.track-card p { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.75rem; }
 		.track-card .dur { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.tracks-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/tech.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">TechSkills Academy</div>
+				<div class="nav-links"><a href="#our-tracks">Tracks</a><a href="#next-cohorts">Cohorts</a><a href="#what-you-will-build">Curriculum</a><a href="#fees">Fees</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Learn to Code, Get Hired</div>
-			<h1>TechSkills Academy</h1>
-			<p class="tagline">Practical, job-focused tech training for beginners. No experience required.
-				<span data-intl="Based in London.">Based in Lagos, Nigeria.</span></p>
-			<a href="#" class="btn btn-primary demo-cta">Apply for the Next Cohort</a>
+			<h1>From zero code to first job.</h1>
+			<p class="tagline">Practical tech training for beginners, taught by people who do the work.</p>
+			<a href="#contact" class="btn btn-primary">Apply for the Next Cohort</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="which-track-fits-you">
+		<div class="wrap">
+			<h2 class="section-title">Which track fits you?</h2>
+			<div class="t-panel" data-tool="ask"><div class="t-ask"><div class="t-qs"><button type="button" aria-pressed="true" data-a="UI/UX Design" data-n="8 weeks. No drawing skills needed."><span>I like how things look</span></button><button type="button" aria-pressed="false" data-a="Frontend Development" data-n="12 weeks. You ship five projects."><span>I like solving puzzles</span></button><button type="button" aria-pressed="false" data-a="Data Analysis" data-n="10 weeks. Bring your own spreadsheet."><span>I like numbers and patterns</span></button><button type="button" aria-pressed="false" data-a="Free coding workshop" data-n="One Saturday, then decide."><span>I honestly do not know</span></button></div><div class="t-ans" aria-live="polite"><strong>UI/UX Design</strong><p>8 weeks. No drawing skills needed.</p></div></div></div>
+		</div>
+	</section>
+
+
+	<section id="our-tracks" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">Our Tracks</h2>
-			<div class="tracks-grid">
-				<div class="track-card">
-					<h4>Frontend Development</h4>
+			<div class="tracks-grid cards">
+				<div class="track-card card">
+					<h3 class="h-small">Frontend Development</h3>
 					<p>HTML, CSS, JavaScript, and React. Build real projects from day one.</p>
 					<div class="dur">12 weeks</div>
 				</div>
-				<div class="track-card">
-					<h4>Data Analysis</h4>
+				<div class="track-card card">
+					<h3 class="h-small">Data Analysis</h3>
 					<p>Excel, SQL, and Python for anyone who wants to work with data.</p>
 					<div class="dur">10 weeks</div>
 				</div>
-				<div class="track-card">
-					<h4>UI/UX Design</h4>
+				<div class="track-card card">
+					<h3 class="h-small">UI/UX Design</h3>
 					<p>Figma, design systems, and a portfolio-ready capstone project.</p>
 					<div class="dur">8 weeks</div>
 				</div>
@@ -184,35 +124,33 @@
 		</div>
 	</section>
 
-
-
-	<section class="e11-x">
+	<section id="next-cohorts" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Next cohorts</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Frontend Development</span>
 						<span class="e11-sched-note">Weekday evenings, 6 – 9pm</span>
 					</div>
 					<div class="e11-sched-value">Jan 12</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Data Analysis</span>
 						<span class="e11-sched-note">Saturdays 10 – 4, in person</span>
 					</div>
 					<div class="e11-sched-value">Jan 17</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">UI/UX Design</span>
 						<span class="e11-sched-note">Weekday evenings, online</span>
 					</div>
 					<div class="e11-sched-value">Feb 2</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Intro to coding workshop</span>
 						<span class="e11-sched-note">Free, one Saturday, for complete beginners</span>
@@ -223,41 +161,43 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-plans" id="fees">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">How to apply</h2>
-			<div class="e11-feature">
-				<div class="e11-feature-eyebrow">Three steps</div>
-				<h3 class="e11-feature-title">From form to first class in under a month</h3>
-				<div class="e11-feature-meta">Online form · logic quiz · mentor call</div>
-				<p>Fill in a 5-minute form, then take a short logic quiz. No coding is needed. A mentor calls to help you pick a track, and your offer arrives by email within 3 working days.</p>
-			</div>
+			<h2 class="section-title">Fees</h2>
+			<div class="t-plans"><div class="t-plan"><h3>Pay once</h3><p class="cost"><b data-intl="£950">₦250,000</b>per track</p><ul><li>Save the most</li><li>Laptop loan available</li></ul></div><div class="t-plan top"><h3>Three parts</h3><p class="cost"><b data-intl="£350">₦95,000</b>a month, 3 months</p><ul><li>No interest</li><li>Pause once if life happens</li></ul></div><div class="t-plan"><h3>Scholarship</h3><p class="cost"><b data-intl="£0">₦0</b>for 5 people per cohort</p><ul><li>Short essay</li><li>Decided in 7 days</li></ul></div></div>
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>Do I need my own laptop?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>Do I need my own laptop?</h3></summary>
 				<p>Yes. Any laptop with at least 8GB of RAM works. We can point you to a trusted refurbished seller if you need one.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Can I study while working full time?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Can I study while working full time?</h3></summary>
 				<p>Yes. Classes run in the evenings or on Saturdays, and every session is recorded.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Can I pay in instalments?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Can I pay in instalments?</h3></summary>
 				<p>Yes. Pay 40% to hold your seat, then the balance in two monthly instalments.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section class="s-part p-dates" id="what-you-will-build">
+		<div class="wrap">
+			<h2 class="section-title">What you will build</h2>
+			<ol class="t-dates"><li><div class="when">Week 2</div><h3>Your own page</h3><p>Live on the internet</p></li><li><div class="when">Week 5</div><h3>A working shop</h3><p>With a cart that adds up</p></li><li><div class="when">Week 8</div><h3>A team project</h3><p>Real client, real deadline</p></li><li><div class="when">Week 12</div><h3>Your portfolio</h3><p>Reviewed by a hiring manager</p></li></ol>
+		</div>
+	</section>
+
+
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Cohorts Start Monthly</h2>
 			<p>Payment plans available. Scholarships for select candidates.</p>
@@ -265,10 +205,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 TechSkills Academy. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">TechSkills Academy</p>
+				<div><h2>Find us</h2><address><span data-intl="Shoreditch, London">Yaba, Lagos</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 9am to 9pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#our-tracks">Tracks</a></li><li><a href="#next-cohorts">Cohorts</a></li><li><a href="#what-you-will-build">Curriculum</a></li><li><a href="#fees">Fees</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 TechSkills Academy. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -281,6 +228,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

@@ -23,16 +23,16 @@
 		:root {
 			--bg: #f4f8fb;
 			--text: #101828;
-			--muted: #5c6b7a;
-			--accent: #0284c7;
+			--muted: #5b6a79;
+			--accent: #026ea6;
 			--card: #ffffff;
+			--on-accent: #fff;
+			--photo: url('/assets/images/small-business-2.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,206 +45,116 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5rem 0 4rem; text-align: center; color: #fff;
-			background:
-				linear-gradient(160deg, rgba(2,132,199,.85), rgba(8,20,30,.6)),
-				url('/assets/images/small-business-2.webp') center/cover no-repeat;
-		}
-		.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; opacity: 0.85; }
-		h1 { font-size: 2.75rem; margin-bottom: 1rem; }
-		.tagline { font-size: 1.1rem; max-width: 480px; margin: 0 auto 2rem; opacity: 0.9; }
-		.btn { display: inline-block; padding: 0.9rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: #fff; color: var(--accent); }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; text-align: center; }
-
 		.services-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 		.service-card { background: var(--card); border-radius: 10px; padding: 1.5rem 1rem; text-align: center; box-shadow: 0 2px 10px rgba(2,132,199,0.08); }
 		.service-card .icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
-		.service-card h4 { font-size: 0.95rem; }
-
+		.service-card h3 { font-size: 0.95rem; }
 		.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 		.info-card { background: var(--card); border-radius: 10px; padding: 1.75rem; }
-		.info-card h4 { color: var(--accent); margin-bottom: 0.75rem; }
+		.info-card h3 { color: var(--accent); margin-bottom: 0.75rem; }
 		.info-card p { color: var(--muted); }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-		.contact .btn-primary { background: var(--accent); color: #fff; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(0,0,0,0.06); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2rem; }
 			.services-grid { grid-template-columns: repeat(2, 1fr); }
 			.info-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/bento.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Bright Spark Electronics</div>
+				<div class="nav-links"><a href="#get-a-repair-price">Repair prices</a><a href="#repair-warranty">Warranty</a><a href="#visit-us">Visit</a></div>
+				<span class="open-now" data-open="1-6 9-19"></span>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Phones · Gadgets · Repairs</div>
-			<h1>Bright Spark Electronics</h1>
-			<p class="tagline">Genuine phones and accessories, plus fast, reliable repairs while you wait.</p>
-			<a href="#" class="btn btn-primary demo-cta">Visit The Shop</a>
+			<h1>Cracked screen? Give us an hour.</h1>
+			<p class="tagline">Phones, accessories and while-you-wait repairs in Onitsha.</p>
+			<a href="#visit-us" class="btn btn-primary">Visit The Shop</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="get-a-repair-price">
+		<div class="wrap">
+			<h2 class="section-title">Get a repair price</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello Bright Spark Electronics. Get a repair price"><div class="t-calc"><div class="t-body"><fieldset><legend>What is broken?</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Android screen" data-p="25000" data-u="0" checked /><span>Android screen</span><b>₦25,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="iPhone screen" data-p="60000" data-u="0" /><span>iPhone screen</span><b>₦60,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Battery" data-p="12000" data-u="0" /><span>Battery</span><b>₦12,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Charging port" data-p="8000" data-u="0" /><span>Charging port</span><b>₦8,000</b></label></div></fieldset><fieldset><legend>Extras</legend><div class="t-opts"><label class="t-opt"><input type="checkbox" data-add="Screen protector" data-p="2500" data-u="0" /><span>Screen protector</span><b>+₦2,500</b></label><label class="t-opt"><input type="checkbox" data-add="Data backup" data-p="5000" data-u="0" /><span>Data backup</span><b>+₦5,000</b></label></div></fieldset></div><div class="t-side"><div><p>Your estimate</p><output aria-live="polite" tabindex="-1">&nbsp;</output></div><button class="btn" type="submit">Book this repair</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">What We Offer</h2>
-			<div class="services-grid">
-				<div class="service-card">
+			<div class="services-grid cards">
+				<div class="service-card card">
 					<div class="icon">📱</div>
-					<h4>Phones</h4>
+					<h3 class="h-small">Phones</h3>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">🔧</div>
-					<h4>Repairs</h4>
+					<h3 class="h-small">Repairs</h3>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">🎧</div>
-					<h4>Accessories</h4>
+					<h3 class="h-small">Accessories</h3>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">🔋</div>
-					<h4>Batteries & Parts</h4>
+					<h3 class="h-small">Batteries & Parts</h3>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section>
+	<section id="visit-us" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">Visit Us</h2>
-			<div class="info-grid">
-				<div class="info-card">
-					<h4>Shop Hours</h4>
+			<div class="info-grid cards">
+				<div class="info-card card">
+					<h3 class="h-small">Shop Hours</h3>
 					<p>Monday – Saturday: 9am – 7pm</p>
 				</div>
-				<div class="info-card">
-					<h4>Location</h4>
+				<div class="info-card card">
+					<h3 class="h-small">Location</h3>
 					<p>Shop 14, Bright Spark Plaza, Onitsha</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-
-
-	<section class="e11-x">
+	<section class="s-part p-steps" id="while-you-wait">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Repair prices</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Android screen</span>
-						<span class="e11-sched-note">Most models, about an hour</span>
-					</div>
-					<div class="e11-sched-value">From ₦25,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">iPhone screen</span>
-						<span class="e11-sched-note">Original or high-grade, same day</span>
-					</div>
-					<div class="e11-sched-value">From ₦60,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Battery replacement</span>
-						<span class="e11-sched-note">Around 30 minutes</span>
-					</div>
-					<div class="e11-sched-value">From ₦12,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Charging port</span>
-						<span class="e11-sched-note">Cleaned or replaced, 45 minutes</span>
-					</div>
-					<div class="e11-sched-value">From ₦8,000</div>
-				</div>
-			</div>
+			<h2 class="section-title">While you wait</h2>
+			<ol class="t-steps"><li><h3>Free check</h3><p>Ten minutes at the counter.</p></li><li><h3>You approve the price</h3><p>No fix, no fee.</p></li><li><h3>Test it with us</h3><p>Calls, camera, charging, before you pay.</p></li></ol>
 		</div>
 	</section>
 
-	<section class="e11-x">
+
+	<section id="repair-warranty" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Repair warranty</h2>
@@ -257,28 +167,28 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>Are your phones genuine?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>Are your phones genuine?</h3></summary>
 				<p>Yes. Every phone is sealed, and we check the IMEI with you before you pay.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Do you take old phones in exchange?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Do you take old phones in exchange?</h3></summary>
 				<p>Yes. Bring it in and we value it on the spot against your new phone.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Will I lose my data during a repair?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Will I lose my data during a repair?</h3></summary>
 				<p>Screen, battery and port repairs don't touch your data. For anything else we tell you first and can back it up.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Need a Repair?</h2>
 			<p>Message us on WhatsApp with your device issue for a quick quote.</p>
@@ -286,10 +196,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Bright Spark Electronics. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Bright Spark Electronics</p>
+				<div><h2>Find us</h2><address>Shop 14, Bright Spark Plaza, Onitsha</address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 9am to 7pm</li><li>Sunday, closed</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#get-a-repair-price">Repair prices</a></li><li><a href="#repair-warranty">Warranty</a></li><li><a href="#visit-us">Visit</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Bright Spark Electronics. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -301,6 +218,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

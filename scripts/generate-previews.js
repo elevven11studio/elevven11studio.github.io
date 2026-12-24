@@ -30,6 +30,7 @@ const ROOT = path.resolve(__dirname, '..');
 const EXAMPLES = path.join(ROOT, 'examples');
 const OUT = path.join(ROOT, 'assets/previews');
 
+const WORKERS = 3;
 const SHOT = { width: 1280, height: 900 };
 // Portrait capture for the phone mockups used by the promo graphics. The
 // audience buys on phones, so showing the template as it actually renders
@@ -120,7 +121,7 @@ function startServer() {
 
   const { server, port } = await startServer();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'e11-shots-'));
-  const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'e11-profile-'));
+  const profiles = [];
   fs.mkdirSync(OUT, { recursive: true });
   const mobileDir = path.join(OUT, 'mobile');
   fs.mkdirSync(mobileDir, { recursive: true });
@@ -132,14 +133,25 @@ function startServer() {
   let thumbBytes = 0, ogBytes = 0, mobileCount = 0;
   const failed = [];
 
-  for (const [i, slug] of slugs.entries()) {
+  let next = 0;
+  // A few browsers at once, each with its own profile.
+  await Promise.all(Array.from({ length: WORKERS }, async () => {
+    const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'e11-profile-'));
+    profiles.push(profile);
+    while (next < slugs.length) {
+      const i = next++;
+      await capture(slugs[i], i, profile);
+    }
+  }));
+
+  async function capture(slug, i, profile) {
     const shot = path.join(tmp, `${slug}.png`);
     const result = await runBrowser(browser, [
       '--headless=new', '--disable-gpu', '--hide-scrollbars', '--no-sandbox',
       `--user-data-dir=${profile}`,
       '--no-first-run', '--no-default-browser-check', '--disable-extensions',
       '--disable-background-networking', '--disable-component-update', '--disable-sync',
-      '--metrics-recording-only', '--mute-audio',
+      '--metrics-recording-only', '--mute-audio', '--force-prefers-reduced-motion',
       '--virtual-time-budget=4000',
       `--window-size=${SHOT.width},${SHOT.height}`,
       `--screenshot=${shot}`,
@@ -149,7 +161,7 @@ function startServer() {
     if (result !== 'ok' || !fs.existsSync(shot)) {
       failed.push(slug);
       console.log(`  [${i + 1}/${slugs.length}] ${slug} - FAILED`);
-      continue;
+      return;
     }
 
     const thumb = path.join(OUT, `${slug}.webp`);
@@ -167,7 +179,7 @@ function startServer() {
       `--user-data-dir=${profile}`,
       '--no-first-run', '--no-default-browser-check', '--disable-extensions',
       '--disable-background-networking', '--disable-component-update', '--disable-sync',
-      '--metrics-recording-only', '--mute-audio',
+      '--metrics-recording-only', '--mute-audio', '--force-prefers-reduced-motion',
       '--virtual-time-budget=4000',
       `--window-size=${MOBILE.width},${MOBILE.height}`,
       `--screenshot=${mshot}`,
@@ -191,7 +203,7 @@ function startServer() {
 
   server.close();
   fs.rmSync(tmp, { recursive: true, force: true });
-  fs.rmSync(profile, { recursive: true, force: true });
+  profiles.forEach((dir) => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5 }));
 
   const done = slugs.length - failed.length;
   console.log(`\nwrote ${done * 2} files for ${done} demos`);

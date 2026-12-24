@@ -25,13 +25,13 @@
 			--text: #f3ecec;
 			--muted: #a596a0;
 			--accent: #b5824a;
+			--on-accent: #121214;
+			--photo: url('/assets/images/church.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -44,145 +44,63 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 6rem 0 4rem; text-align: center;
-			background:
-				radial-gradient(circle at 50% 0%, rgba(181,130,74,0.25), transparent 60%),
-				linear-gradient(180deg, rgba(15,10,14,0.55) 0%, var(--bg) 92%),
-				url('/assets/images/church.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.85rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.1rem; max-width: 480px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 30px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #1a120a; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; }
-
 		.times-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 		.time-card { background: #201824; border-radius: 10px; padding: 1.5rem; text-align: center; }
-		.time-card h4 { color: var(--accent); margin-bottom: 0.4rem; }
+		.time-card h3 { color: var(--accent); margin-bottom: 0.4rem; }
 		.time-card p { color: var(--muted); font-size: 0.9rem; }
-
-		.about { text-align: center; }
-		.about p { color: var(--muted); max-width: 600px; margin: 0 auto; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.times-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/luxe.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&amp;family=Montserrat:wght@400;500;600&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Grace Covenant Chapel</div>
+				<div class="nav-links"><a href="#next-service">Times</a><a href="#this-sunday">This Sunday</a><a href="#who-you-will-meet">Leaders</a><a href="#contact">New here</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
-			<div class="eyebrow">A Place To Belong</div>
-			<h1>Grace Covenant Chapel</h1>
+			<div class="eyebrow"><span data-intl="Manchester">Enugu</span></div>
+			<h1>A place to belong.</h1>
 			<p class="tagline">Join us as we worship, grow, and serve together in
 				<span data-intl="Manchester">Enugu</span>.</p>
-			<a href="#" class="btn btn-primary demo-cta">Plan Your Visit</a>
+			<a href="#contact" class="btn btn-primary">Plan Your Visit</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="next-service">
 		<div class="wrap">
-			<h2 class="section-title">Service Times</h2>
-			<div class="times-grid">
-				<div class="time-card">
-					<h4>Sunday Worship</h4>
-					<p>8:00am &amp; 10:30am</p>
-				</div>
-				<div class="time-card">
-					<h4>Bible Study</h4>
-					<p>Wednesdays, 6:00pm</p>
-				</div>
-				<div class="time-card">
-					<h4>Youth Fellowship</h4>
-					<p>Fridays, 5:00pm</p>
-				</div>
-			</div>
+			<h2 class="section-title">Next service</h2>
+			<div class="t-panel" data-tool="next"><div class="t-calc"><div class="t-body"><ul class="t-times"><li data-at="0,8,0"><span>Sunday worship, first sitting</span><b>Sun 8:00am</b></li><li data-at="0,10,30"><span>Sunday worship, second sitting</span><b>Sun 10:30am</b></li><li data-at="3,18,0"><span>Bible study</span><b>Wed 6:00pm</b></li><li data-at="5,17,0"><span>Youth fellowship</span><b>Fri 5:00pm</b></li><li data-at="6,6,30"><span>Prayer meeting</span><b>Sat 6:30am</b></li></ul></div><div class="t-side"><p class="t-what">Sunday worship, first sitting</p><div class="t-count"><div><b>0</b><span>days</span></div><div><b>00</b><span>hours</span></div><div><b>00</b><span>minutes</span></div></div></div></div></div>
 		</div>
 	</section>
 
-	<section class="about">
+
+	<section class="s-text beside about">
 		<div class="wrap">
 			<h2 class="section-title">A Word From Our Pastor</h2>
 			<p>"Whether you're new to faith or have walked with God for years, there's a seat for you here.
@@ -191,9 +109,15 @@
 		</div>
 	</section>
 
+	<section class="s-part p-team" id="who-you-will-meet">
+		<div class="wrap">
+			<h2 class="section-title">Who you will meet</h2>
+			<ul class="t-team"><li><span class="t-face" aria-hidden="true" data-intl="DJ">EJ</span><h3 data-intl="Pastor David Johnson">Pastor Emeka Johnson</h3><p class="role">Lead pastor</p><p>Teaches most Sundays</p></li><li><span class="t-face" aria-hidden="true" data-intl="RM">NA</span><h3 data-intl="Rachel Moore">Ngozi Ani</h3><p class="role">Children's church</p><p>Ages 3 to 12, both sittings</p></li><li><span class="t-face" aria-hidden="true" data-intl="DR">CO</span><h3 data-intl="Daniel Reed">Chidi Okoro</h3><p class="role">Youth fellowship</p><p>Ages 13 to 24, Fridays</p></li></ul>
+		</div>
+	</section>
 
 
-	<section class="e11-x">
+	<section id="this-sunday" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">This Sunday</h2>
@@ -206,44 +130,8 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Through the week</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Sunday service</span>
-						<span class="e11-sched-note">Two sittings, children&rsquo;s church at both</span>
-					</div>
-					<div class="e11-sched-value">8:00 &amp; 10:30</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Bible study</span>
-						<span class="e11-sched-note">Midweek teaching, all welcome</span>
-					</div>
-					<div class="e11-sched-value">Wed 6:00pm</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Youth fellowship</span>
-						<span class="e11-sched-note">Ages 13 – 24</span>
-					</div>
-					<div class="e11-sched-value">Fri 5:00pm</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Prayer meeting</span>
-						<span class="e11-sched-note">Early morning, open to everyone</span>
-					</div>
-					<div class="e11-sched-value">Sat 6:30am</div>
-				</div>
-			</div>
-		</div>
-	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -264,7 +152,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">New Here?</h2>
 			<p><span data-intl="Hello.">Nnọọ.</span> Let us know you're coming so we can welcome you properly.</p>
@@ -272,10 +160,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Grace Covenant Chapel. Fictional ministry for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Grace Covenant Chapel</p>
+				<div><h2>Find us</h2><address><span data-intl="Deansgate, Manchester">Independence Layout, Enugu</span></address></div>
+				<div><h2>Hours</h2><ul><li>Sunday, 8am and 10:30am</li><li>Wednesday, 6pm</li><li>Friday, 5pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#next-service">Times</a></li><li><a href="#this-sunday">This Sunday</a></li><li><a href="#who-you-will-meet">Leaders</a></li><li><a href="#contact">New here</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Grace Covenant Chapel. Fictional ministry for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -288,6 +183,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

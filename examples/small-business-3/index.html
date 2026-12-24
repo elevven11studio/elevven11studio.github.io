@@ -25,15 +25,16 @@
 			--text: #2a2620;
 			--muted: #6b6154;
 			--accent: #d97706;
+			--ink: #945204;
 			--card: #ffffff;
 			--dark: #262019;
+			--on-accent: #121214;
+			--photo: url('/assets/images/small-business-3.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -46,207 +47,68 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5rem 0 4rem; text-align: center; color: #f2efe9;
-			background:
-				linear-gradient(160deg, rgba(38,32,25,.75), rgba(38,32,25,.92)),
-				url('/assets/images/small-business-3.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.75rem; margin-bottom: 1rem; }
-		.tagline { color: #c9c2b5; font-size: 1.1rem; max-width: 480px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2rem; border-radius: 4px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #262019; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; text-align: center; }
-
 		.categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 		.category-card { background: var(--card); border-radius: 6px; padding: 1.5rem 1rem; text-align: center; border: 1px solid rgba(0,0,0,0.06); }
 		.category-card .icon { font-size: 1.75rem; margin-bottom: 0.5rem; }
-		.category-card h4 { font-size: 0.95rem; }
-
+		.category-card h3 { font-size: 0.95rem; }
 		.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
 		.info-card { background: var(--card); border-radius: 6px; padding: 1.75rem; border: 1px solid rgba(0,0,0,0.06); }
-		.info-card h4 { color: var(--accent); margin-bottom: 0.75rem; }
+		.info-card h3 { color: var(--ink); margin-bottom: 0.75rem; }
 		.info-card p { color: var(--muted); }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-		.contact .btn-primary { background: var(--dark); color: #fff; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(0,0,0,0.08); }
-		footer a { color: var(--accent); }
-
+		footer a { color: var(--ink); }
 		@media (max-width: 700px) {
-			h1 { font-size: 2rem; }
 			.categories-grid { grid-template-columns: repeat(2, 1fr); }
 			.info-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/poster.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Inter:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Cornerstone Hardware</div>
+				<div class="nav-links"><a href="#what-we-stock">Stock</a><a href="#how-much-paint-do-i-need">Calculator</a><a href="#delivery-to-site">Delivery</a><a href="#visit-the-store">Visit</a></div>
+				<span class="open-now" data-open="1-6 8-18"></span>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Building Materials & Hardware</div>
-			<h1>Cornerstone Hardware</h1>
-			<p class="tagline">Everything for your build or repair: tools, fittings, paint, and expert advice at
-				the counter.</p>
-			<a href="#" class="btn btn-primary demo-cta">Get Directions</a>
+			<h1>Build it once. Build it right.</h1>
+			<p class="tagline">Tools, fittings, paint and straight answers at the counter in Kubwa.</p>
+			<a href="#visit-the-store" class="btn btn-primary">Get Directions</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+	<section class="s-tool" id="how-much-paint-do-i-need">
 		<div class="wrap">
-			<h2 class="section-title">What We Stock</h2>
-			<div class="categories-grid">
-				<div class="category-card">
-					<div class="icon">🔨</div>
-					<h4>Tools</h4>
-				</div>
-				<div class="category-card">
-					<div class="icon">🚿</div>
-					<h4>Plumbing</h4>
-				</div>
-				<div class="category-card">
-					<div class="icon">🎨</div>
-					<h4>Paints</h4>
-				</div>
-				<div class="category-card">
-					<div class="icon">🔩</div>
-					<h4>Fittings</h4>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section>
-		<div class="wrap">
-			<h2 class="section-title">Visit The Store</h2>
-			<div class="info-grid">
-				<div class="info-card">
-					<h4>Store Hours</h4>
-					<p>Monday – Saturday: 8am – 6pm</p>
-				</div>
-				<div class="info-card">
-					<h4>Location</h4>
-					<p>Plot 22, Kubwa Industrial Layout, Abuja</p>
-				</div>
-			</div>
+			<h2 class="section-title">How much paint do I need?</h2>
+			<form class="t-panel" data-tool="paint" data-intro="Hello Cornerstone Hardware. How much paint do I need?"><div class="t-calc"><div class="t-body"><div class="t-fields"><label><span class="t-lab">Room length, m</span><input type="number" name="long" min="1" max="60" step="0.1" value="4" inputmode="decimal" /></label><label><span class="t-lab">Room width, m</span><input type="number" name="wide" min="1" max="60" step="0.1" value="3.5" inputmode="decimal" /></label><label><span class="t-lab">Wall height, m</span><input type="number" name="high" min="1" max="60" step="0.1" value="3" inputmode="decimal" /></label><label><span class="t-lab">Coats</span><input type="number" name="coats" min="1" max="60" step="1" value="2" inputmode="decimal" /></label></div></div><div class="t-side"><div><p>You need about</p><output aria-live="polite" tabindex="-1">&nbsp;</output><p class="t-note"></p></div><button class="btn" type="submit">Ask for this paint</button></div></div></form>
 		</div>
 	</section>
 
 
-
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Delivery to site</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Kubwa and Dutse</span>
-						<span class="e11-sched-note">Same day if ordered before 2pm</span>
-					</div>
-					<div class="e11-sched-value">From ₦3,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Gwarinpa, Life Camp, Jahi</span>
-						<span class="e11-sched-note">Same day or next morning</span>
-					</div>
-					<div class="e11-sched-value">From ₦5,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Central Abuja</span>
-						<span class="e11-sched-note">Next day</span>
-					</div>
-					<div class="e11-sched-value">From ₦7,500</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Cement and rods</span>
-						<span class="e11-sched-note">Full truckload, offloading included</span>
-					</div>
-					<div class="e11-sched-value">Quoted</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Paint mixing</h2>
@@ -259,7 +121,91 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section id="what-we-stock" class="s-cards">
+		<div class="wrap">
+			<h2 class="section-title">What We Stock</h2>
+			<div class="categories-grid cards">
+				<div class="category-card card">
+					<div class="icon">🔨</div>
+					<h3 class="h-small">Tools</h3>
+				</div>
+				<div class="category-card card">
+					<div class="icon">🚿</div>
+					<h3 class="h-small">Plumbing</h3>
+				</div>
+				<div class="category-card card">
+					<div class="icon">🎨</div>
+					<h3 class="h-small">Paints</h3>
+				</div>
+				<div class="category-card card">
+					<div class="icon">🔩</div>
+					<h3 class="h-small">Fittings</h3>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-part p-table beside" id="trade-prices">
+		<div class="wrap">
+			<h2 class="section-title">Trade prices</h2>
+			<div class="t-scroll" tabindex="0" role="region" aria-label="Trade prices"><table class="t-table"><thead><tr><td></td><th scope="col">Each</th><th scope="col">10 or more</th></tr></thead><tbody><tr><th scope="row">Cement, 50 kg</th><td>₦9,800</td><td>₦9,400</td></tr><tr><th scope="row">Emulsion, 20 L</th><td>₦38,000</td><td>₦35,500</td></tr><tr><th scope="row">PVC pipe, 4 in</th><td>₦6,200</td><td>₦5,700</td></tr><tr><th scope="row">Roofing sheet</th><td>₦7,500</td><td>₦7,000</td></tr></tbody></table></div>
+		</div>
+	</section>
+
+	<section id="visit-the-store" class="s-cards">
+		<div class="wrap">
+			<h2 class="section-title">Visit The Store</h2>
+			<div class="info-grid cards">
+				<div class="info-card card">
+					<h3 class="h-small">Store Hours</h3>
+					<p>Monday – Saturday: 8am – 6pm</p>
+				</div>
+				<div class="info-card card">
+					<h3 class="h-small">Location</h3>
+					<p>Plot 22, Kubwa Industrial Layout, Abuja</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="delivery-to-site" class="s-rows beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Delivery to site</h2>
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Kubwa and Dutse</span>
+						<span class="e11-sched-note">Same day if ordered before 2pm</span>
+					</div>
+					<div class="e11-sched-value">From ₦3,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Gwarinpa, Life Camp, Jahi</span>
+						<span class="e11-sched-note">Same day or next morning</span>
+					</div>
+					<div class="e11-sched-value">From ₦5,000</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Central Abuja</span>
+						<span class="e11-sched-note">Next day</span>
+					</div>
+					<div class="e11-sched-value">From ₦7,500</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Cement and rods</span>
+						<span class="e11-sched-note">Full truckload, offloading included</span>
+					</div>
+					<div class="e11-sched-value">Quoted</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -280,7 +226,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Bulk or Trade Orders</h2>
 			<p>Contractors and trade buyers, message us for bulk pricing.</p>
@@ -288,10 +234,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Cornerstone Hardware. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Cornerstone Hardware</p>
+				<div><h2>Find us</h2><address>Plot 22, Kubwa Industrial Layout, Abuja</address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 8am to 6pm</li><li>Sunday, closed</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#what-we-stock">Stock</a></li><li><a href="#how-much-paint-do-i-need">Calculator</a></li><li><a href="#delivery-to-site">Delivery</a></li><li><a href="#visit-the-store">Visit</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Cornerstone Hardware. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -303,6 +256,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

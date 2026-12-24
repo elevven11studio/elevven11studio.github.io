@@ -25,15 +25,14 @@
 			--text: #f4f1ec;
 			--muted: #a3a0a0;
 			--accent: #ff6b6b;
+			--on-accent: #121214;
+			--photo: url('/assets/images/portfolio.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		img { max-width: 100%; display: block; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
-		/* Elevven11 demo ribbon */
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -48,126 +47,84 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 6rem 0 4rem; text-align: center;
-			background:
-				linear-gradient(180deg, rgba(14,14,16,.6), var(--bg) 92%),
-				url('/assets/images/portfolio.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 3rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.15rem; max-width: 520px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2rem; border-radius: 30px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #1a0505; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; }
-		.about p { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
-
 		.work-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.work-card { border-radius: 10px; overflow: hidden; background: #17161a; }
 		.work-thumb { height: 160px; }
-		.work-card h4 { padding: 1rem 1rem 0.25rem; font-size: 1.05rem; }
+		.work-card h3 { padding: 1rem 1rem 0.25rem; font-size: 1.05rem; }
 		.work-card p { padding: 0 1rem 1rem; color: var(--muted); font-size: 0.9rem; }
 		.thumb-1 { background: linear-gradient(135deg, #ff6b6b, #ffa06b); }
 		.thumb-2 { background: linear-gradient(135deg, #6bc3ff, #6b7fff); }
 		.thumb-3 { background: linear-gradient(135deg, #b76bff, #ff6bd6); }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.1rem; }
 			.work-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/swiss.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Ada Okoro</div>
+				<div class="nav-links"><a href="#work">Work</a><a href="#fintech-onboarding-start-to">Case study</a><a href="#how-i-work">Process</a><a href="#about">About</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">UI/UX Designer</div>
-			<h1>Ada Okoro</h1>
-			<p class="tagline">I design clean, usable interfaces for mobile apps and websites. Based in Lagos,
-				working with teams everywhere.</p>
+			<h1>Interfaces people do not have to think about.</h1>
+			<p class="tagline">Product design for apps and websites. Based in Lagos, working with teams everywhere.</p>
 			<a href="#work" class="btn btn-primary">View My Work</a>
 		</div>
 	</header>
 
-	<section class="about">
+	<main>
+	<div class="t-strip"><ul><li>5 years in product design</li><li>Figma, prototypes and handover</li><li>Free from next month</li></ul></div>
+
+
+	<section class="s-cards" id="work">
+		<div class="wrap">
+			<h2 class="section-title">Selected Work</h2>
+			<div class="work-grid cards">
+				<div class="work-card card">
+					<div class="work-thumb thumb-1 has-art" style="--art: url('/assets/demos/art/items/ui-bank.svg')"></div>
+					<h3 class="h-small">Fintech Mobile App</h3>
+					<p>Redesigned onboarding flow, cut drop-off by 40%.</p>
+				</div>
+				<div class="work-card card">
+					<div class="work-thumb thumb-2 has-art" style="--art: url('/assets/demos/art/items/ui-book.svg')"></div>
+					<h3 class="h-small">Booking Platform</h3>
+					<p>End-to-end UI for a service booking marketplace.</p>
+				</div>
+				<div class="work-card card">
+					<div class="work-thumb thumb-3 has-art" style="--art: url('/assets/demos/art/items/ui-brand.svg')"></div>
+					<h3 class="h-small">Brand & Web Refresh</h3>
+					<p>Visual identity and landing page for a creator brand.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section id="about" class="s-text beside about">
 		<div class="wrap">
 			<h2 class="section-title">About</h2>
 			<p>I'm a product designer with 5 years of experience turning rough ideas into interfaces people enjoy
@@ -176,69 +133,16 @@
 		</div>
 	</section>
 
-	<section id="work">
+	<section class="s-part p-case" id="fintech-onboarding-start-to">
 		<div class="wrap">
-			<h2 class="section-title">Selected Work</h2>
-			<div class="work-grid">
-				<div class="work-card">
-					<div class="work-thumb thumb-1"></div>
-					<h4>Fintech Mobile App</h4>
-					<p>Redesigned onboarding flow, cut drop-off by 40%.</p>
-				</div>
-				<div class="work-card">
-					<div class="work-thumb thumb-2"></div>
-					<h4>Booking Platform</h4>
-					<p>End-to-end UI for a service booking marketplace.</p>
-				</div>
-				<div class="work-card">
-					<div class="work-thumb thumb-3"></div>
-					<h4>Brand & Web Refresh</h4>
-					<p>Visual identity and landing page for a creator brand.</p>
-				</div>
-			</div>
+			<h2 class="section-title">Fintech onboarding, start to finish</h2>
+			<p class="t-sub">Lead designer, 6 weeks</p>
+			<div class="t-case"><div><h3>Problem</h3><p>Two in three people quit at the ID check.</p></div><div><h3>What I changed</h3><p>Asked for ID after the first transfer, and cut nine screens to four.</p></div><div><h3>Result</h3><p>Drop-off fell by 40% in the first month.</p></div></div>
 		</div>
 	</section>
 
 
-
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Case studies</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Fintech onboarding flow</span>
-						<span class="e11-sched-note">End-to-end redesign, 6 weeks</span>
-					</div>
-					<div class="e11-sched-value">Case study</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Logistics dashboard</span>
-						<span class="e11-sched-note">Design system and 40+ screens</span>
-					</div>
-					<div class="e11-sched-value">Case study</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Retail mobile app</span>
-						<span class="e11-sched-note">Concept to launch with a team of three</span>
-					</div>
-					<div class="e11-sched-value">Case study</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Brand identity</span>
-						<span class="e11-sched-note">Marks, type and guidelines</span>
-					</div>
-					<div class="e11-sched-value">Case study</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section id="how-i-work" class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">How I work</h2>
@@ -251,28 +155,28 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>What kind of work do you take?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>What kind of work do you take?</h3></summary>
 				<p>Projects where the brief is clear and there is room to do it properly.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>What is your process?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>What is your process?</h3></summary>
 				<p>Brief, concepts, one direction developed, then refinement to final delivery.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>How do I get a quote?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>How do I get a quote?</h3></summary>
 				<p>Send an outline of the project and a rough budget, and you will get an honest answer.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Let's Work Together</h2>
 			<p>Have a project in mind? I'd love to hear about it.</p>
@@ -280,10 +184,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Ada Okoro. Fictional portfolio for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Ada Okoro</p>
+				<div><h2>Find us</h2><address>Lagos, working remotely</address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Fri, 9am to 6pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#work">Work</a></li><li><a href="#fintech-onboarding-start-to">Case study</a></li><li><a href="#how-i-work">Process</a></li><li><a href="#about">About</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Ada Okoro. Fictional portfolio for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -295,6 +206,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -169,7 +169,7 @@
 				<p>Worse is a form on an HTTPS page that sends its data to an <code>http</code> address. The page looks secure, but what you type travels unprotected. Both are signs of a site that is not being looked after carefully.</p>
 				<h2 id="security-headers-in-plain-english">Security headers in plain English</h2>
 				<p>When a server sends a page, it includes hidden instructions called headers. Some of them tell the browser to be more careful. To see them, press <code>F12</code>, open the <strong>Network</strong> tab, reload, click the first request and read the <strong>Response Headers</strong>.</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Header</th><th>What it asks the browser to do</th></tr></thead><tbody><tr><td><code>Strict-Transport-Security</code></td><td>Always use HTTPS for this site, even if someone types <code>http</code></td></tr><tr><td><code>Content-Security-Policy</code></td><td>Only run scripts and load files from approved places</td></tr><tr><td><code>X-Content-Type-Options: nosniff</code></td><td>Do not guess what a file is, treat it as labelled</td></tr><tr><td><code>X-Frame-Options</code> or <code>frame-ancestors</code></td><td>Do not let other sites show this page inside a frame</td></tr><tr><td><code>Referrer-Policy</code></td><td>Limit what the next site learns about where you came from</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Header, What it asks the browser to do"><table><thead><tr><th>Header</th><th>What it asks the browser to do</th></tr></thead><tbody><tr><td><code>Strict-Transport-Security</code></td><td>Always use HTTPS for this site, even if someone types <code>http</code></td></tr><tr><td><code>Content-Security-Policy</code></td><td>Only run scripts and load files from approved places</td></tr><tr><td><code>X-Content-Type-Options: nosniff</code></td><td>Do not guess what a file is, treat it as labelled</td></tr><tr><td><code>X-Frame-Options</code> or <code>frame-ancestors</code></td><td>Do not let other sites show this page inside a frame</td></tr><tr><td><code>Referrer-Policy</code></td><td>Limit what the next site learns about where you came from</td></tr></tbody></table></div>
 				<p>Missing headers do not mean a site has been hacked. They mean it has skipped some extra layers of protection. On a small brochure site that matters less than on a site with logins and payments.</p>
 				<h2 id="signs-of-outdated-software">Signs of outdated software</h2>
 				<p>Old software is one of the most common ways sites get broken into. You cannot see the server, but there are clues:</p>

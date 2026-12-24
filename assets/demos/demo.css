@@ -1,0 +1,108 @@
+/* Base for the client demos under /examples/: structure, buttons, motion, print.
+
+   How a demo looks comes from one file in looks/, linked after this one. Colours
+   always come from the demo's own custom properties: --bg, --text, --muted,
+   --accent, --on-accent, --card, --photo and, for bright accents, --ink: a darker
+   shade of the accent that is readable as text.
+
+   Shared hooks: .cards > .card, .rows > .row, .pics, and s-cards / s-rows /
+   s-feature / s-faq / s-text / s-form on sections. */
+
+html { scroll-padding-top: 5rem; }
+
+.d {
+  --label: var(--ink, var(--accent));
+  --surface: var(--card, color-mix(in srgb, var(--text) 6%, var(--bg)));
+  --tint: color-mix(in srgb, var(--accent) 8%, var(--bg));
+  --line: color-mix(in srgb, var(--text) 16%, transparent);
+  overflow-x: clip;
+}
+.d .wrap { max-width: 1120px; }
+section { padding: clamp(3rem, 6vw, 5rem) 0; }
+.section-title { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 2rem; text-wrap: balance; }
+.d a:focus-visible, .d button:focus-visible, .d summary:focus-visible, .d [tabindex]:focus-visible { outline: 3px solid var(--label); outline-offset: 3px; }
+
+/* ---- header bar and hero ---- */
+.topbar { position: relative; z-index: 2; }
+nav.top { flex-wrap: wrap; }
+header.hero { position: relative; overflow: clip; }
+header.hero::before { content: ''; background: var(--photo) center / cover no-repeat; }
+h1 { line-height: 1.04; text-wrap: balance; }
+h1 :is(em, i) { color: var(--label); }
+.eyebrow { font-size: 0.85rem; font-weight: 700; }
+.tagline { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.6; max-width: 34rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.hero-badge { font-size: 0.85rem; font-weight: 700; }
+
+.btn {
+  display: inline-block; padding: 1rem 2.1rem; border: 2px solid var(--accent);
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+.btn:hover { transform: translateY(-3px); }
+.btn-ghost { background: transparent; color: inherit; border-color: currentColor; }
+.contact .btn { background: var(--on-accent); color: var(--accent); border-color: var(--on-accent); }
+
+/* ---- shared section parts ---- */
+.e11-x-rule { display: none; }
+.e11-x-intro { color: var(--muted); max-width: 38rem; margin-bottom: 2rem; }
+.e11-x-grid, .e11-quotes { display: grid; gap: 1.5rem; }
+.card { transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; }
+.e11-x-card { background: var(--surface); padding: 1.75rem; }
+.e11-x-card p, .e11-faq-item p { color: var(--muted); line-height: 1.65; }
+.e11-x-card .meta, .e11-x-card .tag { color: var(--label); font-weight: 700; }
+.e11-x-card h3, .e11-x-card p { margin-bottom: 0.5rem; }
+.e11-x-num { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: 1rem; background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.e11-quote p { font-size: 1.15rem; line-height: 1.6; margin-bottom: 1rem; }
+.e11-quote .who { color: var(--label); font-weight: 700; }
+.e11-quote .role { color: var(--muted); font-size: 0.88rem; }
+
+.e11-sched-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 0; }
+.e11-sched-label { font-weight: 700; font-size: 1.1rem; }
+.e11-sched-note { display: block; color: var(--muted); font-size: 0.92rem; }
+.e11-sched-value { color: var(--label); font-weight: 700; font-size: 1.1rem; white-space: nowrap; }
+
+.e11-feature-eyebrow { font-weight: 700; font-size: 0.85rem; }
+.e11-feature-title { line-height: 1.12; margin: 0.6rem 0; text-wrap: balance; }
+.e11-feature-meta { font-weight: 700; margin-bottom: 0.9rem; }
+.e11-feature p { max-width: 36rem; line-height: 1.7; }
+
+.e11-faq-item { padding: 1.3rem 0; }
+.e11-faq-item h3 { font-size: 1.1rem; }
+.e11-faq-item p { margin-top: 0.5rem; }
+summary.q { display: flex; justify-content: space-between; align-items: center; gap: 1rem; cursor: pointer; list-style: none; }
+summary.q::-webkit-details-marker { display: none; }
+summary.q::after { content: '+'; flex: none; font-size: 1.6rem; line-height: 1; color: var(--label); transition: transform 0.25s ease; }
+details[open] > summary.q::after { transform: rotate(45deg); }
+
+.has-photo { background: var(--tile) center / cover no-repeat; transition: filter 0.4s ease, transform 0.4s ease; }
+.has-photo:hover { filter: brightness(1.1) saturate(1.1); }
+.contact p { margin: 0 0 1.75rem; font-size: 1.12rem; }
+
+@media (min-width: 801px) {
+  .e11-x-grid { grid-template-columns: repeat(3, 1fr); }
+  .e11-quotes { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 800px) {
+  .e11-sched-row { flex-wrap: wrap; gap: 0.2rem 1rem; }
+}
+
+/* ---- motion ---- */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  header.hero :is(.eyebrow, .badge, h1, .tagline, .hero-actions, .wrap > .btn) { animation: d-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  header.hero h1 { animation-delay: 0.06s; }
+  header.hero .tagline { animation-delay: 0.14s; }
+  header.hero :is(.hero-actions, .wrap > .btn) { animation-delay: 0.22s; }
+  .d-hide { opacity: 0; }
+}
+@keyframes d-rise { from { opacity: 0.15; translate: 0 22px; } }
+@keyframes d-zoom { from { scale: 1.12; } }
+@keyframes d-slide { from { opacity: 0; translate: 40px 0; } }
+@keyframes d-spin { to { rotate: 360deg; } }
+
+@media print {
+  .d *, .d *::before, .d *::after { animation: none !important; transition: none !important; }
+  .d-hide { opacity: 1; }
+}

@@ -11,9 +11,9 @@
  * the bytes; the .png is kept as the master the contact sheet and the flat
  * singles/ copies are built from, and as something that opens anywhere.
  *
- * Everything except the agents set is PARSED OUT OF THE LIVE PAGES, so the
- * slides cannot drift from the copy they illustrate. Edit the page, re-run
- * this, and the slider follows. The agents set is authored here because the
+ * Everything except the agents set is PARSED OUT OF THE LIVE PAGES. Edit the
+ * page, re-run this, and the slider follows. The FAQ answers are the one
+ * exception: they use the short versions in FAQ_SHORT. The agents set is authored here because the
  * signup journey is a narrative that is not written out step-by-step on the
  * page itself.
  *
@@ -23,7 +23,7 @@
 const fs = require('fs');
 const path = require('path');
 const sharp = require('sharp');
-const brandMark = require('./brand-mark');
+const scenes = require('./slide-scenes');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets/slides');
@@ -31,10 +31,6 @@ const W = 1200, H = 675;
 
 const GOLD = '#f0c866';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-// Currency codes rather than the ₦ symbol, matching the site and what
-// Paystack prints at checkout. The trailing space is part of it: every call
-// site concatenates straight onto a figure.
-const NAIRA = 'NGN ';
 
 function decode(s) {
   return s.replace(/<[^>]*>/g, ' ')
@@ -114,125 +110,51 @@ function defs(accent) {
 }
 
 /**
- * One slide. When `motif` is absent the text column runs the full width, which
- * suits the FAQ set where the answer is the content.
- *
- * The look matches the social cards in branding/og: dot grid, accent rule
- * under the eyebrow, the faint 11:11 watermark and the site address at the foot.
+ * One slide: the words on the left, a picture of them on the right. Type is
+ * large because on a phone the whole slide is only about 330px wide.
  */
+// Stops short of the right edge, where the slider's next arrow sits.
+const PANEL = { x: 582, y: 60, w: 540, h: 535 };
 function slide(o) {
-  const accent = o.accent || 'neon';
-  const tint = accent === 'gold' ? GOLD : '#86efac';
-  const colW = o.motif ? 520 : 1060;
-  const titleSize = fitSize(o.title, colW, o.motif ? 60 : 64, 30);
-  const bodySize = o.motif ? 31 : 33;
-  const bodyY = 268 + Math.ceil(o.title.length * titleSize * 0.55 / colW) * 0 + 78;
-
-  const body = o.body.map((l, i) =>
-    '<text x="70" y="' + (bodyY + i * (bodySize + 15)) + '" fill="#a79f95" font-size="' + bodySize + '">'
-    + esc(l) + '</text>').join('');
-
-  const barY = bodyY + o.body.length * (bodySize + 15) + 18;
-  const unit = Math.min(44, Math.floor(420 / o.total));
-  const bar = '<rect x="70" y="' + barY + '" width="' + (o.total * unit) + '" height="8" rx="4" '
-    + 'fill="rgba(247,243,236,0.12)"/>'
-    + '<rect x="70" y="' + barY + '" width="' + (o.index * unit) + '" height="8" rx="4" fill="url(#accent)"/>';
+  const gold = o.accent === 'gold';
+  const tint = gold ? GOLD : '#86efac';
+  // Questions are longer than step names, so they run smaller over more lines.
+  const titleLines = o.question ? wrap(o.title, 19, 4) : wrap(o.title, 15, 2);
+  const lead = o.question ? 58 : 72;
+  const size = o.question ? 50 : titleLines.length > 1 ? 66 : fitSize(o.title, 500, 74, 54);
+  const top = 336 - (titleLines.length * lead + o.body.length * 48) / 2;
+  const bodyY = top + titleLines.length * lead + 36;
+  const panel = o.panel || (gold ? ['#f7d88a', '#c99a2e'] : ['#4ade80', '#0f7a3a']);
+  const seg = 480 / o.total;
 
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H
-    + '" viewBox="0 0 ' + W + ' ' + H + '">' + defs(accent)
+    + '" viewBox="0 0 ' + W + ' ' + H + '">' + defs(o.accent)
+    + '<linearGradient id="panel" x1="0" y1="0" x2="1" y2="1">' + panel.map((c, i) => '<stop offset="' + i + '" stop-color="' + c + '"/>').join('') + '</linearGradient>'
     + '<rect width="' + W + '" height="' + H + '" fill="#0b0a10"/>'
-    + '<rect width="' + W + '" height="' + H + '" fill="url(#dots)"/>'
     + '<rect width="' + W + '" height="' + H + '" fill="url(#g1)"/>'
-    + '<rect width="' + W + '" height="' + H + '" fill="url(#g2)"/>'
-    + '<rect width="' + W + '" height="7" fill="url(#accent)"/>'
-    + brandMark.watermark(860, 290, 420 / 512, 'url(#accent)', 0.07)
     + '<g font-family="Segoe UI, Arial, sans-serif">'
-    + '<text x="70" y="104" fill="#f7f3ec" font-size="24" font-weight="700" letter-spacing="5">ELEVVEN11 STUDIO</text>'
-    + '<text x="70" y="172" fill="' + tint + '" font-size="24" font-weight="600" letter-spacing="4">'
-    + esc(o.eyebrow) + '</text>'
-    + '<rect x="70" y="198" width="88" height="4" rx="2" fill="url(#accent)"/>'
-    + '<text x="70" y="266" fill="#f7f3ec" font-size="' + titleSize + '" font-weight="700">'
-    + esc(o.title) + '</text>'
-    + body + bar + (o.motif || '')
-    + '<text x="70" y="628" fill="#7a7268" font-size="22">elevven11studio.github.io</text>'
+    + '<text x="70" y="' + (top - 34) + '" fill="' + tint + '" font-size="28" font-weight="700" letter-spacing="4">' + esc(o.eyebrow) + '</text>'
+    + titleLines.map((l, i) => '<text x="68" y="' + (top + 40 + i * lead) + '" fill="#f7f3ec" font-size="' + size + '" font-weight="700">' + esc(l) + '</text>').join('')
+    + o.body.map((l, i) => '<text x="70" y="' + (bodyY + 26 + i * 48) + '" fill="' + (o.bodyFill || '#cbc4b9') + '" font-size="' + (o.bodySize || 36) + '"' + (o.bodyFill ? ' font-weight="700"' : '') + '>' + esc(l) + '</text>').join('')
+    + Array.from({ length: o.total }, (_, i) => '<rect x="' + (70 + i * seg) + '" y="556" width="' + (seg - 8) + '" height="10" rx="5" fill="'
+      + (i < o.index ? tint : 'rgba(247,243,236,0.16)') + '"/>').join('')
+    + '<text x="70" y="604" fill="#9c948a" font-size="22">elevven11studio.github.io</text>'
+    + '<rect x="' + PANEL.x + '" y="' + PANEL.y + '" width="' + PANEL.w + '" height="' + PANEL.h + '" rx="36" fill="url(#panel)"/>'
+    + '<g transform="translate(' + PANEL.x + ' ' + PANEL.y + ')">' + o.scene + '</g>'
     + '</g></svg>';
 }
 
-/* ---------------- motifs ---------------- */
-
-const M = {
-  apply: `
-    <rect x="700" y="250" width="300" height="76" rx="38" fill="url(#green)"/>
-    <text x="850" y="299" fill="#0b0a10" font-size="30" font-weight="700" text-anchor="middle">WhatsApp</text>
-    <rect x="700" y="352" width="300" height="76" rx="38" fill="none" stroke="rgba(247,243,236,0.35)" stroke-width="2"/>
-    <text x="850" y="401" fill="#f7f3ec" font-size="30" text-anchor="middle">Google Form</text>
-    <text x="850" y="470" fill="#7a7268" font-size="23" text-anchor="middle">either one reaches us</text>`,
-
-  code: `
-    <rect x="680" y="255" width="440" height="170" rx="18" fill="rgba(247,243,236,0.05)" stroke="rgba(240,200,102,0.4)" stroke-width="2"/>
-    <text x="900" y="315" fill="#a79f95" font-size="21" text-anchor="middle" letter-spacing="3">YOUR REFERRAL CODE</text>
-    <text x="900" y="385" fill="url(#accent)" font-size="56" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">ADA-01</text>
-    <text x="900" y="468" fill="#7a7268" font-size="22" text-anchor="middle">unique to you</text>`,
-
-  link: `
-    <rect x="660" y="290" width="480" height="72" rx="14" fill="#15121d" stroke="rgba(247,243,236,0.18)"/>
-    <text x="684" y="326" fill="#a79f95" font-size="19" font-family="Consolas, monospace">/get-started/?ref=</text>
-    <text x="898" y="326" fill="${GOLD}" font-size="19" font-weight="700" font-family="Consolas, monospace">ADA-01</text>
-    <rect x="660" y="392" width="230" height="60" rx="30" fill="url(#accent)"/>
-    <text x="775" y="431" fill="#0b0a10" font-size="24" font-weight="700" text-anchor="middle">Copy link</text>
-    <text x="660" y="500" fill="#7a7268" font-size="21">the code rides along automatically</text>`,
-
-  build: `
-    <rect x="680" y="235" width="440" height="250" rx="14" fill="#15121d" stroke="rgba(247,243,236,0.16)"/>
-    <path d="M680 249 a14 14 0 0 1 14 -14 h412 a14 14 0 0 1 14 14 v20 h-440 z" fill="#221d2e"/>
-    <circle cx="702" cy="252" r="5" fill="#ff5f57"/><circle cx="718" cy="252" r="5" fill="#febc2e"/>
-    <circle cx="734" cy="252" r="5" fill="#28c840"/>
-    <rect x="681" y="269" width="438" height="3" fill="url(#green)"/>
-    <rect x="706" y="296" width="180" height="16" rx="8" fill="#f7f3ec" opacity="0.9"/>
-    <rect x="706" y="324" width="260" height="16" rx="8" fill="url(#green)"/>
-    <rect x="706" y="354" width="150" height="10" rx="5" fill="rgba(247,243,236,0.22)"/>
-    <rect x="706" y="374" width="110" height="10" rx="5" fill="rgba(247,243,236,0.16)"/>
-    <rect x="706" y="404" width="120" height="30" rx="15" fill="url(#green)"/>
-    <rect x="840" y="404" width="100" height="30" rx="15" fill="none" stroke="rgba(247,243,236,0.28)"/>`,
-
-  paid: `
-    <rect x="680" y="250" width="210" height="96" rx="16" fill="rgba(240,200,102,0.10)" stroke="rgba(240,200,102,0.45)" stroke-width="2"/>
-    <text x="785" y="292" fill="#a79f95" font-size="20" text-anchor="middle">STARTER</text>
-    <text x="785" y="328" fill="url(#accent)" font-size="34" font-weight="700" text-anchor="middle">${NAIRA}10,000</text>
-    <rect x="910" y="250" width="210" height="96" rx="16" fill="rgba(240,200,102,0.10)" stroke="rgba(240,200,102,0.45)" stroke-width="2"/>
-    <text x="1015" y="292" fill="#a79f95" font-size="20" text-anchor="middle">PLUS</text>
-    <text x="1015" y="328" fill="url(#accent)" font-size="34" font-weight="700" text-anchor="middle">${NAIRA}15,000</text>
-    <rect x="680" y="372" width="440" height="76" rx="16" fill="rgba(247,243,236,0.05)" stroke="rgba(247,243,236,0.14)"/>
-    <text x="900" y="408" fill="#f7f3ec" font-size="23" text-anchor="middle">Custom packages</text>
-    <text x="900" y="434" fill="#a79f95" font-size="19" text-anchor="middle">commission agreed per project</text>`,
-};
-
-/* A generic labelled card, used for the contact channels. */
-function cardMotif(label, value) {
-  const size = fitSize(value, 400, 34, 17);
-  return '<rect x="680" y="270" width="440" height="150" rx="18" fill="rgba(247,243,236,0.05)" '
-    + 'stroke="rgba(247,243,236,0.18)"/>'
-    + '<text x="900" y="325" fill="#a79f95" font-size="21" text-anchor="middle" letter-spacing="3">'
-    + esc(label.toUpperCase()) + '</text>'
-    + '<text x="900" y="382" fill="url(#accent)" font-size="' + size + '" font-weight="700" '
-    + 'text-anchor="middle">' + esc(value) + '</text>';
+/** The illustration for a step, or a clear failure if a renamed step lost it. */
+function sceneFor(title) {
+  const key = slugify(title);
+  if (!scenes[key]) throw new Error('no picture for the slide "' + title + '": add \'' + key + '\' to slide-scenes.js');
+  return scenes[key];
 }
 
-/* A small chip showing the stage, used for the how-it-works steps. */
-function stageMotif(n, total) {
-  const cols = 5;
-  const cells = [];
-  for (let i = 1; i <= total; i++) {
-    const cx = 700 + ((i - 1) % cols) * 86;
-    const cy = 280 + Math.floor((i - 1) / cols) * 86;
-    const done = i <= n;
-    cells.push('<rect x="' + cx + '" y="' + cy + '" width="66" height="66" rx="16" fill="'
-      + (done ? 'rgba(134,239,172,0.16)' : 'rgba(247,243,236,0.04)') + '" stroke="'
-      + (i === n ? '#86efac' : 'rgba(247,243,236,0.12)') + '" stroke-width="' + (i === n ? 3 : 1) + '"/>'
-      + '<text x="' + (cx + 33) + '" y="' + (cy + 44) + '" fill="' + (done ? '#86efac' : '#5f594f')
-      + '" font-size="26" font-weight="700" text-anchor="middle">' + i + '</text>');
-  }
-  return cells.join('');
+function shortAnswer(question) {
+  const key = slugify(question);
+  if (!FAQ_SHORT[key]) throw new Error('no short answer for "' + question + '": add \'' + key + '\' to FAQ_SHORT');
+  return FAQ_SHORT[key];
 }
 
 /* ---------------- content ---------------- */
@@ -262,19 +184,41 @@ function parseFaq(file) {
 function parseContact(file) {
   const html = read(file);
   const out = [];
-  const re = /<h3>([^<]+)<\/h3>\s*<p><a [^>]*>([^<]+)<\/a><\/p>/g;
+  const re = /<h3>([^<]+)<\/h3>\s*<p><a href="([^"]*)"[^>]*>([^<]+)<\/a><\/p>/g;
   let m;
-  while ((m = re.exec(html))) out.push({ title: decode(m[1]), value: decode(m[2]) });
-  return out;
+  while ((m = re.exec(html))) out.push({ title: decode(m[1]), href: m[2], value: decode(m[3]) });
+  // The WhatsApp link says "Chat now"; on a picture the number is more use.
+  const digits = (c) => c.href.replace(/\D/g, '');
+  const tel = out.find((c) => c.href.startsWith('tel:'));
+  return out.map((c) => (tel && c.href.includes('wa.me/') && digits(c) === digits(tel) ? { ...c, value: tel.value } : c));
 }
 
 const AGENTS = [
-  { title: 'Apply to join', body: 'Message us on WhatsApp or fill in the Google Form. Takes about two minutes.', motif: M.apply },
-  { title: 'Get your code', body: 'We send you a referral code that identifies every customer you bring.', motif: M.code },
-  { title: 'Share your link', body: 'Send your link to anyone who needs a website. Post it anywhere.', motif: M.link },
-  { title: 'We build it', body: 'Requirements, design, development, deployment and support. All handled.', motif: M.build },
-  { title: 'You get paid', body: 'Your commission is paid once the customer completes payment.', motif: M.paid },
+  { title: 'Apply to join', body: 'Message us on WhatsApp or fill in the Google Form. Takes about two minutes.' },
+  { title: 'Get your code', body: 'We send you a referral code that identifies every customer you bring.' },
+  { title: 'Share your link', body: 'Send your link to anyone who needs a website. Post it anywhere.' },
+  { title: 'We build it', body: 'Requirements, design, development, deployment and support. All handled.' },
+  { title: 'You get paid', body: 'Your commission is paid once the customer completes payment.' },
 ];
+
+// The page answers are too long to read on a slide, so each has a short version.
+// Keep these true to faq/index.html when an answer there changes.
+const FAQ_SHORT = {
+  'do-i-really-pay-no-hosting-fee': 'Yes, for eligible static sites. Sites that need a backend are quoted separately.',
+  'is-a-custom-domain-included': 'You get a free GitHub address. Your own domain and its setup cost extra.',
+  'what-counts-as-a-free-update': 'New text, images, contact details, links and small content fixes.',
+  'what-doesnt-count-as-a-free-update': 'Bigger changes like these. We quote them separately.',
+  'how-long-does-delivery-take': 'It depends on how soon you send your content. Starter and Plus are fast.',
+  'what-do-i-need-to-provide': 'Your details, services, contacts, colors, and any logo or photos you have.',
+  'can-i-refer-people-and-earn-money': 'Yes. Commission rates are on the Referral Agents page.',
+  'what-if-my-website-needs-are-more-complex-than-t': 'Get the Custom package, priced per project.',
+};
+
+// Panel colours, so each channel is recognisable at a glance.
+const CHANNEL_PANEL = {
+  email: ['#8fb8ff', '#2453c4'], phone: ['#4ade80', '#0f7a3a'], whatsapp: ['#7ee8a2', '#128c4a'], linkedin: ['#5fb0f0', '#0a4f98'],
+  facebook: ['#7db2ff', '#1457c0'], instagram: ['#ffb347', '#c2267f'], tiktok: ['#5ff3ee', '#fe2c55'],
+};
 
 /* ---------------- run ---------------- */
 
@@ -283,32 +227,35 @@ const AGENTS = [
 
   sets.agents = AGENTS.map((s, i) => ({
     accent: 'gold', eyebrow: 'STEP ' + (i + 1) + ' OF ' + AGENTS.length,
-    title: s.title, body: wrap(s.body, 40, 2), motif: s.motif,
+    title: s.title, body: wrap(s.body, 26, 4), scene: sceneFor(s.title),
     index: i + 1, total: AGENTS.length,
   }));
 
   const steps = parseSteps('how-it-works/index.html');
   sets['how-it-works'] = steps.map((s, i) => ({
     eyebrow: 'STEP ' + (i + 1) + ' OF ' + steps.length,
-    title: s.title, body: wrap(s.body, 40, 3),
-    motif: stageMotif(i + 1, steps.length),
+    title: s.title, body: wrap(s.body, 26, 4), scene: sceneFor(s.title),
     index: i + 1, total: steps.length,
   }));
 
   const faq = parseFaq('faq/index.html');
   sets.faq = faq.map((q, i) => ({
     eyebrow: 'QUESTION ' + (i + 1) + ' OF ' + faq.length,
-    title: q.title, body: wrap(q.body, 74, 4),
+    question: true, title: q.title, body: wrap(shortAnswer(q.title), 26, 4), scene: sceneFor(q.title),
     index: i + 1, total: faq.length,
   }));
 
   const contact = parseContact('contact/index.html');
   sets.contact = contact.map((c, i) => ({
     eyebrow: 'GET IN TOUCH',
-    title: c.title, body: wrap('Reach Elevven11 Studio on ' + c.title + '.', 40, 2),
-    motif: cardMotif(c.title, c.value),
+    title: c.title, body: [c.value], bodyFill: '#f7f3ec', bodySize: fitSize(c.value, 480, 42, 32),
+    scene: sceneFor(c.title), panel: CHANNEL_PANEL[slugify(c.title)],
     index: i + 1, total: contact.length,
   }));
+
+  // `node generate-slides.js agents faq` rebuilds only those sets.
+  const only = process.argv.slice(2);
+  if (only.length) for (const name of Object.keys(sets)) if (!only.includes(name)) delete sets[name];
 
   let total = 0, bytes = 0, singles = 0;
   const sheets = [];
@@ -383,7 +330,7 @@ const AGENTS = [
     const sheetFile = path.join(OUT, name + '-all.png');
     await writeFile(sheetFile, await sharp(composed)
       .resize({ width: Math.min(sheetW, 1600) })
-      .png({ compressionLevel: 9 })
+      .png({ compressionLevel: 9, palette: true, quality: 100 })
       .toBuffer());
     sheets.push(name + '-all.png (' + Math.round(fs.statSync(sheetFile).size / 1024) + 'K)');
 

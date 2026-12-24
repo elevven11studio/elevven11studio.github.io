@@ -21,17 +21,15 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/shortlet-3-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/demos/art/inn.svg');
 			--bg: #f5f7ef;
 			--text: #1f2a17;
 			--muted: #5d6a52;
-			--accent: #4f8a2b;
+			--accent: #427323;
 			--on-accent: #fff;
 			--card: #fff;
-			--hero: #24361a;
-			--hero-text: #f5f7ef;
 			--accent2: #f2b84b;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -54,11 +52,6 @@
 		.brand span { color: var(--accent); }
 		.nav-links { display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
 		.nav-links a { text-decoration: none; }
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; }
-		.btn { display: inline-block; padding: .9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
-		.btn-ghost { background: none; color: var(--text); border: 1px solid currentColor; }
-		.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 		.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 760px; margin: 0 auto; }
 		.chips span { border: 1px solid rgba(127,127,127,.3); padding: .45rem 1rem; font-size: .9rem; }
 		.meta { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
@@ -73,8 +66,6 @@
 		.wa-form option { color: #111; }
 		.wa-form .btn { background: #25d366; color: #0b1f12; }
 		.form-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .8rem; }
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(127,127,127,0.18); }
 		footer a { color: var(--accent); }
 		@media (max-width: 800px) {
@@ -85,122 +76,72 @@
 			.wa-form { grid-template-columns: 1fr; }
 			.tiles { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--on-accent);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 800px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-
 		body { font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; }
-		.top-wrap { background: var(--hero); color: var(--hero-text); }
-		.top-wrap .nav-links { color: inherit; opacity: .8; }
-		.top-wrap .brand span { color: var(--accent2); }
-		header.hero { text-align: center; padding: 3.5rem 0 6rem; position: relative; overflow: hidden; }
-		header.hero::before, header.hero::after { content: ''; position: absolute; border-radius: 50%; }
-		header.hero::before { width: 240px; height: 240px; left: -70px; bottom: -90px; background: var(--accent); }
-		header.hero::after { width: 150px; height: 150px; right: 7%; top: -40px; background: var(--accent2); }
-		header.hero .inner { position: relative; z-index: 1; }
-		.eyebrow { display: inline-block; background: var(--accent2); color: #1b1b1b; font-weight: 800; font-size: .8rem; padding: .35rem .9rem; border-radius: 999px; transform: rotate(-2deg); margin-bottom: 1.25rem; }
-		h1 { font-size: 3.3rem; line-height: 1.05; font-weight: 900; margin-bottom: 1rem; }
-		.tagline { opacity: .85; font-size: 1.1rem; max-width: 540px; margin: 0 auto 2rem; }
-		.hero-actions { justify-content: center; }
-		.btn { border-radius: 14px; box-shadow: 0 5px 0 rgba(0,0,0,.25); font-weight: 800; }
-		.btn-ghost { color: inherit; box-shadow: none; }
-		.hero-art, .hero-badge { display: none; }
-		.section-title { font-weight: 900; }
-		.e11-x-card { border: 2px solid var(--text); border-radius: 20px; box-shadow: 6px 6px 0 var(--text); }
 		.chips span { border: 2px solid var(--text); border-radius: 12px; font-weight: 700; background: var(--card); }
 		.tile { border: 2px solid var(--text); border-radius: 18px; }
 		.wa-form input, .wa-form select, .wa-form textarea { border: 2px solid rgba(0,0,0,.2); border-radius: 12px; }
-		@media (max-width: 700px) { h1 { font-size: 2.4rem; } header.hero { padding: 2.5rem 0 4.5rem; } }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/retro.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Work+Sans:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&amp;family=Work+Sans:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
-	</div>
+	</aside>
 
-	<div class="top-wrap">
+	<div class="topbar">
 		<div class="wrap">
-		<nav class="top">
-			<div class="brand">Greenhouse <span>Inn</span></div>
-			<div class="nav-links"><a href="#rooms">Rooms</a><a href="#around">Around us</a><a href="#book">Book</a></div>
-		</nav>
-		<header class="hero">
-			<div class="inner">
-				<div class="eyebrow">Cool weather, warm welcome</div>
-				<h1 data-intl="Slow down in the Lake District.">Slow down in Jos.</h1>
-				<p class="tagline">A family-run guest inn with garden rooms, home-cooked breakfast and hills all around.</p>
-				<div class="hero-actions"><a class="btn" href="#book">Book a room</a><a class="btn btn-ghost demo-cta" href="#">Ask a question</a></div>
-			</div>
-			<div class="hero-art" style="background: " aria-hidden="true"><span class="hero-badge"></span></div>
-		</header>
+			<nav class="top" aria-label="Main">
+				<div class="brand">Greenhouse <span>Inn</span></div>
+				<div class="nav-links"><a href="#rooms">Rooms</a><a href="#stay-details">Stay details</a><a href="#around">Around us</a><a href="#book">Book</a></div>
+			</nav>
 		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow">Cool weather, warm welcome</div>
+			<h1 data-intl="Slow down in the Lake District.">Slow down in Jos.</h1>
+			<p class="tagline">A family-run guest inn with garden rooms, home-cooked breakfast and hills all around.</p>
+			<div class="hero-actions"><a class="btn" href="#book">Book a room</a><a class="btn btn-ghost demo-cta" href="#">Ask a question</a></div>
+		</div>
+	</header>
 
-	<section class="e11-x" id="rooms">
+	<main>
+	<section class="s-tool" id="what-will-it-cost">
+		<div class="wrap">
+			<h2 class="section-title">What will it cost?</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello Greenhouse Inn. What will it cost?" data-usd=1 data-off="4,10"><div class="t-calc"><div class="t-body"><fieldset><legend>Room</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Standard double" data-p="28000" data-u="95" checked /><span>Standard double</span><b><span data-intl="$95">₦28,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Family room" data-p="45000" data-u="140" /><span>Family room</span><b><span data-intl="$140">₦45,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="The Cottage" data-p="75000" data-u="220" /><span>The Cottage</span><b><span data-intl="$220">₦75,000</span></b></label></div></fieldset><div><span class="t-lab" id="q-nights">Nights</span><div class="t-qty"><button type="button" value="-1" aria-label="Less">&minus;</button><input type="number" data-mult aria-labelledby="q-nights" min="1" max="30" value="2" inputmode="numeric" /><button type="button" value="1" aria-label="More">+</button></div></div></div><div class="t-side"><div><p>Total</p><output aria-live="polite" tabindex="-1">&nbsp;</output><p class="t-note"></p></div><button class="btn" type="submit">Continue to booking</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="rooms">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Rooms</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<span class="tag">Garden view</span>
 					<h3>Standard double</h3>
 					<p>Cosy room with a fireplace for chilly nights.</p>
 					<span class="meta" data-intl="$95 / night">₦28,000 / night</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Families</span>
 					<h3>Family room</h3>
 					<p>A double and two singles, with a private patio.</p>
 					<span class="meta" data-intl="$140 / night">₦45,000 / night</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Whole house</span>
 					<h3>The Cottage</h3>
 					<p>Two bedrooms, a kitchen and its own garden.</p>
@@ -210,7 +151,44 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="around">
+	<section id="stay-details" class="s-rows beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Stay details</h2>
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Breakfast</span>
+						<span class="e11-sched-note" data-intl="Eggs, fruit and coffee from local farms">Yam, eggs, fruit and tea from the garden</span>
+					</div>
+					<div class="e11-sched-value">Included</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Check-in</span>
+						<span class="e11-sched-note">Someone is always at the front desk</span>
+					</div>
+					<div class="e11-sched-value">From 1pm</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Pets</span>
+						<span class="e11-sched-note">Well-behaved dogs welcome</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$25 / stay">₦5,000 / stay</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-part p-quotes s-inv" id="from-the-guest-book">
+		<div class="wrap">
+			<h2 class="section-title">From the guest book</h2>
+			<div class="t-quotes"><figure><blockquote>We came for one night and stayed four.</blockquote><figcaption><b data-intl="The Harris family">The Danjuma family</b>Family room</figcaption></figure><figure><blockquote>Breakfast from the garden, fire in the room, no signal. Bliss.</blockquote><figcaption><b>Ruth P.</b>The Cottage</figcaption></figure></div>
+		</div>
+	</section>
+
+	<section class="s-text beside" id="around">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Around us</h2>
@@ -218,7 +196,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="book">
+	<section class="s-form beside" id="book">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Book a room</h2>
@@ -233,37 +211,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Stay details</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Breakfast</span>
-						<span class="e11-sched-note" data-intl="Eggs, fruit and coffee from local farms">Yam, eggs, fruit and tea from the garden</span>
-					</div>
-					<div class="e11-sched-value">Included</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Check-in</span>
-						<span class="e11-sched-note">Someone is always at the front desk</span>
-					</div>
-					<div class="e11-sched-value">From 1pm</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Pets</span>
-						<span class="e11-sched-note">Well-behaved dogs welcome</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$25 / stay">₦5,000 / stay</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -280,7 +228,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Coming as a group?</h2>
 			<p>Book the whole inn for retreats and family reunions.</p>
@@ -288,10 +236,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Greenhouse Guest Inn. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Greenhouse <span>Inn</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Ambleside, Lake District">Rayfield, Jos</span></address></div>
+				<div><h2>Hours</h2><ul><li>Front desk, 7am to 10pm</li><li>Check-in from 1pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#rooms">Rooms</a></li><li><a href="#stay-details">Stay details</a></li><li><a href="#around">Around us</a></li><li><a href="#book">Book</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Greenhouse Guest Inn. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -316,6 +271,8 @@
 		});
 	</script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

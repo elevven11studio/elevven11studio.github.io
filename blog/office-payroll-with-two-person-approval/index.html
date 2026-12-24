@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -180,7 +180,7 @@
 				<h2 id="how-worknest-handles-payroll">How WorkNest handles payroll</h2>
 				<p><a href="/worknest/">WorkNest</a>, our office records app, includes a payroll module built around two-person approval. WorkNest is available for Windows now, with Android coming soon, and works offline on your own computers. Pricing is per organization and number of devices, so message us for a quote.</p>
 				<p>Here is how its payroll works, according to the <a href="/worknest/docs/">WorkNest docs</a>:</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Step</th><th>What happens</th></tr></thead><tbody><tr><td>Set pay</td><td>Each person's monthly basic, housing, transport, other allowances and loans</td></tr><tr><td>Prepare</td><td>Tap Prepare a payroll for the month</td></tr><tr><td>Approve</td><td>Someone other than the preparer approves it</td></tr><tr><td>Lock</td><td>Approved runs never change. Corrections go in the next month</td></tr><tr><td>Pay</td><td>Mark paid once the bank has paid</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Step, What happens"><table><thead><tr><th>Step</th><th>What happens</th></tr></thead><tbody><tr><td>Set pay</td><td>Each person's monthly basic, housing, transport, other allowances and loans</td></tr><tr><td>Prepare</td><td>Tap Prepare a payroll for the month</td></tr><tr><td>Approve</td><td>Someone other than the preparer approves it</td></tr><tr><td>Lock</td><td>Approved runs never change. Corrections go in the next month</td></tr><tr><td>Pay</td><td>Mark paid once the bank has paid</td></tr></tbody></table></div>
 				<p>PAYE follows the Nigeria Tax Act 2025 bands, with pension and optional NHF and rent relief. All the rates are editable, and WorkNest works out pay from the rates you set. It is not tax advice, so have an accountant confirm them before your first real payroll.</p>
 				<p>Payslips print to PDF. You can export a bank schedule, the payroll sheet, and PAYE, pension and NHF remittance schedules. Anyone missing a tax ID or RSA PIN is named, so you can fix it before remittance.</p>
 				<p>Access is controlled by role. The HR Officer role covers employee records, leave, hiring and payroll. The Auditor role can read records, reports and pay, but changes nothing. Payroll records stay invisible to anyone without permission, including in search and exports, and every action goes into a tamper-evident activity log.</p>

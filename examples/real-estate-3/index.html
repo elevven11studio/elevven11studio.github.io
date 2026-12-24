@@ -23,16 +23,17 @@
 		:root {
 			--bg: #f5f7fa;
 			--text: #14202b;
-			--muted: #5c6b7a;
+			--muted: #5a6877;
 			--accent: #0ea5e9;
+			--ink: #0a6e9c;
 			--card: #ffffff;
+			--on-accent: #121214;
+			--photo: url('/assets/images/real-estate-3.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,22 +46,6 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5rem 0 3.5rem; text-align: center; color: #fff;
-			background:
-				linear-gradient(160deg, rgba(14,165,233,.82), rgba(8,32,46,.58)),
-				url('/assets/images/real-estate-3.webp') center/cover no-repeat;
-		}
-		.eyebrow { text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; opacity: 0.9; }
-		h1 { font-size: 2.75rem; margin-bottom: 1rem; }
-		.tagline { font-size: 1.1rem; max-width: 480px; margin: 0 auto 2rem; opacity: 0.9; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: #fff; color: var(--accent); }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.6rem; margin-bottom: 2rem; text-align: center; }
-
 		.listings-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 		.listing-card { background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(14,165,233,0.08); }
 		.listing-thumb { aspect-ratio: 4/3; }
@@ -68,127 +53,78 @@
 		.t2 { background: linear-gradient(150deg, #a5f3fc, #0891b2); }
 		.t3 { background: linear-gradient(150deg, #bae6fd, #0284c7); }
 		.listing-body { padding: 1.25rem; }
-		.listing-body h4 { margin-bottom: 0.3rem; font-size: 1rem; }
+		.listing-body h3 { margin-bottom: 0.3rem; font-size: 1rem; }
 		.listing-body p { color: var(--muted); font-size: 0.85rem; margin-bottom: 0.5rem; }
-		.listing-body .price { color: var(--accent); font-weight: 700; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
+		.listing-body .price { color: var(--ink); font-weight: 700; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(0,0,0,0.06); }
-		footer a { color: var(--accent); }
-
+		footer a { color: var(--ink); }
 		@media (max-width: 700px) {
-			h1 { font-size: 2rem; }
 			.listings-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/swiss.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">UrbanNest Realty</div>
+				<div class="nav-links"><a href="#new-this-week">Search</a><a href="#new-this-week">Listings</a><a href="#also-available">More homes</a><a href="#what-you-will-pay">Fees</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">Find Your Next Place, Fast</div>
-			<h1>UrbanNest Realty</h1>
-			<p class="tagline">Modern listings, honest pricing, no back-and-forth.
-				<span data-intl="Serving the Denver metro.">Serving Lagos and Ogun State.</span></p>
-			<a href="#" class="btn btn-primary demo-cta">Browse Listings</a>
+			<h1>Rent it. Buy it. Skip the runaround.</h1>
+			<p class="tagline" data-intl="New listings every week in the Denver metro, with the price on every one.">New listings every week in Lagos and Ogun State, with the price on every one.</p>
+			<a href="#new-this-week" class="btn btn-primary">Browse Listings</a>
 		</div>
 	</header>
 
-	<section>
+	<main>
+
+	<section id="new-this-week" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">New This Week</h2>
-			<div class="listings-grid">
-				<div class="listing-card">
-					<div class="listing-thumb t1"></div>
+			<form class="t-panel t-find" data-tool="find"><label><span class="t-lab">Type</span><select name="type"><option value="">Any</option><option>House</option><option>Flat</option><option>Office or shop</option><option>Land</option></select></label><label><span class="t-lab">Looking to</span><select name="deal"><option value="">Any</option><option>Buy</option><option>Rent</option></select></label><output aria-live="polite">&nbsp;</output></form>
+			<div class="listings-grid cards">
+				<div class="listing-card card" data-type="House" data-deal="Rent">
+					<div class="listing-thumb t1 has-photo" style="--tile: url('/assets/images/real-estate-3.webp')"></div>
 					<div class="listing-body">
-						<h4><span data-intl="Modern Townhome">2-Bed Terrace, Ajah</span></h4>
+						<h3 class="h-small"><span data-intl="Modern Townhome">2-Bed Terrace, Ajah</span></h3>
 						<p><span data-intl="2 bath &#183; 1,450 sqft">2 bath &#183; newly built</span></p>
 						<div class="price"><span data-intl="$1,850/mo">₦2,200,000/yr</span></div>
 					</div>
 				</div>
-				<div class="listing-card">
-					<div class="listing-thumb t2"></div>
+				<div class="listing-card card" data-type="Flat" data-deal="Rent">
+					<div class="listing-thumb t2 has-photo" style="--tile: url('/assets/images/real-estate-2.webp')"></div>
 					<div class="listing-body">
-						<h4><span data-intl="City View Apartment">1-Bed Flat, Yaba</span></h4>
+						<h3 class="h-small"><span data-intl="City View Apartment">1-Bed Flat, Yaba</span></h3>
 						<p><span data-intl="1 bath &#183; 820 sqft">1 bath &#183; serviced</span></p>
 						<div class="price"><span data-intl="$1,250/mo">₦1,500,000/yr</span></div>
 					</div>
 				</div>
-				<div class="listing-card">
-					<div class="listing-thumb t3"></div>
+				<div class="listing-card card" data-type="House" data-deal="Buy">
+					<div class="listing-thumb t3 has-photo" style="--tile: url('/assets/images/real-estate.webp')"></div>
 					<div class="listing-body">
-						<h4><span data-intl="Starter Family Home">3-Bed Bungalow, Sangotedo</span></h4>
+						<h3 class="h-small"><span data-intl="Starter Family Home">3-Bed Bungalow, Sangotedo</span></h3>
 						<p><span data-intl="2 bath &#183; 1,600 sqft">2 bath &#183; fenced compound</span></p>
 						<div class="price"><span data-intl="$285,000">₦85,000,000</span></div>
 					</div>
@@ -197,35 +133,33 @@
 		</div>
 	</section>
 
-
-
-	<section class="e11-x">
+	<section id="also-available" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Also available</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row" data-type="Flat" data-deal="Rent">
 					<div>
 						<span class="e11-sched-label">Mini flat, Gbagada</span>
 						<span class="e11-sched-note">1 bath · prepaid meter · gated street</span>
 					</div>
 					<div class="e11-sched-value">₦1.2m / yr</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row" data-type="Flat" data-deal="Rent">
 					<div>
 						<span class="e11-sched-label">3-bed flat, Magodo Phase 2</span>
 						<span class="e11-sched-note">3 bath · estate security · 2 parking spaces</span>
 					</div>
 					<div class="e11-sched-value">₦4m / yr</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row" data-type="House" data-deal="Buy">
 					<div>
 						<span class="e11-sched-label">4-bed semi-detached, Mowe</span>
 						<span class="e11-sched-note">3 bath · new estate · C of O</span>
 					</div>
 					<div class="e11-sched-value">₦48m</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row" data-type="Land" data-deal="Buy">
 					<div>
 						<span class="e11-sched-label">Plot of land, Ibafo</span>
 						<span class="e11-sched-note">450 sqm · survey ready · dry land</span>
@@ -236,7 +170,14 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-table beside" id="what-you-will-pay">
+		<div class="wrap">
+			<h2 class="section-title">What you will pay</h2>
+			<div class="t-scroll" tabindex="0" role="region" aria-label="What you will pay"><table class="t-table"><thead><tr><td></td><th scope="col">Renting</th><th scope="col">Buying</th></tr></thead><tbody><tr><th scope="row">Deposit</th><td><span data-intl="One month">One year's rent</span></td><td>10%</td></tr><tr><th scope="row">Agency fee</th><td><span data-intl="None">10%</span></td><td><span data-intl="None">5%</span></td></tr><tr><th scope="row">Legal fee</th><td><span data-intl="None">10%</span></td><td><span data-intl="1%">5%</span></td></tr><tr><th scope="row">Inspection</th><td>Free</td><td>Free</td></tr></tbody></table></div>
+		</div>
+	</section>
+
+	<section class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Inspections</h2>
@@ -249,28 +190,28 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>What fees do I pay on a rental?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>What fees do I pay on a rental?</h3></summary>
 				<p>One year&#39;s rent, plus 10% agency and 10% legal fees. All of it is shown on the listing before you inspect.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Can I pay rent monthly?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Can I pay rent monthly?</h3></summary>
 				<p>On selected listings, yes, through our rent financing partner. Ask the agent when you book.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>Can you sell or let my property?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>Can you sell or let my property?</h3></summary>
 				<p>Yes. We photograph it, list it within 48 hours and handle every inspection. Commission is 5% on a sale.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Looking to Buy, Rent, or Sell?</h2>
 			<p>Get matched with the right listing or agent, fast.</p>
@@ -278,10 +219,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 UrbanNest Realty. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">UrbanNest Realty</p>
+				<div><h2>Find us</h2><address><span data-intl="LoDo, Denver">Ajah, Lagos</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 8am to 7pm</li><li>Sunday, 1pm to 5pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#new-this-week">Search</a></li><li><a href="#new-this-week">Listings</a></li><li><a href="#also-available">More homes</a></li><li><a href="#what-you-will-pay">Fees</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 UrbanNest Realty. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -294,6 +242,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

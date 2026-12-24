@@ -1,0 +1,54 @@
+/* Cinema: an untouched widescreen photo, title set below it like end credits,
+   and cards that scroll sideways. */
+body { font-family: 'Manrope', system-ui, sans-serif; }
+h1, .section-title, .e11-feature-title, .card h3 { font-family: 'Syne', system-ui, sans-serif; font-weight: 800; letter-spacing: -0.02em; }
+
+header.hero { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(17rem, 1fr); column-gap: 3rem; padding: 0 max(1.5rem, calc((100vw - 1072px) / 2)) 3.5rem; }
+header.hero::before { grid-column: 1 / -1; height: min(42vh, 44vw); margin: 0 calc(50% - 50vw) 2.5rem; }
+header.hero .wrap { display: contents; }
+.eyebrow { grid-column: 1 / -1; color: var(--label); margin-bottom: 0.9rem; }
+h1 { grid-column: 1; grid-row: 3 / span 3; font-size: clamp(2.4rem, 5vw, 4rem); }
+.tagline { grid-column: 2; color: var(--muted); margin-bottom: 1.5rem; }
+header.hero .btn { grid-column: 2; justify-self: start; }
+.btn { border-radius: 999px; }
+
+.section-title { text-align: left; font-size: clamp(2rem, 4.5vw, 3.4rem); }
+.cards, .pics { display: flex !important; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem 0 1.5rem; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+.cards > *, .pics > * { flex: 0 0 min(78vw, 27rem); scroll-snap-align: start; }
+.pics > * { flex-basis: min(84vw, 40rem); aspect-ratio: 16 / 9 !important; border-radius: 14px; }
+.pics.gallery-grid { padding-inline: 1.5rem; }
+.card { border: 0; border-radius: 14px; background: var(--surface); text-align: left; padding: 2.5rem 2rem; box-shadow: none; }
+.card.listing-card { padding: 0; }
+.card h3 { font-size: 1.45rem; color: var(--text); }
+.s-text p { text-align: left; max-width: 46rem; margin: 0; font-size: clamp(1.15rem, 2vw, 1.5rem); color: var(--muted); }
+.stats-strip { border: 0; justify-content: flex-start; max-width: 1120px; margin: 0 auto; padding: 1rem 1.5rem 0; }
+.stats-strip .stat { text-align: left; }
+.stat .num { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+
+.rows { max-width: none; }
+.row { border-bottom: 1px solid var(--line); }
+.reel { max-width: none; border-radius: 18px; }
+.s-feature { position: relative; isolation: isolate; color: #fff; }
+.s-feature::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(6, 6, 10, 0.9), rgba(6, 6, 10, 0.66)), var(--photo) center 30% / cover; }
+.s-feature .section-title { font-size: 1.1rem; margin-bottom: 0.75rem; }
+.e11-feature-title { font-size: clamp(2.2rem, 6vw, 4.8rem); }
+.e11-feature-meta { color: #fff; }
+.e11-faq-item { border-bottom: 1px solid var(--line); }
+.contact { text-align: center; }
+.contact .section-title { text-align: center; font-size: clamp(2.6rem, 7vw, 5.4rem); }
+.contact p { color: var(--muted); }
+.contact .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+@media (max-width: 800px) {
+  header.hero { display: block; padding-bottom: 2.5rem; }
+  header.hero::before { display: block; height: 66vw; margin: 0 -1.5rem 1.75rem; }
+  h1 { margin-bottom: 1rem; font-size: min(8vw, 3.4rem); }
+  .section-title, .contact .section-title, .e11-feature-title { font-size: min(7vw, 3rem); }
+}
+
+/* what parts.css borrows */
+.d { --hf: 'Syne', system-ui, sans-serif; --rad: 14px; --edge: 0; --lift: none; }
+/* Syne runs very wide, so big figures step down */
+.t-side output { font-size: clamp(1.7rem, 4.4cqi, 2.4rem); }
+.t-count b { font-size: clamp(1.7rem, 4.6cqi, 2.6rem); }
+.t-plan .cost b { font-size: 1.7rem; }

@@ -21,14 +21,15 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/shortlet-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/images/real-estate-2.webp');
 			--bg: #fbf7f2;
 			--text: #2a211b;
-			--muted: #7b6d62;
+			--muted: #72655b;
 			--accent: #e0674b;
-			--on-accent: #fff;
+			--ink: #b83c20;
+			--on-accent: #121214;
 			--card: #fff;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -48,18 +49,13 @@
 		body { background: var(--bg); color: var(--text); line-height: 1.6; }
 		nav.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; gap: 1rem; }
 		.brand { font-size: 1.35rem; font-weight: 800; }
-		.brand span { color: var(--accent); }
+		.brand span { color: var(--ink); }
 		.nav-links { display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
 		.nav-links a { text-decoration: none; }
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; }
-		.btn { display: inline-block; padding: .9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
-		.btn-ghost { background: none; color: var(--text); border: 1px solid currentColor; }
-		.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 		.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 760px; margin: 0 auto; }
 		.chips span { border: 1px solid rgba(127,127,127,.3); padding: .45rem 1rem; font-size: .9rem; }
-		.meta { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
-		.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin-bottom: .5rem; }
+		.meta { color: var(--ink); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
+		.tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); margin-bottom: .5rem; }
 		.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
 		.tile { aspect-ratio: 4/3; position: relative; overflow: hidden; }
 		.tile span { position: absolute; left: .75rem; bottom: .75rem; background: var(--bg); color: var(--text); font-size: .8rem; font-weight: 700; padding: .3rem .7rem; }
@@ -70,10 +66,8 @@
 		.wa-form option { color: #111; }
 		.wa-form .btn { background: #25d366; color: #0b1f12; }
 		.form-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .8rem; }
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(127,127,127,0.18); }
-		footer a { color: var(--accent); }
+		footer a { color: var(--ink); }
 		@media (max-width: 800px) {
 			.nav-links { display: none; }
 			.tiles { grid-template-columns: 1fr 1fr; }
@@ -82,111 +76,80 @@
 			.wa-form { grid-template-columns: 1fr; }
 			.tiles { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--on-accent);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 800px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-
 		body { font-family: 'Segoe UI', system-ui, sans-serif; }
-		header.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding: 2rem 0 4rem; }
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: .78rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 3rem; line-height: 1.12; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.08rem; max-width: 460px; margin-bottom: 1.75rem; }
-		.btn { border-radius: 999px; }
-		.hero-art { aspect-ratio: 5/4; border-radius: 26px; position: relative; overflow: hidden; }
-		.hero-art::before { content: ''; position: absolute; width: 55%; aspect-ratio: 1; border-radius: 50%; background: rgba(255,255,255,.22); top: 14%; left: 14%; }
-		.hero-badge { position: absolute; left: 1.25rem; bottom: 1.25rem; background: var(--bg); padding: .5rem 1rem; border-radius: 999px; font-size: .85rem; font-weight: 700; }
-		.e11-x-card { background: var(--card); border-radius: 18px; box-shadow: 0 2px 12px rgba(0,0,0,.05); }
 		.chips span, .tile, .wa-form input, .wa-form select, .wa-form textarea { border-radius: 12px; }
 		.chips span { border-radius: 999px; background: var(--card); }
-		@media (max-width: 800px) { header.hero { grid-template-columns: 1fr; padding-top: .5rem; } h1 { font-size: 2.3rem; } .hero-art { aspect-ratio: 16/10; } }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/editorial.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
-	</div>
+	</aside>
 
-	<div class="wrap">
-		<nav class="top">
-			<div class="brand">The <span>Palms</span></div>
-			<div class="nav-links"><a href="#apartments">Apartments</a><a href="#amenities">Amenities</a><a href="#book">Book</a></div>
-		</nav>
-		<header class="hero">
-			<div class="inner">
-				<div class="eyebrow" data-intl="Serviced apartments in Cape Town">Serviced apartments in Ewet Housing, Uyo</div>
-				<h1>Your home for the weekend, or the month.</h1>
-				<p class="tagline" data-intl="Fully serviced apartments with fast Wi-Fi, a pool and the beach two blocks away.">Fully serviced apartments with 24-hour power, fast Wi-Fi and a pool.</p>
-				<div class="hero-actions"><a class="btn" href="#book">Check availability</a><a class="btn btn-ghost demo-cta" href="#">WhatsApp us</a></div>
-			</div>
-			<div class="hero-art" style="background: linear-gradient(150deg, #f6c29a, #e0674b 70%)" aria-hidden="true"><span class="hero-badge">4.9 from 120 guests</span></div>
-		</header>
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">The <span>Palms</span></div>
+				<div class="nav-links"><a href="#apartments">Apartments</a><a href="#amenities">Included</a><a href="#good-to-know">Good to know</a><a href="#book">Book</a></div>
+			</nav>
+		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow" data-intl="Serviced apartments in Cape Town">Serviced apartments in Ewet Housing, Uyo</div>
+			<h1>Your home for the weekend, or the month.</h1>
+			<p class="tagline" data-intl="Fully serviced apartments with fast Wi-Fi, a pool and the beach two blocks away.">Fully serviced apartments with 24-hour power, fast Wi-Fi and a pool.</p>
+			<div class="hero-actions"><a class="btn" href="#book">Check availability</a><a class="btn btn-ghost demo-cta" href="#">WhatsApp us</a></div>
+			<span class="hero-badge">4.9 from 120 guests</span>
+		</div>
+	</header>
 
-	<section class="e11-x" id="apartments">
+	<main>
+	<section class="s-tool" id="price-your-stay">
+		<div class="wrap">
+			<h2 class="section-title">Price your stay</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello The Palms. Price your stay" data-usd=1 data-off="7,10"><div class="t-calc"><div class="t-body"><fieldset><legend>Room</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Studio, sleeps 2" data-p="65000" data-u="140" checked /><span>Studio, sleeps 2</span><b><span data-intl="$140">₦65,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Two-bedroom, sleeps 4" data-p="120000" data-u="240" /><span>Two-bedroom, sleeps 4</span><b><span data-intl="$240">₦120,000</span></b></label><label class="t-opt"><input type="radio" name="base" data-base="Penthouse, sleeps 6" data-p="210000" data-u="420" /><span>Penthouse, sleeps 6</span><b><span data-intl="$420">₦210,000</span></b></label></div></fieldset><div><span class="t-lab" id="q-nights">Nights</span><div class="t-qty"><button type="button" value="-1" aria-label="Less">&minus;</button><input type="number" data-mult aria-labelledby="q-nights" min="1" max="30" value="2" inputmode="numeric" /><button type="button" value="1" aria-label="More">+</button></div></div></div><div class="t-side"><div><p>Total</p><output aria-live="polite" tabindex="-1">&nbsp;</output><p class="t-note"></p></div><button class="btn" type="submit">Continue to booking</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section class="s-text beside" id="amenities">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Every stay includes</h2>
+			<div class="chips"><span data-intl="Beach access">24-hour power</span><span>Fast Wi-Fi</span><span>Pool</span><span>Gym</span><span>Netflix</span><span>Daily cleaning</span><span>Secure parking</span><span>Airport pickup on request</span></div>
+		</div>
+	</section>
+
+	<section class="s-cards" id="apartments">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Apartments</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<span class="tag">Sleeps 2</span>
 					<h3>Studio</h3>
 					<p>Queen bed, kitchenette and a work desk.</p>
 					<span class="meta" data-intl="$140 / night">₦65,000 / night</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Sleeps 4</span>
 					<h3>Two-bedroom</h3>
 					<p>Two en-suite rooms, full kitchen and balcony.</p>
 					<span class="meta" data-intl="$240 / night">₦120,000 / night</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<span class="tag">Sleeps 6</span>
 					<h3>Three-bedroom penthouse</h3>
 					<p>Rooftop lounge, PS5 and city views.</p>
@@ -196,15 +159,44 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="amenities">
+	<section class="s-part p-quotes s-inv" id="guests-say">
 		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Every stay includes</h2>
-			<div class="chips"><span data-intl="Beach access">24-hour power</span><span>Fast Wi-Fi</span><span>Pool</span><span>Gym</span><span>Netflix</span><span>Daily cleaning</span><span>Secure parking</span><span>Airport pickup on request</span></div>
+			<h2 class="section-title">Guests say</h2>
+			<div class="t-quotes"><figure><blockquote data-intl="I worked all week with the sea in the window.">Light never blinked. I worked all week.</blockquote><figcaption><b data-intl="Marie L.">Bola A.</b>Stayed 6 nights</figcaption></figure><figure><blockquote>Checked in at midnight with a code. Perfect.</blockquote><figcaption><b>James O.</b>Stayed 2 nights</figcaption></figure></div>
 		</div>
 	</section>
 
-	<section class="e11-x" id="book">
+	<section id="good-to-know" class="s-rows beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Good to know</h2>
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Check-in</span>
+						<span class="e11-sched-note">Self check-in with a key code</span>
+					</div>
+					<div class="e11-sched-value">From 2pm</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Check-out</span>
+						<span class="e11-sched-note">Late check-out on request</span>
+					</div>
+					<div class="e11-sched-value">By 12pm</div>
+				</div>
+				<div class="e11-sched-row row">
+					<div>
+						<span class="e11-sched-label">Caution deposit</span>
+						<span class="e11-sched-note">Refunded within 24 hours</span>
+					</div>
+					<div class="e11-sched-value" data-intl="$300">₦50,000</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-form beside" id="book">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Check availability</h2>
@@ -220,37 +212,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Good to know</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Check-in</span>
-						<span class="e11-sched-note">Self check-in with a key code</span>
-					</div>
-					<div class="e11-sched-value">From 2pm</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Check-out</span>
-						<span class="e11-sched-note">Late check-out on request</span>
-					</div>
-					<div class="e11-sched-value">By 12pm</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Caution deposit</span>
-						<span class="e11-sched-note">Refunded within 24 hours</span>
-					</div>
-					<div class="e11-sched-value" data-intl="$300">₦50,000</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -267,7 +229,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Planning a longer stay?</h2>
 			<p>Ask about corporate and monthly rates, and book early for December.</p>
@@ -275,10 +237,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 The Palms Shortlet. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">The <span>Palms</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Sea Point, Cape Town">Ewet Housing, Uyo</span></address></div>
+				<div><h2>Hours</h2><ul><li>Self check-in, any hour</li><li>Support, 7am to 11pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#apartments">Apartments</a></li><li><a href="#amenities">Included</a></li><li><a href="#good-to-know">Good to know</a></li><li><a href="#book">Book</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 The Palms Shortlet. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -303,6 +272,8 @@
 		});
 	</script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

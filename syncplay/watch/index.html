@@ -273,7 +273,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -290,7 +290,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -310,11 +310,11 @@
 			<div class="glass-card jr-card">
 
 				<div class="jr-tabs" role="tablist" aria-label="What to open">
-					<button type="button" role="tab" id="tab-room" aria-selected="true" aria-controls="form">
+					<button type="button" role="tab" id="tab-room" aria-selected="true" aria-controls="panel">
 						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
 						Room
 					</button>
-					<button type="button" role="tab" id="tab-lib" aria-selected="false" aria-controls="form">
+					<button type="button" role="tab" id="tab-lib" aria-selected="false" aria-controls="panel">
 						<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg>
 						Library
 					</button>
@@ -322,7 +322,8 @@
 
 				<noscript><p class="u-text-2">This page needs JavaScript. Or open http://HOST:PORT/join in your browser, with the host's address.</p></noscript>
 
-				<form id="form" role="tabpanel" aria-labelledby="tab-room" novalidate hidden>
+				<div id="panel" role="tabpanel" aria-labelledby="tab-room" hidden>
+				<form id="form" novalidate>
 					<p class="jr-err" id="err" role="alert" hidden></p>
 					<div class="form-group">
 						<label class="form-label" for="addr">Host address</label>
@@ -338,6 +339,7 @@
 					</div>
 					<button class="btn btn-primary jr-submit" type="submit" id="submit">Join room</button>
 				</form>
+				</div>
 
 				<div class="jr-go" id="go" hidden>
 					<div class="jr-spin" aria-hidden="true"></div>
@@ -392,7 +394,7 @@
 				$('line').textContent = t.line;
 				$('tab-room').tabIndex = kind === 'room' ? 0 : -1;
 				$('tab-lib').tabIndex = kind === 'library' ? 0 : -1;
-				$('form').setAttribute('aria-labelledby', kind === 'room' ? 'tab-room' : 'tab-lib');
+				$('panel').setAttribute('aria-labelledby', kind === 'room' ? 'tab-room' : 'tab-lib');
 				sync();
 			}
 			// Offered only while the address in the field is the one saved for this tab.
@@ -403,7 +405,7 @@
 			function ask(text) {
 				$('err').hidden = !text;
 				if (text) $('err').textContent = text;
-				$('form').hidden = false;
+				$('panel').hidden = false;
 				$('go').hidden = true;
 				$('tab-room').parentNode.hidden = false;
 				show(mode);
@@ -412,7 +414,7 @@
 				remember(mode, addr);
 				$('title').textContent = TEXT[mode].go;
 				$('line').textContent = 'Stay on the same Wi-Fi as the host.';
-				$('form').hidden = true;
+				$('panel').hidden = true;
 				$('tab-room').parentNode.hidden = true;
 				$('open').href = url;
 				$('go').hidden = false;

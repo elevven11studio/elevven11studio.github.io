@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -174,7 +174,7 @@
 				<p>Tax is charged on what remains after the discount, not on the full subtotal.</p>
 				<h3 id="worked-example">Worked example</h3>
 				<p>A tailor invoices a customer for three shirts at NGN 15,000 each and one pair of trousers at NGN 20,000, with a 10% discount and 7.5% VAT.</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td>3 shirts x NGN 15,000</td><td>NGN 45,000</td></tr><tr><td>1 trousers x NGN 20,000</td><td>NGN 20,000</td></tr><tr><td>Subtotal</td><td>NGN 65,000</td></tr><tr><td>Discount (10%)</td><td>minus NGN 6,500</td></tr><tr><td>VAT (7.5% of NGN 58,500)</td><td>NGN 4,387.50</td></tr><tr><td><strong>Total due</strong></td><td><strong>NGN 62,887.50</strong></td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Line, Amount"><table><thead><tr><th>Line</th><th>Amount</th></tr></thead><tbody><tr><td>3 shirts x NGN 15,000</td><td>NGN 45,000</td></tr><tr><td>1 trousers x NGN 20,000</td><td>NGN 20,000</td></tr><tr><td>Subtotal</td><td>NGN 65,000</td></tr><tr><td>Discount (10%)</td><td>minus NGN 6,500</td></tr><tr><td>VAT (7.5% of NGN 58,500)</td><td>NGN 4,387.50</td></tr><tr><td><strong>Total due</strong></td><td><strong>NGN 62,887.50</strong></td></tr></tbody></table></div>
 				<p>Check: 65,000 minus 6,500 is 58,500. 7.5% of 58,500 is 4,387.50. And 58,500 plus 4,387.50 is 62,887.50.</p>
 				<p>If you need more on the tax line, see <a href="/blog/how-to-calculate-vat-in-nigeria/">how to calculate VAT in Nigeria</a>.</p>
 				<h2 id="habits-that-get-you-paid-faster">Habits that get you paid faster</h2>

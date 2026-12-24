@@ -2,31 +2,36 @@
   {
     "index": 1,
     "src": "/assets/slides/contact/1.webp",
-    "alt": "GET IN TOUCH: Email. Reach Elevven11 Studio on Email."
+    "alt": "GET IN TOUCH: Email. elevven11studio@gmail.com"
   },
   {
     "index": 2,
     "src": "/assets/slides/contact/2.webp",
-    "alt": "GET IN TOUCH: Phone. Reach Elevven11 Studio on Phone."
+    "alt": "GET IN TOUCH: Phone. +234 912 092 5909"
   },
   {
     "index": 3,
     "src": "/assets/slides/contact/3.webp",
-    "alt": "GET IN TOUCH: WhatsApp. Reach Elevven11 Studio on WhatsApp."
+    "alt": "GET IN TOUCH: WhatsApp. +234 912 092 5909"
   },
   {
     "index": 4,
     "src": "/assets/slides/contact/4.webp",
-    "alt": "GET IN TOUCH: LinkedIn. Reach Elevven11 Studio on LinkedIn."
+    "alt": "GET IN TOUCH: LinkedIn. Elevven11 Studio"
   },
   {
     "index": 5,
     "src": "/assets/slides/contact/5.webp",
-    "alt": "GET IN TOUCH: Facebook. Reach Elevven11 Studio on Facebook."
+    "alt": "GET IN TOUCH: Facebook. Elevven11 Studio"
   },
   {
     "index": 6,
     "src": "/assets/slides/contact/6.webp",
-    "alt": "GET IN TOUCH: Instagram. Reach Elevven11 Studio on Instagram."
+    "alt": "GET IN TOUCH: Instagram. @elevven11studio"
+  },
+  {
+    "index": 7,
+    "src": "/assets/slides/contact/7.webp",
+    "alt": "GET IN TOUCH: TikTok. @elevven11studio"
   }
 ]

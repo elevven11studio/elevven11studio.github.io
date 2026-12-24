@@ -203,7 +203,7 @@
 .inv-head { display: grid; grid-template-columns: minmax(0, 1fr) 80px 110px 36px; gap: 0.5rem; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; }
 
 .inv-sheet { overflow-x: auto; background: #fff; color: #14121a; border-radius: 10px; padding: 2rem; font-size: 0.92rem; line-height: 1.5; box-shadow: var(--shadow-main); }
-.inv-sheet h3 { font-size: 1.9rem; letter-spacing: 1px; color: #14121a; }
+.inv-sheet h2 { font-size: 1.9rem; letter-spacing: 1px; color: #14121a; }
 .inv-sheet .inv-top { display: flex; justify-content: space-between; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
 .inv-sheet .inv-meta { text-align: right; font-size: 0.88rem; color: #4b4a55; }
 .inv-sheet .inv-meta b { color: #14121a; }

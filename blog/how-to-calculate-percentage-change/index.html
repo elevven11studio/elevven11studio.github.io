@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -193,7 +193,7 @@
 				<h2 id="common-mistakes">Common mistakes</h2>
 				<h3 id="assuming-a-rise-and-a-fall-cancel-out">Assuming a rise and a fall cancel out</h3>
 				<p>Going from 50 to 75 is up 50%. Going from 75 back to 50 is down 33.3%, because the second change is measured from 75. The same applies the other way:</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Step</th><th>Value</th></tr></thead><tbody><tr><td>Start</td><td>100</td></tr><tr><td>Up 50%</td><td>150</td></tr><tr><td>Then down 50%</td><td>75</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Step, Value"><table><thead><tr><th>Step</th><th>Value</th></tr></thead><tbody><tr><td>Start</td><td>100</td></tr><tr><td>Up 50%</td><td>150</td></tr><tr><td>Then down 50%</td><td>75</td></tr></tbody></table></div>
 				<p>You end 25% below where you began. Each percentage is taken from a different starting value.</p>
 				<h3 id="mixing-up-percent-and-percentage-points">Mixing up percent and percentage points</h3>
 				<p>Your margin goes from 20% to 25%. That is a rise of <strong>5 percentage points</strong>. As a percentage change it is (25 minus 20) / 20 x 100, which is <strong>25%</strong>. Both are correct, but they mean different things, so say which one you mean.</p>

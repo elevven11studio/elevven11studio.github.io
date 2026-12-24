@@ -24,15 +24,15 @@
 			--bg: #ffffff;
 			--text: #0f172a;
 			--muted: #5b6478;
-			--accent: #2563eb;
+			--accent: #2361eb;
 			--soft: #eff4ff;
+			--on-accent: #fff;
+			--photo: url('/assets/images/freelancer.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 900px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -46,193 +46,115 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 5rem 0 4rem;
-			background:
-				linear-gradient(90deg, var(--soft) 40%, rgba(239,244,255,.55) 65%, rgba(239,244,255,.15) 100%),
-				url('/assets/images/freelancer.webp') right center/cover no-repeat;
-		}
-		.hero-grid { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-		.hero-text { flex: 1; min-width: 260px; }
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 2.6rem; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.1rem; margin-bottom: 2rem; max-width: 480px; }
-		.avatar { width: 220px; height: 220px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #7c3aed); flex-shrink: 0; }
-
-		.btn { display: inline-block; padding: 0.9rem 2rem; border-radius: 8px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: var(--accent); color: #fff; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-size: 1.75rem; margin-bottom: 2rem; text-align: center; }
-
 		.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
 		.service-card { border: 1px solid #e5e9f2; border-radius: 10px; padding: 1.75rem; text-align: center; }
 		.service-card .icon { font-size: 1.75rem; margin-bottom: 0.75rem; }
-		.service-card h4 { margin-bottom: 0.5rem; }
+		.service-card h3 { margin-bottom: 0.5rem; }
 		.service-card p { color: var(--muted); font-size: 0.95rem; }
-
 		.testimonial { background: var(--soft); text-align: center; }
 		.testimonial blockquote { font-size: 1.25rem; font-style: italic; max-width: 640px; margin: 0 auto 1rem; }
 		.testimonial cite { color: var(--muted); font-style: normal; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid #e5e9f2; }
 		footer a { color: var(--accent); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2rem; }
 			.services-grid { grid-template-columns: 1fr; }
-			.hero-grid { flex-direction: column-reverse; text-align: center; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/bento.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;700;800&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Chidi Eze</div>
+				<div class="nav-links"><a href="#services">Services</a><a href="#before-and-after">Before and after</a><a href="#currently-available-for">Availability</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
-		<div class="wrap hero-grid">
-			<div class="hero-text">
-				<div class="eyebrow">Freelance Copywriter & Digital Marketer</div>
-				<h1>Chidi Eze</h1>
-				<p class="tagline">From Umuahia, I help small brands write words that sell: websites, ads, and email that
-					actually convert.</p>
-				<a href="#services" class="btn btn-primary">See What I Offer</a>
-			</div>
-			<div class="avatar"></div>
+		<div class="wrap">
+			<div class="eyebrow">Freelance Copywriter & Digital Marketer</div>
+			<h1>Words that make people click buy.</h1>
+			<p class="tagline">Copy for websites, ads and email, written in Umuahia for small brands anywhere.</p>
+			<a href="#services" class="btn btn-primary">See What I Offer</a>
 		</div>
 	</header>
 
-	<section id="services">
+	<main>
+	<section class="s-tool" id="price-your-project">
+		<div class="wrap">
+			<h2 class="section-title">Price your project</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello Chidi Eze. Price your project"><div class="t-calc"><div class="t-body"><fieldset><legend>What do you need?</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Website copy, per page" data-p="40000" data-u="0" checked /><span>Website copy, per page</span><b>₦40,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Sales email" data-p="25000" data-u="0" /><span>Sales email</span><b>₦25,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Blog post, 1,200 words" data-p="45000" data-u="0" /><span>Blog post, 1,200 words</span><b>₦45,000</b></label></div></fieldset><div><span class="t-lab" id="q-how-many">How many?</span><div class="t-qty"><button type="button" value="-1" aria-label="Less">&minus;</button><input type="number" data-mult aria-labelledby="q-how-many" min="1" max="12" value="1" inputmode="numeric" /><button type="button" value="1" aria-label="More">+</button></div></div><fieldset><legend>Extras</legend><div class="t-opts"><label class="t-opt"><input type="checkbox" data-add="Rush, 48 hours" data-p="30000" data-u="0" /><span>Rush, 48 hours</span><b>+₦30,000</b></label></div></fieldset></div><div class="t-side"><div><p>Your estimate</p><output aria-live="polite" tabindex="-1">&nbsp;</output></div><button class="btn" type="submit">Send me this brief</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="services">
 		<div class="wrap">
 			<h2 class="section-title">What I Do</h2>
-			<div class="services-grid">
-				<div class="service-card">
+			<div class="services-grid cards">
+				<div class="service-card card">
 					<div class="icon">✍️</div>
-					<h4>Copywriting</h4>
+					<h3 class="h-small">Copywriting</h3>
 					<p>Website copy, product descriptions, and sales pages that speak plainly and convert.</p>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">📈</div>
-					<h4>SEO Content</h4>
+					<h3 class="h-small">SEO Content</h3>
 					<p>Blog posts and landing pages built to rank and bring in organic traffic.</p>
 				</div>
-				<div class="service-card">
+				<div class="service-card card">
 					<div class="icon">📱</div>
-					<h4>Social Media</h4>
+					<h3 class="h-small">Social Media</h3>
 					<p>Captions and content calendars that keep your audience engaged, December rush included.</p>
 				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="testimonial">
-		<div class="wrap">
-			<blockquote>"Chidi rewrote our homepage and our sign-ups doubled in a month. Genuinely great with
-				words."</blockquote>
-			<cite>A happy client, small business owner</cite>
-		</div>
-	</section>
-
-
-
-	<section class="e11-x">
+	<section id="currently-available-for" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Currently available for</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Project work</span>
 						<span class="e11-sched-note">Fixed scope, agreed up front</span>
 					</div>
 					<div class="e11-sched-value">From 2 weeks</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Monthly retainer</span>
 						<span class="e11-sched-note">Ongoing copy and content support</span>
 					</div>
 					<div class="e11-sched-value">Limited slots</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Consultation</span>
 						<span class="e11-sched-note">A focused session on one problem</span>
 					</div>
 					<div class="e11-sched-value">90 minutes</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Overflow support</span>
 						<span class="e11-sched-note">For agencies with a full pipeline</span>
@@ -243,7 +165,15 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-compare" id="before-and-after">
+		<div class="wrap">
+			<h2 class="section-title">Before and after</h2>
+			<p class="t-sub">A repair company homepage</p>
+			<div class="t-vs"><div><h3>Before</h3><p>We leverage innovative solutions to deliver best-in-class value to our esteemed customers.</p></div><div><h3>After</h3><p>Your generator fixed today, or you do not pay the call-out fee.</p></div></div>
+		</div>
+	</section>
+
+	<section class="s-feature beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Working together</h2>
@@ -256,28 +186,36 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-quote beside testimonial">
+		<div class="wrap">
+			<blockquote>"Chidi rewrote our homepage and our sign-ups doubled in a month. Genuinely great with
+				words."</blockquote>
+			<cite>A happy client, small business owner</cite>
+		</div>
+	</section>
+
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>How do we start?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>How do we start?</h3></summary>
 				<p>Send a brief. You get a quote and a timeline before any work begins.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>How many revisions?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>How many revisions?</h3></summary>
 				<p>Two rounds are included. Further changes are quoted separately.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>How is payment handled?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>How is payment handled?</h3></summary>
 				<p>Part upfront to secure the slot, balance on delivery.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Ready To Work Together?</h2>
 			<p>Tell me about your project and let's see if it's a fit.</p>
@@ -285,10 +223,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Chidi Eze. Fictional freelancer site for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Chidi Eze</p>
+				<div><h2>Find us</h2><address>Umuahia, working remotely</address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Fri, 9am to 5pm</li><li>Replies within one working day</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#services">Services</a></li><li><a href="#before-and-after">Before and after</a></li><li><a href="#currently-available-for">Availability</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Chidi Eze. Fictional freelancer site for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -300,6 +245,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

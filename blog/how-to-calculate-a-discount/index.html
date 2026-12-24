@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -189,7 +189,7 @@
 				<p>Now take 20% off:</p>
 				<ol><li>The sale price is NGN 8,000.</li><li>Your cost is still NGN 7,000, so profit is <strong>NGN 1,000</strong>.</li><li>Your margin falls to 1,000 divided by 8,000, which is <strong>12.5%</strong>.</li></ol>
 				<p>A 20% discount cut your profit per item by two thirds. To earn the same NGN 30,000 you made from selling 10 at full price, you now need to sell 30.</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Discount</th><th>Sale price</th><th>Profit per item</th><th>Margin</th></tr></thead><tbody><tr><td>0%</td><td>NGN 10,000</td><td>NGN 3,000</td><td>30%</td></tr><tr><td>10%</td><td>NGN 9,000</td><td>NGN 2,000</td><td>22.2%</td></tr><tr><td>20%</td><td>NGN 8,000</td><td>NGN 1,000</td><td>12.5%</td></tr><tr><td>30%</td><td>NGN 7,000</td><td>NGN 0</td><td>0%</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Discount, Sale price, Profit per item, Margin"><table><thead><tr><th>Discount</th><th>Sale price</th><th>Profit per item</th><th>Margin</th></tr></thead><tbody><tr><td>0%</td><td>NGN 10,000</td><td>NGN 3,000</td><td>30%</td></tr><tr><td>10%</td><td>NGN 9,000</td><td>NGN 2,000</td><td>22.2%</td></tr><tr><td>20%</td><td>NGN 8,000</td><td>NGN 1,000</td><td>12.5%</td></tr><tr><td>30%</td><td>NGN 7,000</td><td>NGN 0</td><td>0%</td></tr></tbody></table></div>
 				<p>At 30% off you are selling at cost. Anything deeper is a loss on every sale. On any item, the largest discount you can give without losing money is your margin before the discount.</p>
 				<p>Discounts can still be worth it. Clearing old stock, winning a regular customer or moving a slow line may matter more than one sale's profit. Just know the cost before you print the sign. For more on this, see <a href="/blog/profit-margin-vs-markup/">profit margin vs markup</a> and <a href="/blog/how-to-find-your-break-even-point/">how to find your break-even point</a>.</p>
 				<h2 id="discounts-and-vat">Discounts and VAT</h2>

@@ -21,6 +21,7 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/home-services-3-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/demos/art/cooling.svg');
 			--bg: #0b1220;
 			--text: #e8eef8;
 			--muted: #93a1b8;
@@ -29,7 +30,6 @@
 			--card: #111a2c;
 			--glow: rgba(92,200,255,.16);
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -52,11 +52,6 @@
 		.brand span { color: var(--accent); }
 		.nav-links { display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
 		.nav-links a { text-decoration: none; }
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; }
-		.btn { display: inline-block; padding: .9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
-		.btn-ghost { background: none; color: var(--text); border: 1px solid currentColor; }
-		.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 		.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 760px; margin: 0 auto; }
 		.chips span { border: 1px solid rgba(127,127,127,.3); padding: .45rem 1rem; font-size: .9rem; }
 		.meta { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
@@ -71,8 +66,6 @@
 		.wa-form option { color: #111; }
 		.wa-form .btn { background: #25d366; color: #0b1f12; }
 		.form-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .8rem; }
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(127,127,127,0.18); }
 		footer a { color: var(--accent); }
 		@media (max-width: 800px) {
@@ -83,113 +76,71 @@
 			.wa-form { grid-template-columns: 1fr; }
 			.tiles { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--on-accent);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 800px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-
 		:root { color-scheme: dark; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; }
-		h1, .section-title, .brand, .e11-x-card h3, .e11-feature-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
-		header.hero { padding: 5.5rem 0 5rem; border-bottom: 1px solid rgba(127,127,127,.15);
-			background: radial-gradient(ellipse at 80% 30%, var(--glow), transparent 55%); }
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 5px; font-size: .75rem; margin-bottom: 1.5rem; }
-		h1 { font-size: 3.8rem; line-height: 1.06; margin-bottom: 1.25rem; max-width: 700px; }
-		h1 i { color: var(--accent); }
-		.tagline { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 2rem; }
-		.btn { letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
-		.btn-ghost { color: var(--accent); border-color: var(--accent); }
-		.hero-art, .hero-badge { display: none; }
-		.e11-x-card { border-radius: 0; background: transparent; border: 0; border-top: 1px solid var(--accent); padding: 1.5rem 0 0; }
-		.e11-x-card h3 { font-size: 1.35rem; }
-		.e11-quote { border-radius: 0; }
+		.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
 		.chips span { border-color: rgba(127,127,127,.35); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; }
-		@media (max-width: 700px) { h1 { font-size: 2.5rem; } header.hero { padding: 3.5rem 0; } }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/tech.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
-	</div>
+	</aside>
 
-	<div class="wrap">
-		<nav class="top">
-			<div class="brand">CoolBreeze</div>
-			<div class="nav-links"><a href="#services">Services</a><a href="#plans">Plans</a><a href="#book">Book</a></div>
-		</nav>
-		<header class="hero">
-			<div class="inner">
-				<div class="eyebrow" data-intl="Air conditioning · Tampa">Air conditioning · Port Harcourt</div>
-				<h1>Cold air, <i>every day.</i></h1>
-				<p class="tagline">Installation, servicing and repairs for split units, standing units and central systems.</p>
-				<div class="hero-actions"><a class="btn" href="#book">Book a service</a><a class="btn btn-ghost demo-cta" href="#">Call a technician</a></div>
-			</div>
-			<div class="hero-art" style="background: " aria-hidden="true"><span class="hero-badge"></span></div>
-		</header>
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">CoolBreeze</div>
+				<div class="nav-links"><a href="#services">Services</a><a href="#what-is-your-ac-doing">Diagnose</a><a href="#plans">Plans</a><a href="#book">Book</a></div>
+				<span class="open-now" data-open="1-6 8-18"></span>
+			</nav>
+		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow" data-intl="Air conditioning · Tampa">Air conditioning · Port Harcourt</div>
+			<h1>Cold air, <i>every day.</i></h1>
+			<p class="tagline">Installation, servicing and repairs for split units, standing units and central systems.</p>
+			<div class="hero-actions"><a class="btn" href="#book">Book a service</a><a class="btn btn-ghost demo-cta" href="#">Call a technician</a></div>
+		</div>
+	</header>
 
-	<section class="e11-x" id="services">
+	<main>
+	<section class="s-tool" id="what-is-your-ac-doing">
+		<div class="wrap">
+			<h2 class="section-title">What is your AC doing?</h2>
+			<div class="t-panel" data-tool="ask"><div class="t-ask"><div class="t-qs"><button type="button" aria-pressed="true" data-a="Likely low gas or a dirty coil" data-n="Clean the filter first. If that does nothing, book a service."><span>Blowing, but not cold</span></button><button type="button" aria-pressed="false" data-a="Likely a blocked drain" data-n="Switch it off and put a bowl down. A quick fix for us."><span>Dripping water inside</span></button><button type="button" aria-pressed="false" data-a="Likely a loose fan or mount" data-n="Turn it off. Running it can damage the compressor."><span>Loud or rattling</span></button><button type="button" aria-pressed="false" data-a="Check the breaker first" data-n="If it trips again, leave it off and call."><span>Will not turn on</span></button><button type="button" aria-pressed="false" data-a="Likely mould on the coil" data-n="A full clean sorts it."><span>Smells bad</span></button></div><div class="t-ans" aria-live="polite"><strong>Likely low gas or a dirty coil</strong><p>Clean the filter first. If that does nothing, book a service.</p></div></div></div>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="services">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Services</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<h3>Installation</h3>
 					<p>New units mounted, piped and tested the same day.</p>
 					<span class="meta" data-intl="From $180">From ₦25,000</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<h3>Servicing</h3>
 					<p>Filters, coils and gas pressure checked and cleaned.</p>
 					<span class="meta" data-intl="From $89">From ₦12,000</span>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<h3>Repairs</h3>
 					<p>Leaking water, no cooling, strange noises.</p>
 					<span class="meta">Quoted on inspection</span>
@@ -198,27 +149,27 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="plans">
+	<section class="s-rows beside" id="plans">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Maintenance plans</h2>
 			<p class="e11-x-intro">Regular servicing cuts power bills and stops breakdowns in the hot months.</p>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Home plan</span>
 						<span class="e11-sched-note">Up to 3 units, serviced every quarter</span>
 					</div>
 					<div class="e11-sched-value" data-intl="$390 / year">₦90,000 / year</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Family plan</span>
 						<span class="e11-sched-note">Up to 6 units, plus one free repair visit</span>
 					</div>
 					<div class="e11-sched-value" data-intl="$690 / year">₦160,000 / year</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Business plan</span>
 						<span class="e11-sched-note">Offices and shops, monthly checks</span>
@@ -229,7 +180,14 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="book">
+	<section class="s-part p-checks" id="every-service-includes">
+		<div class="wrap">
+			<h2 class="section-title">Every service includes</h2>
+			<ul class="t-checks"><li>Filters washed</li><li>Coils cleaned</li><li>Gas pressure tested</li><li>Drain flushed</li><li>Wiring checked</li><li>Written report</li></ul>
+		</div>
+	</section>
+
+	<section class="s-form beside" id="book">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Book a service</h2>
@@ -245,7 +203,24 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
+		<div class="wrap">
+			<div class="e11-x-rule"></div>
+			<h2 class="section-title">Common questions</h2>
+			<div class="e11-faq">
+				<details class="e11-faq-item" open>
+				<summary class="q"><h3>How often should I service my AC?</h3></summary>
+					<p data-intl="Every three months in Tampa's humidity.">Every three months in Port Harcourt's humidity.</p>
+				</details>
+				<details class="e11-faq-item">
+				<summary class="q"><h3>Do you refill gas?</h3></summary>
+					<p>Yes, after checking for leaks first so it does not run out again.</p>
+				</details>
+			</div>
+		</div>
+	</section>
+
+	<section class="s-quote beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Customers say</h2>
@@ -264,24 +239,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">Common questions</h2>
-			<div class="e11-faq">
-				<div class="e11-faq-item">
-					<h3>How often should I service my AC?</h3>
-					<p data-intl="Every three months in Tampa's humidity.">Every three months in Port Harcourt's humidity.</p>
-				</div>
-				<div class="e11-faq-item">
-					<h3>Do you refill gas?</h3>
-					<p>Yes, after checking for leaks first so it does not run out again.</p>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">AC not cooling?</h2>
 			<p>Send the model and what it is doing. A technician will reply.</p>
@@ -289,10 +247,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 CoolBreeze AC Services. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">CoolBreeze</p>
+				<div><h2>Find us</h2><address><span data-intl="Hyde Park, Tampa">GRA Phase 2, Port Harcourt</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Sat, 8am to 6pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#services">Services</a></li><li><a href="#what-is-your-ac-doing">Diagnose</a></li><li><a href="#plans">Plans</a></li><li><a href="#book">Book</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 CoolBreeze AC Services. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -317,6 +282,8 @@
 		});
 	</script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

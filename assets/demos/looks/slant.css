@@ -1,0 +1,56 @@
+/* Slant: diagonal cuts, fast italics, stripes. */
+body { font-family: 'Barlow', system-ui, sans-serif; font-size: 1.08rem; }
+h1, .section-title, .e11-feature-title, .card h3, .e11-sched-value, .stat .num { font-family: 'Barlow Condensed', Impact, sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; }
+
+header.hero { display: grid; align-items: center; min-height: 82vh; overflow: clip; background: linear-gradient(100deg, var(--bg) 40%, var(--tint)); }
+header.hero::before { position: absolute; inset: 0 0 0 44%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
+header.hero::after { content: ''; position: absolute; inset: 0 auto 0 calc(44% - 2.6rem); width: 56%; z-index: 0; background: var(--accent); clip-path: polygon(24% 0, 32% 0, 8% 100%, 0 100%); }
+header.hero .wrap { position: relative; z-index: 1; width: 100%; padding-right: min(52%, 640px); padding-block: 4rem; }
+.eyebrow { display: inline-block; padding: 0.3rem 1rem; background: var(--accent); color: var(--on-accent); transform: skewX(-12deg); }
+h1 { font-size: clamp(3.4rem, 7.4vw, 6.4rem); line-height: 0.9; margin: 1.25rem 0; }
+.tagline { color: var(--muted); margin-bottom: 2rem; }
+.btn { border-radius: 0; transform: skewX(-12deg); font-weight: 800; }
+.btn:hover { transform: skewX(-12deg) translateX(8px); }
+
+.section-title { text-align: left; font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 0.95; padding-left: 1.5rem; border-left: 0.5rem solid var(--accent); }
+.card { border: 0; border-radius: 0; box-shadow: none; text-align: left; background: var(--surface); padding: 2rem 2rem 2.5rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.2rem), calc(100% - 2.2rem) 100%, 0 100%); }
+.card:hover { transform: translateY(-8px); }
+.card h3 { font-size: 1.8rem; line-height: 1.05; color: var(--text); }
+.rows { max-width: none; }
+.row { padding: 1.25rem 1.5rem; border: 0; }
+.row:nth-child(odd) { background: var(--tint); }
+.e11-sched-value { font-size: 1.8rem; line-height: 1; }
+.stats-strip { justify-content: space-around; background: var(--accent); border: 0; }
+.stat .num, .stat .label { color: var(--on-accent); }
+.stat .num { font-size: clamp(3rem, 7vw, 5rem); line-height: 1; }
+
+.s-feature { position: relative; background: var(--accent); color: var(--on-accent); margin: 3rem 0; padding: 7.5rem 0; clip-path: polygon(0 4rem, 100% 0, 100% calc(100% - 4rem), 0 100%); }
+.s-feature .section-title { border-color: currentColor; font-size: 1.6rem; }
+.e11-feature-title { font-size: clamp(3rem, 7.5vw, 6rem); line-height: 0.92; }
+.e11-faq-item { background: var(--surface); padding: 1.1rem 1.5rem; margin-bottom: 0.6rem; }
+.tile { border-radius: 0; border: 0; }
+.contact { background: repeating-linear-gradient(-55deg, var(--tint) 0 28px, var(--bg) 28px 56px); }
+.contact .wrap { text-align: left; }
+.contact .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+@media (max-width: 800px) {
+  header.hero { min-height: 0; padding-top: 62vw; }
+  header.hero::before { inset: 0 0 auto 0; height: 66vw; clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); }
+  header.hero::after { inset: 0 0 auto 0; width: auto; height: calc(66vw + 0.9rem); clip-path: polygon(0 0, 100% 0, 100% 78%, 0 100%); z-index: -1; }
+  header.hero { isolation: isolate; }
+  header.hero .wrap { padding: 2.5rem 1.5rem 3rem; }
+}
+@media (prefers-reduced-motion: no-preference) { header.hero::before { animation: d-slide 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); } }
+@media (min-width: 1500px) {
+  header.hero::before { left: 50%; }
+  header.hero::after { left: calc(50% - 2.6rem); width: 50%; }
+  header.hero .wrap { padding-right: 34rem; }
+  h1 { font-size: 5.6rem; }
+}
+.hero-badge { display: block; margin-top: 1.25rem; }
+.card > * { margin-left: 0; }
+.card .num { margin-left: 0; }
+.wa-form { margin-left: 0; max-width: 44rem; }
+
+/* what parts.css borrows */
+.d { --hf: 'Barlow Condensed', Impact, sans-serif; --rad: 0px; --edge: 0; --lift: none; }

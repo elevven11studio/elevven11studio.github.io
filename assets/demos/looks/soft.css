@@ -1,0 +1,54 @@
+/* Soft: arches, pills and blobs, round friendly type. Light palettes. */
+body { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.08rem; }
+h1, .section-title, .e11-feature-title, .card h3, .brand { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; }
+
+header.hero { overflow: clip; padding: 3rem 0 6rem; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); border-radius: 0 0 50% 50% / 0 0 5rem 5rem; }
+header.hero .wrap { position: relative; z-index: 1; min-height: 520px; padding-left: calc(min(38vw, 440px) + 5.5rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
+header.hero::before { position: absolute; top: 3rem; bottom: 6rem; left: max(1.5rem, calc((100vw - 1072px) / 2)); width: min(38vw, 440px); border-radius: 999px 999px 48px 48px; box-shadow: 0 0 0 12px var(--bg); }
+header.hero::after { content: ''; position: absolute; width: 11rem; height: 11rem; left: max(-3rem, calc((100vw - 1420px) / 2)); bottom: 3rem; border-radius: 58% 42% 38% 62% / 52% 44% 56% 48%; background: var(--accent); z-index: -1; }
+header.hero { isolation: isolate; }
+.eyebrow { padding: 0.45rem 1.1rem; border-radius: 99px; background: var(--bg); color: var(--label); transform: none; }
+h1 { font-size: clamp(2.7rem, 5.6vw, 4.8rem); margin: 1.1rem 0 1rem; color: var(--text); }
+.tagline { margin-bottom: 1.9rem; color: var(--text); }
+.btn { border-radius: 999px; font-weight: 800; }
+.btn-ghost { border-color: var(--label); color: var(--label); }
+
+.section-title { text-align: center; color: var(--text); }
+.card { border: 0; border-radius: 36px; background: var(--surface); text-align: center; padding: 2.25rem 1.75rem; box-shadow: 0 14px 40px color-mix(in srgb, var(--accent) 14%, transparent); }
+.card h3 { font-size: 1.45rem; }
+.card:hover { transform: translateY(-8px); }
+.card .icon { font-size: 2.6rem; }
+.pics > * { border-radius: 40px; }
+.pics > :nth-child(even) { border-radius: 999px; }
+.rows { max-width: 820px; margin: 0 auto; display: grid; gap: 0.8rem; }
+.row { align-items: center; padding: 1rem 1.1rem 1rem 1.75rem; border: 0; border-radius: 40px; background: color-mix(in srgb, var(--accent) 8%, var(--bg)); }
+.e11-sched-value { padding: 0.45rem 1.1rem; border-radius: 99px; background: var(--bg); }
+.s-text p { max-width: 42rem; margin: 0 auto; text-align: center; font-size: 1.25rem; }
+
+.e11-feature { max-width: 900px; margin: 0 auto; padding: clamp(2.5rem, 7vw, 5rem) 1.75rem; text-align: center; border-radius: 48px 160px 48px 160px; background: var(--accent); color: var(--on-accent); }
+.e11-feature-title { font-size: clamp(2rem, 4.6vw, 3.3rem); }
+.e11-feature p { margin: 0 auto; }
+.e11-quote { border: 0; border-radius: 36px 36px 36px 6px; background: var(--surface); padding: 2rem; }
+.e11-faq { max-width: 820px; margin: 0 auto; display: grid; gap: 0.8rem; }
+.e11-faq-item { padding: 1.2rem 1.75rem; border-radius: 30px; background: var(--surface); box-shadow: 0 6px 22px color-mix(in srgb, var(--accent) 10%, transparent); }
+.contact { padding: 2rem 0 4rem; text-align: center; }
+.contact .wrap { width: calc(100% - 2rem); padding-block: clamp(3rem, 7vw, 5rem); border-radius: 60px; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); }
+.contact .btn { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+@media (max-width: 800px) {
+  header.hero { padding: 2rem 0 4rem; }
+  header.hero .wrap { padding: calc(82vw + 1.5rem) 1.5rem 0; min-height: 0; align-items: center; text-align: center; }
+  header.hero::before { top: 2.25rem; bottom: auto; left: 50%; translate: -50% 0; width: 66vw; height: 80vw; }
+  header.hero::after { width: 7rem; height: 7rem; left: 4vw; top: 58vw; bottom: auto; }
+  .hero-actions { justify-content: center; }
+  .e11-feature { border-radius: 40px 90px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  header.hero::after { animation: s-blob 9s ease-in-out infinite alternate; }
+  @keyframes s-blob { to { border-radius: 40% 60% 60% 40% / 44% 58% 42% 56%; rotate: 25deg; } }
+}
+.testimonial { border-radius: 36px; }
+
+/* what parts.css borrows */
+.d { --hf: 'Fredoka', system-ui, sans-serif; --rad: 28px; --edge: 0; --lift: 0 14px 40px color-mix(in srgb, var(--accent) 14%, transparent); }
+.t-sub { text-align: center; }

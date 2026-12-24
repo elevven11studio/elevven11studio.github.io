@@ -111,7 +111,10 @@ function markdown(src) {
       const cells = (r) => r.trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
       const head = cells(rows[0]);
       const body = rows.slice(2).map(cells);
-      out.push(`<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr>${head.map((c) => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      // Named after its columns, so screen readers can tell two tables on a page
+      // apart. An empty corner cell is a plain cell: it heads nothing.
+      const name = 'Table: ' + head.filter(Boolean).join(', ').replace(/[*`]/g, '');
+      out.push(`<div class="b-table" tabindex="0" role="region" aria-label="${esc(name)}"><table><thead><tr>${head.map((c) => (c ? `<th>${inline(c)}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${body.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
     } else {
       const buf = [];
       while (i < lines.length && lines[i].trim() && !/^(#{2,3}\s|>|\||\s*[-*]\s+|\s*\d+\.\s+)/.test(lines[i])) { buf.push(lines[i].trim()); i++; }
@@ -296,7 +299,7 @@ function postPage(p) {
 	</section>
 `;
   return page('tools-page blog-page', head({
-    title: (p.title + ' | Elevven11').length <= 65 ? p.title + ' | Elevven11' : p.title,
+    title: (p.title + ' | Elevven11').length <= 62 ? p.title + ' | Elevven11' : p.title,
     description: p.description,
     url,
     og: pr.og,

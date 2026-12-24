@@ -21,6 +21,7 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/clinic-3-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/demos/art/physio.svg');
 			--bg: #11140f;
 			--text: #ece9e1;
 			--muted: #a09b8d;
@@ -29,7 +30,6 @@
 			--card: #181b15;
 			--glow: rgba(217,183,126,.16);
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
@@ -52,11 +52,6 @@
 		.brand span { color: var(--accent); }
 		.nav-links { display: flex; gap: 1.5rem; font-size: .9rem; color: var(--muted); }
 		.nav-links a { text-decoration: none; }
-		section { padding: 4rem 0; }
-		.section-title { font-size: 2rem; margin-bottom: 1.75rem; text-align: center; }
-		.btn { display: inline-block; padding: .9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 1rem; font-family: inherit; }
-		.btn-ghost { background: none; color: var(--text); border: 1px solid currentColor; }
-		.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 		.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 760px; margin: 0 auto; }
 		.chips span { border: 1px solid rgba(127,127,127,.3); padding: .45rem 1rem; font-size: .9rem; }
 		.meta { color: var(--accent); font-weight: 700; font-size: .95rem; margin-top: .6rem; display: block; }
@@ -71,8 +66,6 @@
 		.wa-form option { color: #111; }
 		.wa-form .btn { background: #25d366; color: #0b1f12; }
 		.form-note { grid-column: 1 / -1; text-align: center; color: var(--muted); font-size: .8rem; }
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(127,127,127,0.18); }
 		footer a { color: var(--accent); }
 		@media (max-width: 800px) {
@@ -83,111 +76,69 @@
 			.wa-form { grid-template-columns: 1fr; }
 			.tiles { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--on-accent);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 800px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-
 		:root { color-scheme: dark; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; }
-		h1, .section-title, .brand, .e11-x-card h3, .e11-feature-title { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
-		header.hero { padding: 5.5rem 0 5rem; border-bottom: 1px solid rgba(127,127,127,.15);
-			background: radial-gradient(ellipse at 80% 30%, var(--glow), transparent 55%); }
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 5px; font-size: .75rem; margin-bottom: 1.5rem; }
-		h1 { font-size: 3.8rem; line-height: 1.06; margin-bottom: 1.25rem; max-width: 700px; }
-		h1 i { color: var(--accent); }
-		.tagline { color: var(--muted); font-size: 1.05rem; max-width: 480px; margin-bottom: 2rem; }
-		.btn { letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
-		.btn-ghost { color: var(--accent); border-color: var(--accent); }
-		.hero-art, .hero-badge { display: none; }
-		.e11-x-card { border-radius: 0; background: transparent; border: 0; border-top: 1px solid var(--accent); padding: 1.5rem 0 0; }
-		.e11-x-card h3 { font-size: 1.35rem; }
-		.e11-quote { border-radius: 0; }
+		.brand { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
 		.chips span { border-color: rgba(127,127,127,.35); font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; }
-		@media (max-width: 700px) { h1 { font-size: 2.5rem; } header.hero { padding: 3.5rem 0; } }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/editorial.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Plus">Get a website like this →</a>
-	</div>
+	</aside>
 
-	<div class="wrap">
-		<nav class="top">
-			<div class="brand">Haven</div>
-			<div class="nav-links"><a href="#conditions">Conditions</a><a href="#approach">Approach</a><a href="#book">Book</a></div>
-		</nav>
-		<header class="hero">
-			<div class="inner">
-				<div class="eyebrow">Physiotherapy &amp; rehabilitation</div>
-				<h1>Move without <i>pain.</i></h1>
-				<p class="tagline" data-intl="One-to-one physiotherapy in Vancouver for back pain, sports injuries and recovery after surgery.">One-to-one physiotherapy in Abuja for back pain, sports injuries and recovery after surgery.</p>
-				<div class="hero-actions"><a class="btn" href="#book">Book an assessment</a><a class="btn btn-ghost demo-cta" href="#">Talk to a physio</a></div>
-			</div>
-			<div class="hero-art" style="background: " aria-hidden="true"><span class="hero-badge"></span></div>
-		</header>
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Haven</div>
+				<div class="nav-links"><a href="#conditions">Conditions</a><a href="#approach">How it works</a><a href="#your-physios">Physios</a><a href="#book">Book</a></div>
+				<span class="open-now" data-open="1-5 8-18;6 9-13"></span>
+			</nav>
+		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow">Physiotherapy &amp; rehabilitation</div>
+			<h1>Move without <i>pain.</i></h1>
+			<p class="tagline" data-intl="One-to-one physiotherapy in Vancouver for back pain, sports injuries and recovery after surgery.">One-to-one physiotherapy in Abuja for back pain, sports injuries and recovery after surgery.</p>
+			<div class="hero-actions"><a class="btn" href="#book">Book an assessment</a><a class="btn btn-ghost demo-cta" href="#">Talk to a physio</a></div>
+		</div>
+	</header>
 
-	<section class="e11-x" id="conditions">
+	<main>
+	<section class="s-tool" id="where-does-it-hurt">
+		<div class="wrap">
+			<h2 class="section-title">Where does it hurt?</h2>
+			<div class="t-panel" data-tool="ask"><div class="t-ask"><div class="t-qs"><button type="button" aria-pressed="true" data-a="Usually 4 to 6 sessions" data-n="We start with movement tests, then strength."><span>Lower back</span></button><button type="button" aria-pressed="false" data-a="Usually 3 to 5 sessions" data-n="Bring a photo of your desk setup if you have one."><span>Neck or shoulder</span></button><button type="button" aria-pressed="false" data-a="Usually 4 to 8 sessions" data-n="Wear shorts so we can see how it moves."><span>Knee</span></button><button type="button" aria-pressed="false" data-a="Start within 2 weeks" data-n="Bring your surgeon&#x27;s letter."><span>I just had surgery</span></button></div><div class="t-ans" aria-live="polite"><strong>Usually 4 to 6 sessions</strong><p>We start with movement tests, then strength.</p></div></div></div>
+		</div>
+	</section>
+
+
+	<section class="s-cards" id="conditions">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">What we help with</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<h3>Back and neck pain</h3>
 					<p>From desk posture to slipped discs.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<h3>Sports injuries</h3>
 					<p>Sprains, tears and getting back to training safely.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<h3>After surgery</h3>
 					<p>Knee, hip and shoulder rehab with a clear plan.</p>
 				</div>
@@ -195,22 +146,22 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="approach">
+	<section class="s-cards" id="approach">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">How it works</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">1</div>
 					<h3>Assessment</h3>
 					<p>Sixty minutes to find the cause, not just the pain.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">2</div>
 					<h3>Treatment plan</h3>
 					<p>Hands-on therapy and exercises you can do at home.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">3</div>
 					<h3>Progress checks</h3>
 					<p>We measure how you move at every visit.</p>
@@ -219,26 +170,33 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-team" id="your-physios">
+		<div class="wrap">
+			<h2 class="section-title">Your physios</h2>
+			<ul class="t-team"><li><span class="t-face" aria-hidden="true" data-intl="CD">HY</span><h3 data-intl="Claire Dubois">Halima Yusuf</h3><p class="role">Lead physiotherapist</p><p>Spine and posture</p></li><li><span class="t-face" aria-hidden="true" data-intl="ML">SO</span><h3 data-intl="Marcus Lee">Samuel Oche</h3><p class="role">Sports physiotherapist</p><p>Knees, ankles, return to play</p></li><li><span class="t-face" aria-hidden="true" data-intl="AS">GD</span><h3 data-intl="Anita Singh">Grace Danladi</h3><p class="role">Post-surgery rehab</p><p>Clinic and home visits</p></li></ul>
+		</div>
+	</section>
+
+	<section class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Sessions</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">First assessment</span>
 						<span class="e11-sched-note">60 minutes</span>
 					</div>
 					<div class="e11-sched-value" data-intl="$140">₦30,000</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Follow-up session</span>
 						<span class="e11-sched-note">45 minutes</span>
 					</div>
 					<div class="e11-sched-value" data-intl="$110">₦20,000</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Home visit</span>
 						<span class="e11-sched-note" data-intl="Within Vancouver">Within Abuja</span>
@@ -249,7 +207,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x" id="book">
+	<section class="s-form beside" id="book">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Book an assessment</h2>
@@ -264,7 +222,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -281,7 +239,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Not sure physio is right for you?</h2>
 			<p>Describe the problem and a physiotherapist will reply.</p>
@@ -289,10 +247,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Haven Physiotherapy. Fictional business for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Haven</p>
+				<div><h2>Find us</h2><address><span data-intl="Kitsilano, Vancouver">Wuse 2, Abuja</span></address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Fri, 8am to 6pm</li><li>Saturday, 9am to 1pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#conditions">Conditions</a></li><li><a href="#approach">How it works</a></li><li><a href="#your-physios">Physios</a></li><li><a href="#book">Book</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Haven Physiotherapy. Fictional business for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -317,6 +282,8 @@
 		});
 	</script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

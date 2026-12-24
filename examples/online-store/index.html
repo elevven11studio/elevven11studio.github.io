@@ -21,19 +21,18 @@
 	<meta name="twitter:image" content="https://elevven11studio.github.io/assets/previews/online-store-og.jpg" />
 	<style>
 		:root {
+			--photo: url('/assets/images/fashion.webp');
 			--bg: #faf5ee;
 			--text: #2b1d16;
-			--muted: #7a6a5f;
-			--accent: #c2562f;
+			--muted: #736459;
+			--accent: #a94b29;
 			--on-accent: #fff;
 			--card: #fff;
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 1100px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -47,28 +46,13 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
 		nav.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
 		.brand { font-family: Georgia, serif; font-size: 1.5rem; font-weight: 700; letter-spacing: .5px; }
 		.brand span { color: var(--accent); }
 		.top-cart { background: none; border: 1px solid var(--text); color: var(--text); border-radius: 999px; padding: .45rem 1rem; font: 600 .85rem inherit; cursor: pointer; }
-
-		header.hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2.5rem; align-items: center; padding: 2.5rem 0 4rem; }
-		.eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: 3px; font-size: 0.78rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-family: Georgia, serif; font-size: 3.1rem; line-height: 1.12; margin-bottom: 1rem; }
-		.tagline { color: var(--muted); font-size: 1.08rem; max-width: 440px; margin-bottom: 1.75rem; }
-		.btn { display: inline-block; padding: 0.9rem 2rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; border-radius: 999px; }
-		.hero-art { aspect-ratio: 1; border-radius: 28px; background: linear-gradient(150deg, #e8b48f, #c2562f 70%); position: relative; overflow: hidden; }
-		.hero-art::before { content: ''; position: absolute; width: 58%; aspect-ratio: 1; border-radius: 50%; background: #faf5ee; opacity: .25; top: 12%; left: 12%; }
-		.hero-art::after { content: 'New season'; position: absolute; left: 1.25rem; bottom: 1.25rem; background: var(--bg); padding: .45rem .9rem; border-radius: 999px; font-size: .82rem; font-weight: 700; }
-
-		section { padding: 4rem 0; }
-		.section-title { font-family: Georgia, serif; font-size: 2rem; margin-bottom: 1.5rem; text-align: center; }
-
 		.filters { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 		.filters button { border: 1px solid rgba(43,29,22,.25); background: none; color: var(--text); border-radius: 999px; padding: .45rem 1.1rem; font: 600 .88rem inherit; cursor: pointer; }
 		.filters button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
-
 		.shop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
 		.product { background: var(--card); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(43,29,22,.06); }
 		.pic { aspect-ratio: 4/5; position: relative; }
@@ -88,85 +72,55 @@
 		.add { margin-top: auto; border: 0; border-radius: 999px; padding: .65rem; background: var(--text); color: var(--bg); font: 700 .88rem inherit; cursor: pointer; }
 		.add:hover { background: var(--accent); }
 		.add:disabled { background: rgba(43,29,22,.15); color: var(--muted); cursor: not-allowed; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0 5rem; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(43,29,22,0.1); }
 		footer a { color: var(--accent); }
-
-		@media (max-width: 900px) { .shop { grid-template-columns: repeat(2, 1fr); } }
+		@media (max-width: 900px) {
+			.shop { grid-template-columns: repeat(2, 1fr); }
+		}
 		@media (max-width: 700px) {
-			header.hero { grid-template-columns: 1fr; padding-top: 1rem; }
-			h1 { font-size: 2.3rem; }
-			.hero-art { aspect-ratio: 16/10; }
 			.shop { gap: .85rem; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid { grid-template-columns: 1fr; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/editorial.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;1,500&amp;family=Source+Sans+3:wght@400;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Store">Get a store like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Kemi's <span>Closet</span></div>
+				<div class="nav-links"><a href="#shop">Shop</a><a href="#how-ordering-works">How to order</a><a href="#delivery">Delivery</a></div>
+				<button class="top-cart" type="button" data-open-cart>View cart</button>
+			</nav>
+		</div>
 	</div>
+	<header class="hero">
+		<div class="wrap">
+			<div class="eyebrow">Bags, shoes &amp; accessories</div>
+			<h1>Pieces you'll wear on repeat.</h1>
+			<p class="tagline" data-intl="Handpicked in London. Order in a few taps and confirm on WhatsApp.">Handpicked in Lagos. Order in a few taps and confirm on WhatsApp.</p>
+			<a class="btn" href="#shop">Shop now</a>
+		</div>
+	</header>
 
-	<div class="wrap">
-		<nav class="top">
-			<div class="brand">Kemi's <span>Closet</span></div>
-			<button class="top-cart" type="button" data-open-cart>View cart</button>
-		</nav>
+	<main>
+	<div class="t-strip"><ul><li data-intl="Same-day delivery in the city">Same-day delivery in Lagos</li><li>Swap a size within 5 days</li><li data-intl="Pay on delivery, local orders">Pay on delivery, Mainland</li></ul></div>
 
-		<header class="hero">
-			<div>
-				<div class="eyebrow">Bags, shoes &amp; accessories</div>
-				<h1>Pieces you'll wear on repeat.</h1>
-				<p class="tagline" data-intl="Handpicked in London. Order in a few taps and confirm on WhatsApp.">Handpicked in Lagos. Order in a few taps and confirm on WhatsApp.</p>
-				<a class="btn" href="#shop">Shop now</a>
-			</div>
-			<div class="hero-art" aria-hidden="true"></div>
-		</header>
-	</div>
 
-	<section id="shop">
+	<section class="s-cards" id="shop">
 		<div class="wrap">
 			<h2 class="section-title">Shop the edit</h2>
 			<div class="filters">
@@ -175,9 +129,9 @@
 				<button type="button" data-filter="shoes" aria-pressed="false">Shoes</button>
 				<button type="button" data-filter="accessories" aria-pressed="false">Accessories</button>
 			</div>
-			<div class="shop">
-				<article class="product" data-id="tote" data-name="Leather Tote" data-price="25000" data-price-intl="48" data-cat="bags">
-					<div class="pic p1"></div>
+			<div class="shop cards">
+				<article class="product card" data-id="tote" data-name="Leather Tote" data-price="25000" data-price-intl="48" data-cat="bags">
+					<div class="pic p1 has-art" style="--art: url('/assets/demos/art/items/tote.svg')"></div>
 					<div class="info">
 						<h3>Leather Tote</h3>
 						<span class="price" data-intl="$48">₦25,000</span>
@@ -185,8 +139,8 @@
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="mule" data-name="Block Heel Mule" data-price="18500" data-price-intl="36" data-cat="shoes">
-					<div class="pic p2"></div>
+				<article class="product card" data-id="mule" data-name="Block Heel Mule" data-price="18500" data-price-intl="36" data-cat="shoes">
+					<div class="pic p2 has-art" style="--art: url('/assets/demos/art/items/mule.svg')"></div>
 					<div class="info">
 						<h3>Block Heel Mule</h3>
 						<span class="price" data-intl="$36">₦18,500</span>
@@ -194,16 +148,16 @@
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="scarf" data-name="Silk Head Scarf" data-price="7500" data-price-intl="18" data-cat="accessories">
-					<div class="pic p3"></div>
+				<article class="product card" data-id="scarf" data-name="Silk Head Scarf" data-price="7500" data-price-intl="18" data-cat="accessories">
+					<div class="pic p3 has-art" style="--art: url('/assets/demos/art/items/scarf.svg')"></div>
 					<div class="info">
 						<h3>Silk Head Scarf</h3>
 						<span class="price" data-intl="$18">₦7,500</span>
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="crossbody" data-name="Mini Crossbody" data-price="16000" data-price-intl="32" data-cat="bags">
-					<div class="pic p4"></div>
+				<article class="product card" data-id="crossbody" data-name="Mini Crossbody" data-price="16000" data-price-intl="32" data-cat="bags">
+					<div class="pic p4 has-art" style="--art: url('/assets/demos/art/items/crossbody.svg')"></div>
 					<div class="info">
 						<h3>Mini Crossbody</h3>
 						<span class="price" data-intl="$32">₦16,000</span>
@@ -211,16 +165,16 @@
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="hoops" data-name="Gold Hoop Set" data-price="6000" data-price-intl="14" data-cat="accessories">
-					<div class="pic p5"></div>
+				<article class="product card" data-id="hoops" data-name="Gold Hoop Set" data-price="6000" data-price-intl="14" data-cat="accessories">
+					<div class="pic p5 has-art" style="--art: url('/assets/demos/art/items/hoops.svg')"></div>
 					<div class="info">
 						<h3>Gold Hoop Set</h3>
 						<span class="price" data-intl="$14">₦6,000</span>
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="slides" data-name="Woven Slides" data-price="12000" data-price-intl="26" data-cat="shoes">
-					<div class="pic p6"></div>
+				<article class="product card" data-id="slides" data-name="Woven Slides" data-price="12000" data-price-intl="26" data-cat="shoes">
+					<div class="pic p6 has-art" style="--art: url('/assets/demos/art/items/slides.svg')"></div>
 					<div class="info">
 						<h3>Woven Slides</h3>
 						<span class="price" data-intl="$26">₦12,000</span>
@@ -228,16 +182,16 @@
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="clutch" data-name="Beaded Clutch" data-price="14500" data-price-intl="30" data-cat="bags" data-soldout>
-					<div class="pic p7"></div>
+				<article class="product card" data-id="clutch" data-name="Beaded Clutch" data-price="14500" data-price-intl="30" data-cat="bags" data-soldout>
+					<div class="pic p7 has-art" style="--art: url('/assets/demos/art/items/clutch.svg')"></div>
 					<div class="info">
 						<h3>Beaded Clutch</h3>
 						<span class="price" data-intl="$30">₦14,500</span>
 						<button class="add" type="button">Add to cart</button>
 					</div>
 				</article>
-				<article class="product" data-id="shades" data-name="Cat-Eye Sunglasses" data-price="8500" data-price-intl="20" data-cat="accessories">
-					<div class="pic p8"></div>
+				<article class="product card" data-id="shades" data-name="Cat-Eye Sunglasses" data-price="8500" data-price-intl="20" data-cat="accessories">
+					<div class="pic p8 has-art" style="--art: url('/assets/demos/art/items/shades.svg')"></div>
 					<div class="info">
 						<h3>Cat-Eye Sunglasses</h3>
 						<span class="price" data-intl="$20">₦8,500</span>
@@ -248,22 +202,22 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section id="how-ordering-works" class="s-cards">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">How ordering works</h2>
-			<div class="e11-x-grid">
-				<div class="e11-x-card">
+			<div class="e11-x-grid cards">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">1</div>
 					<h3>Fill your cart</h3>
 					<p>Pick your size or colour and add as many pieces as you like.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">2</div>
 					<h3>Send it on WhatsApp</h3>
 					<p>Your order, total and address arrive in one message. No account needed.</p>
 				</div>
-				<div class="e11-x-card">
+				<div class="e11-x-card card">
 					<div class="e11-x-num">3</div>
 					<h3>Pay and receive</h3>
 					<p>We confirm stock, send payment details, and dispatch the same day.</p>
@@ -272,26 +226,33 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-part p-table beside" id="shoe-sizes">
+		<div class="wrap">
+			<h2 class="section-title">Shoe sizes</h2>
+			<div class="t-scroll" tabindex="0" role="region" aria-label="Shoe sizes"><table class="t-table"><thead><tr><th scope="col">EU</th><th scope="col">UK</th><th scope="col">Foot length</th></tr></thead><tbody><tr><th scope="row">37</th><td>4</td><td>23.5 cm</td></tr><tr><th scope="row">38</th><td>5</td><td>24 cm</td></tr><tr><th scope="row">39</th><td>6</td><td>24.5 cm</td></tr><tr><th scope="row">40</th><td>6.5</td><td>25.5 cm</td></tr><tr><th scope="row">41</th><td>7</td><td>26 cm</td></tr></tbody></table></div>
+		</div>
+	</section>
+
+	<section id="delivery" class="s-rows beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Delivery</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
+			<div class="e11-sched rows">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label" data-intl="Central London">Lagos Mainland</span>
 						<span class="e11-sched-note">Orders confirmed before 2pm</span>
 					</div>
 					<div class="e11-sched-value" data-intl="Same day · $8">Same day · ₦2,500</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label" data-intl="Greater London">Lagos Island</span>
 						<span class="e11-sched-note" data-intl="Inside the M25">Lekki, VI, Ikoyi, Ajah</span>
 					</div>
 					<div class="e11-sched-value" data-intl="Next day · $12">Next day · ₦3,500</div>
 				</div>
-				<div class="e11-sched-row">
+				<div class="e11-sched-row row">
 					<div>
 						<span class="e11-sched-label">Other states</span>
 						<span class="e11-sched-note" data-intl="Via Royal Mail Tracked">Via GIG Logistics</span>
@@ -302,7 +263,7 @@
 		</div>
 	</section>
 
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
@@ -323,7 +284,7 @@
 		</div>
 	</section>
 
-	<section class="contact">
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Need help choosing?</h2>
 			<p>Send a photo of your outfit and we will suggest a match.</p>
@@ -331,10 +292,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot inv">
 		<div class="wrap">
-			<p>&copy; 2026 Kemi's Closet. Fictional brand for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Kemi's <span>Closet</span></p>
+				<div><h2>Find us</h2><address><span data-intl="Hackney, London">Yaba, Lagos</span></address></div>
+				<div><h2>Hours</h2><ul><li>Orders, any time</li><li>Dispatch, Mon to Sat</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#shop">Shop</a></li><li><a href="#how-ordering-works">How to order</a></li><li><a href="#delivery">Delivery</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Kemi's Closet. Fictional brand for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -362,6 +330,8 @@
 	</script>
 	<script src="/assets/demos/store-cart.js"></script>
 	<script src="/assets/demo-localize.js"></script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>

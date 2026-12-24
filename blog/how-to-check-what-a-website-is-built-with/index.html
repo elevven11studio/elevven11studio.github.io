@@ -114,7 +114,7 @@
 	<header>
 		<div class="container navbar">
 			<a href="/" class="logo">ELEVVEN11 STUDIO</a>
-			<ul class="nav-links">
+			<ul class="nav-links" id="site-nav">
 				<li class="nav-item"><a href="/pricing/">Pricing</a></li>
 				<li class="nav-item"><a href="/app-development/">Apps</a></li>
 				<li class="nav-item"><a href="/how-it-works/">How It Works</a></li>
@@ -131,7 +131,7 @@
 				<svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
 				<svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8 8 0 1 1 10.5 4a6.5 6.5 0 0 0 9.5 9.5z"/></svg>
 			</button>
-			<div class="hamburger"><span></span><span></span><span></span></div>
+			<button class="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
 		</div>
 	</header>
 	<!-- /partial:header -->
@@ -160,7 +160,7 @@
 				<p>You do not need special access to find out. Most of the answer is sitting in the page your browser already downloaded.</p>
 				<h2 id="start-with-the-page-source">Start with the page source</h2>
 				<p>In Chrome, press <code>Ctrl+U</code> on any page to open its source code in a new tab. Then press <code>Ctrl+F</code> and search for these clues:</p>
-				<div class="b-table" tabindex="0" role="region" aria-label="Table"><table><thead><tr><th>Search for</th><th>It usually means</th></tr></thead><tbody><tr><td><code>wp-content</code> or <code>wp-includes</code></td><td>WordPress</td></tr><tr><td><code>cdn.shopify.com</code></td><td>Shopify</td></tr><tr><td><code>woocommerce</code></td><td>WooCommerce, a store on WordPress</td></tr><tr><td><code>wixstatic</code> or <code>wix.com</code></td><td>Wix</td></tr><tr><td><code>squarespace</code></td><td>Squarespace</td></tr><tr><td><code>_next/</code></td><td>Next.js, a React framework</td></tr><tr><td><code>__nuxt</code></td><td>Nuxt, a Vue framework</td></tr><tr><td><code>bootstrap</code></td><td>The Bootstrap CSS framework</td></tr></tbody></table></div>
+				<div class="b-table" tabindex="0" role="region" aria-label="Table: Search for, It usually means"><table><thead><tr><th>Search for</th><th>It usually means</th></tr></thead><tbody><tr><td><code>wp-content</code> or <code>wp-includes</code></td><td>WordPress</td></tr><tr><td><code>cdn.shopify.com</code></td><td>Shopify</td></tr><tr><td><code>woocommerce</code></td><td>WooCommerce, a store on WordPress</td></tr><tr><td><code>wixstatic</code> or <code>wix.com</code></td><td>Wix</td></tr><tr><td><code>squarespace</code></td><td>Squarespace</td></tr><tr><td><code>_next/</code></td><td>Next.js, a React framework</td></tr><tr><td><code>__nuxt</code></td><td>Nuxt, a Vue framework</td></tr><tr><td><code>bootstrap</code></td><td>The Bootstrap CSS framework</td></tr></tbody></table></div>
 				<p>Also look near the top for a line like <code>&lt;meta name=&quot;generator&quot; content=&quot;...&quot;&gt;</code>. Many site builders add it, and it often names the platform and version.</p>
 				<h2 id="look-at-the-footer-and-the-address">Look at the footer and the address</h2>
 				<p>Some clues need no code at all:</p>

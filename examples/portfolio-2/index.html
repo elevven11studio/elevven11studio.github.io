@@ -26,13 +26,13 @@
 			--muted: #9490b0;
 			--accent: #a78bfa;
 			--accent2: #22d3ee;
+			--on-accent: #121214;
+			--photo: url('/assets/images/portfolio-2.webp');
 		}
-
 		* { box-sizing: border-box; margin: 0; padding: 0; }
 		body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
 		a { color: inherit; }
 		.wrap { max-width: 960px; margin: 0 auto; padding: 0 1.5rem; }
-
 		.e11-ribbon {
 			position: sticky; top: 0; z-index: 999;
 			display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
@@ -45,130 +45,67 @@
 			color: #0b0a10; font-weight: 700; text-decoration: none;
 			padding: 0.4rem 1rem; border-radius: 20px;
 		}
-
-		header.hero {
-			padding: 7rem 0 5rem; text-align: center;
-			background:
-				radial-gradient(circle at 30% 20%, rgba(167,139,250,0.35), transparent 55%),
-				radial-gradient(circle at 75% 70%, rgba(34,211,238,0.28), transparent 55%),
-				linear-gradient(180deg, rgba(10,10,18,.72), var(--bg) 92%),
-				url('/assets/images/portfolio-2.webp') center/cover no-repeat;
-		}
-		.eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: 3px; font-size: 0.85rem; font-weight: 700; margin-bottom: 1rem; }
-		h1 { font-size: 3.75rem; margin-bottom: 1rem; letter-spacing: -1px; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-		.tagline { color: var(--muted); font-size: 1.15rem; max-width: 540px; margin: 0 auto 2rem; }
-		.btn { display: inline-block; padding: 0.9rem 2.25rem; border-radius: 6px; font-weight: 700; text-decoration: none; }
-		.btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0a0a12; }
-
-		section { padding: 4.5rem 0; }
-		.section-title { font-size: 1.85rem; margin-bottom: 2rem; }
-
 		.work-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
 		.work-card { border-radius: 14px; overflow: hidden; background: #14121e; }
 		.work-thumb { height: 220px; }
-		.work-card h4 { padding: 1.1rem 1.25rem 0.25rem; font-size: 1.1rem; }
+		.work-card h3 { padding: 1.1rem 1.25rem 0.25rem; font-size: 1.1rem; }
 		.work-card p { padding: 0 1.25rem 1.25rem; color: var(--muted); font-size: 0.9rem; }
 		.t1 { background: linear-gradient(150deg, #a78bfa, #22d3ee); }
 		.t2 { background: linear-gradient(150deg, #f472b6, #a78bfa); }
 		.t3 { background: linear-gradient(150deg, #22d3ee, #4ade80); }
 		.t4 { background: linear-gradient(150deg, #fbbf24, #f472b6); }
-
-		.about p { color: var(--muted); max-width: 640px; font-size: 1.05rem; }
-
-		.contact { text-align: center; }
-		.contact p { color: var(--muted); margin-bottom: 1.5rem; }
-
 		footer { padding: 2.5rem 0; text-align: center; color: var(--muted); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.08); }
 		footer a { color: var(--accent2); }
-
 		@media (max-width: 700px) {
-			h1 { font-size: 2.4rem; }
 			.work-grid { grid-template-columns: 1fr; }
 		}
-		/* ---- added content sections ---- */
-		.e11-x { padding: 4.5rem 0; }
-		.e11-x-intro { max-width: 640px; margin: 0 auto 2.75rem; text-align: center; color: var(--muted); }
-		.e11-x-rule { width: 64px; height: 3px; border-radius: 2px; background: var(--accent); margin: 0 auto 1.5rem; }
-		.e11-x-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-		.e11-x-card {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border: 1px solid rgba(127, 127, 127, 0.22);
-			border-radius: 14px;
-			padding: 1.75rem;
-		}
-		.e11-x-card h3 { font-size: 1.08rem; margin-bottom: 0.6rem; color: var(--text); }
-		.e11-x-card p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		.e11-x-num {
-			display: inline-flex; align-items: center; justify-content: center;
-			width: 34px; height: 34px; border-radius: 50%;
-			background: var(--accent); color: var(--bg);
-			font-weight: 700; font-size: 0.9rem; margin-bottom: 1rem;
-		}
-		.e11-quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-		.e11-quote {
-			background: var(--card, rgba(127, 127, 127, 0.08));
-			border-left: 3px solid var(--accent);
-			border-radius: 10px;
-			padding: 1.75rem;
-		}
-		.e11-quote p { color: var(--text); font-size: 1.02rem; line-height: 1.7; margin-bottom: 1rem; }
-		.e11-quote .who { color: var(--accent); font-weight: 700; font-size: 0.92rem; }
-		.e11-quote .role { color: var(--muted); font-size: 0.85rem; }
-
-		.e11-sched { max-width: 720px; margin: 0 auto; }
-		.e11-sched-row {
-			display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-			padding: 0.95rem 0; border-bottom: 1px solid rgba(127, 127, 127, 0.2);
-		}
-		.e11-sched-row:last-child { border-bottom: none; }
-		.e11-sched-label { color: var(--text); font-weight: 600; font-size: 1rem; }
-		.e11-sched-note { color: var(--muted); font-size: 0.86rem; display: block; margin-top: 0.15rem; }
-		.e11-sched-value { color: var(--accent); font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
-		.e11-feature {
-			max-width: 720px; margin: 0 auto; text-align: center;
-			border: 1px solid rgba(127, 127, 127, 0.28); border-radius: 14px; padding: 2.5rem 2rem;
-		}
-		.e11-feature-eyebrow {
-			color: var(--accent); font-size: 0.78rem; font-weight: 700;
-			letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.9rem;
-		}
-		.e11-feature-title { font-size: 1.9rem; margin-bottom: 0.7rem; color: var(--text); }
-		.e11-feature-meta { color: var(--accent); font-weight: 700; margin-bottom: 1rem; }
-		.e11-feature p { color: var(--muted); line-height: 1.7; max-width: 520px; margin: 0 auto; }
-		@media (max-width: 700px) {
-			.e11-feature { padding: 1.9rem 1.25rem; }
-			.e11-feature-title { font-size: 1.45rem; }
-			.e11-sched-row { flex-direction: column; gap: 0.2rem; }
-		}
-		.e11-faq { max-width: 760px; margin: 0 auto; }
-		.e11-faq-item { border-bottom: 1px solid rgba(127, 127, 127, 0.22); padding: 1.35rem 0; }
-		.e11-faq-item h3 { font-size: 1.02rem; margin-bottom: 0.5rem; color: var(--text); }
-		.e11-faq-item p { color: var(--muted); font-size: 0.95rem; line-height: 1.65; }
-		@media (max-width: 700px) {
-			.e11-x-grid, .e11-quotes { grid-template-columns: 1fr; }
-		}
+		:where(.h-small) { font-size: 1em; }
 	</style>
+	<link rel="stylesheet" href="/assets/demos/demo.css" />
+	<link rel="stylesheet" href="/assets/demos/parts.css" />
+	<link rel="stylesheet" href="/assets/demos/looks/tech.css" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" media="print" onload="this.media='all'" />
+	<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&amp;family=IBM+Plex+Sans:wght@400;600;700&amp;display=swap" /></noscript>
 </head>
 
-<body>
+<body class="d">
 
-	<div class="e11-ribbon">
+	<aside class="e11-ribbon" aria-label="About this demo">
 		<a class="back" href="/examples/">← All examples</a>
 		<span>Template demo by <strong>Elevven11 Studio</strong></span>
 		<a class="cta" href="/get-started/?package=Starter">Get a website like this →</a>
+	</aside>
+
+	<div class="topbar">
+		<div class="wrap">
+			<nav class="top" aria-label="Main">
+				<div class="brand">Kelechi Obi</div>
+				<div class="nav-links"><a href="#work">Work</a><a href="#estimate-a-project">Services</a><a href="#from-brief-to-render">Pipeline</a><a href="#about">About</a></div>
+			</nav>
+		</div>
 	</div>
 
 	<header class="hero">
 		<div class="wrap">
 			<div class="eyebrow">3D Artist & Motion Designer</div>
-			<h1>Kelechi Obi</h1>
-			<p class="tagline">I create motion graphics, 3D renders, and animated brand content for studios and
-				startups.</p>
+			<h1>I make still things move.</h1>
+			<p class="tagline">3D, motion graphics and animated brand content for studios and startups.</p>
 			<a href="#work" class="btn btn-primary">See My Reel</a>
 		</div>
 	</header>
 
-	<section class="about">
+	<main>
+	<section class="s-tool" id="estimate-a-project">
+		<div class="wrap">
+			<h2 class="section-title">Estimate a project</h2>
+			<form class="t-panel" data-tool="calc" data-intro="Hello Kelechi Obi. Estimate a project"><div class="t-calc"><div class="t-body"><fieldset><legend>Project</legend><div class="t-opts"><label class="t-opt"><input type="radio" name="base" data-base="Explainer, 30 to 60 seconds" data-p="1200000" data-u="0" checked /><span>Explainer, 30 to 60 seconds</span><b>₦1,200,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Social loops, pack of 6" data-p="450000" data-u="0" /><span>Social loops, pack of 6</span><b>₦450,000</b></label><label class="t-opt"><input type="radio" name="base" data-base="Product renders, each" data-p="80000" data-u="0" /><span>Product renders, each</span><b>₦80,000</b></label></div></fieldset><div><span class="t-lab" id="q-how-many">How many?</span><div class="t-qty"><button type="button" value="-1" aria-label="Less">&minus;</button><input type="number" data-mult aria-labelledby="q-how-many" min="1" max="10" value="1" inputmode="numeric" /><button type="button" value="1" aria-label="More">+</button></div></div><fieldset><legend>Extras</legend><div class="t-opts"><label class="t-opt"><input type="checkbox" data-add="Sound design" data-p="120000" data-u="0" /><span>Sound design</span><b>+₦120,000</b></label><label class="t-opt"><input type="checkbox" data-add="Vertical cutdowns" data-p="90000" data-u="0" /><span>Vertical cutdowns</span><b>+₦90,000</b></label></div></fieldset></div><div class="t-side"><div><p>Your estimate</p><output aria-live="polite" tabindex="-1">&nbsp;</output></div><button class="btn" type="submit">Send this brief</button></div></div></form>
+		</div>
+	</section>
+
+
+	<section id="about" class="s-text beside about">
 		<div class="wrap">
 			<h2 class="section-title">About</h2>
 			<p>Based in Enugu with six years deep in Blender and After Effects, I've shipped motion work for app launches, music
@@ -177,28 +114,28 @@
 		</div>
 	</section>
 
-	<section id="work">
+	<section class="s-cards" id="work">
 		<div class="wrap">
 			<h2 class="section-title">Recent Work</h2>
-			<div class="work-grid">
-				<div class="work-card">
-					<div class="work-thumb t1"></div>
-					<h4>App Launch Reel</h4>
+			<div class="work-grid cards">
+				<div class="work-card card">
+					<div class="work-thumb t1 has-art" style="--art: url('/assets/demos/art/items/r-app.svg')"></div>
+					<h3 class="h-small">App Launch Reel</h3>
 					<p>30-second animated explainer for a fintech app.</p>
 				</div>
-				<div class="work-card">
-					<div class="work-thumb t2"></div>
-					<h4>Music Video Visuals</h4>
+				<div class="work-card card">
+					<div class="work-thumb t2 has-art" style="--art: url('/assets/demos/art/items/r-music.svg')"></div>
+					<h3 class="h-small">Music Video Visuals</h3>
 					<p>3D backdrop and motion graphics for an Afrobeats single.</p>
 				</div>
-				<div class="work-card">
-					<div class="work-thumb t3"></div>
-					<h4>Brand Loop Animation</h4>
+				<div class="work-card card">
+					<div class="work-thumb t3 has-art" style="--art: url('/assets/demos/art/items/r-loop.svg')"></div>
+					<h3 class="h-small">Brand Loop Animation</h3>
 					<p>Looping social content for a beverage brand.</p>
 				</div>
-				<div class="work-card">
-					<div class="work-thumb t4"></div>
-					<h4>Product Render Series</h4>
+				<div class="work-card card">
+					<div class="work-thumb t4 has-art" style="--art: url('/assets/demos/art/items/r-product.svg')"></div>
+					<h3 class="h-small">Product Render Series</h3>
 					<p>Photoreal 3D renders for an e-commerce catalog.</p>
 				</div>
 			</div>
@@ -206,79 +143,36 @@
 	</section>
 
 
-
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">What I make</h2>
-			<div class="e11-sched">
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Explainer animation</span>
-						<span class="e11-sched-note">30 to 60 seconds, script to final render</span>
-					</div>
-					<div class="e11-sched-value">From ₦1,200,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Social loops</span>
-						<span class="e11-sched-note">Pack of 6, sized for Reels and TikTok</span>
-					</div>
-					<div class="e11-sched-value">From ₦450,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Product renders</span>
-						<span class="e11-sched-note">Photoreal stills from your CAD files or photos, per render</span>
-					</div>
-					<div class="e11-sched-value">From ₦80,000</div>
-				</div>
-				<div class="e11-sched-row">
-					<div>
-						<span class="e11-sched-label">Music visuals</span>
-						<span class="e11-sched-note">Backdrops and graphics for videos and live shows</span>
-					</div>
-					<div class="e11-sched-value">Quoted</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
-		<div class="wrap">
-			<div class="e11-x-rule"></div>
-			<h2 class="section-title">How a project runs</h2>
-			<div class="e11-feature">
-				<div class="e11-feature-eyebrow">Before any animation</div>
-				<h3 class="e11-feature-title">Styleframes first</h3>
-				<div class="e11-feature-meta">3 to 5 frames · approved before motion starts</div>
-				<p>You see still frames of the look before I animate anything. Changes are cheap at that stage, so that is where we make them.</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="e11-x">
+	<section class="s-faq beside">
 		<div class="wrap">
 			<div class="e11-x-rule"></div>
 			<h2 class="section-title">Common questions</h2>
 			<div class="e11-faq">
-			<div class="e11-faq-item">
-				<h3>What do you need from me?</h3>
+			<details class="e11-faq-item" open>
+				<summary class="q"><h3>What do you need from me?</h3></summary>
 				<p>Your brand assets, the length and where it will run. A script helps, but I can write one.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>How long does a project take?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>How long does a project take?</h3></summary>
 				<p>Two to four weeks for most pieces, depending on length and rounds of feedback.</p>
-			</div>
-			<div class="e11-faq-item">
-				<h3>What files do I get?</h3>
+			</details>
+			<details class="e11-faq-item">
+				<summary class="q"><h3>What files do I get?</h3></summary>
 				<p>MP4 renders in every size you need. Blender and After Effects project files cost extra.</p>
-			</div>
+			</details>
 			</div>
 		</div>
 	</section>
 
-	<section class="contact">
+	<section class="s-part p-steps" id="from-brief-to-render">
+		<div class="wrap">
+			<h2 class="section-title">From brief to render</h2>
+			<ol class="t-steps"><li><h3>Styleframes</h3><p>Three to five stills. Approve the look here.</p></li><li><h3>Animatic</h3><p>Rough shapes, real timing, final sound guide.</p></li><li><h3>Render</h3><p>Full quality, every size, project files on request.</p></li></ol>
+		</div>
+	</section>
+
+
+	<section id="contact" class="contact">
 		<div class="wrap">
 			<h2 class="section-title">Got a Project?</h2>
 			<p>Let's make something people can't stop watching.</p>
@@ -286,10 +180,17 @@
 		</div>
 	</section>
 
-	<footer>
+	</main>
+
+	<footer class="t-foot">
 		<div class="wrap">
-			<p>&copy; 2026 Kelechi Obi. Fictional portfolio for demo purposes.</p>
-			<p>Website design by <a href="/">Elevven11 Studio</a></p>
+			<div class="t-foot-cols">
+				<p class="brand">Kelechi Obi</p>
+				<div><h2>Find us</h2><address>Enugu, working remotely</address></div>
+				<div><h2>Hours</h2><ul><li>Mon to Fri, 10am to 7pm</li></ul></div>
+				<div><h2>Explore</h2><ul><li><a href="#work">Work</a></li><li><a href="#estimate-a-project">Services</a></li><li><a href="#from-brief-to-render">Pipeline</a></li><li><a href="#about">About</a></li></ul></div>
+			</div>
+			<div class="t-fine"><p>&copy; 2026 Kelechi Obi. Fictional portfolio for demo purposes.</p><p>Website design by <a href="/">Elevven11 Studio</a></p></div>
 		</div>
 	</footer>
 
@@ -301,6 +202,8 @@
 			});
 		});
 	</script>
+	<script src="/assets/demos/demo.js" defer></script>
+	<script src="/assets/demos/parts.js" defer></script>
 	<!-- Google tag (gtag.js) -->
 	<script async src="https://www.googletagmanager.com/gtag/js?id=G-5H0KC31NYJ"></script>
 	<script>
