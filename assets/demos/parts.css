@@ -185,12 +185,12 @@ button.gallery-item { border: 0; padding: 0; cursor: zoom-in; }
 .t-view div { display: flex; justify-content: space-between; gap: 0.5rem; margin-top: 0.75rem; }
 .t-view button { padding: 0.6rem 1.1rem; border: 1px solid #fff; background: #000; color: #fff; font: inherit; cursor: pointer; }
 
-/* drawn products and projects, from art/items/ */
-.has-art { position: relative; }
-.has-art::before { display: none; }
-.d .has-art::after { content: ''; position: absolute; inset: 9%; width: auto; height: auto; aspect-ratio: auto; transform: none; opacity: 1; border: 0; border-radius: 0; box-shadow: none; background: var(--art) center / contain no-repeat; transition: transform 0.35s ease; }
-.has-art:hover::after { transform: scale(1.06) rotate(-2deg); }
-.has-art > span { z-index: 1; }
+/* photo tiles: drop the placeholder shape, and keep any label readable */
+.d .has-photo:not(.gallery-item)::before, .d .has-photo:not(.gallery-item)::after { display: none; }
+.d :is(.look, .watch-grid > *).has-photo:has(> span) { background: linear-gradient(transparent 60%, rgba(0, 0, 0, 0.7)), var(--tile) center / cover no-repeat; }
+.d .look.has-photo > span { color: #fff; }
+.d .watch-grid > .has-photo { display: grid; align-items: end; padding: 1rem; }
+.d .watch-grid > .has-photo > span { color: #fff; font-weight: 600; }
 
 /* ---- trade sections ---- */
 .t-team { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem; list-style: none; text-align: left; }
@@ -270,6 +270,12 @@ button.gallery-item { border: 0; padding: 0; cursor: zoom-in; }
 }
 @media (max-width: 480px) {
   .open-now { min-width: 0; }
+  /* Room to spare in the ribbon and menu, so a late font never adds a row */
+  .d .e11-ribbon { display: grid; grid-template-columns: auto auto; justify-content: space-between; font-family: 'Segoe UI', system-ui, sans-serif; font-size: clamp(0.66rem, 3.3vw, 0.82rem); }
+  .d .e11-ribbon > * { white-space: nowrap; justify-self: start; }
+  .d .e11-ribbon .cta { grid-column: 1 / -1; }
+  nav.top { gap: 0.6rem 0.8rem; }
+  .d .nav-links { gap: 0.25rem clamp(0.5rem, 3vw, 1.1rem); font-size: clamp(0.76rem, 3.35vw, 0.88rem); }
   .t-foot-cols { gap: 1.75rem 1.25rem; }
 }
 @media (prefers-reduced-motion: no-preference) {

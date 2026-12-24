@@ -55,8 +55,9 @@ luxe, slant, cinema, bento, brutal, soft, retro, paper or tech. Each sets its ow
 hero, section layouts and shapes, coloured from the demo's variables.
 
 A new demo copies a page that uses the look it wants, including the Google Fonts
-link. Pick a look no other demo in that industry uses. `assets/demos/art/` holds
-drawings for demos with no photo, and `art/items/` the drawn products and projects.
+link. Pick a look no other demo in that industry uses. Hero photos are in
+`assets/images/`, product and project photos in `assets/images/items/`, and
+`scripts/photo-sources.md` lists where they came from.
 
 What makes each demo fit its trade is in `assets/demos/parts.css` and `parts.js`:
 the header, footer, sections such as teams, plans and timelines, and the working

@@ -1,13 +1,13 @@
 /* Editorial: a magazine spread. Headline across the page, photo beside a narrow
    text column, section names in the margin, hairlines instead of boxes. */
-body { font-family: 'Source Sans 3', system-ui, sans-serif; font-size: 1.08rem; }
-h1, .section-title, .e11-feature-title, .card h3, .brand, .e11-quote p, blockquote { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-style: normal; }
+body { font-family: 'Source Sans 3', 'Source Sans 3 fallback', system-ui, sans-serif; font-size: 1.08rem; }
+h1, .section-title, .e11-feature-title, .card h3, .brand, .e11-quote p, blockquote { font-family: 'Fraunces', 'Fraunces fallback', Georgia, serif; font-weight: 500; font-style: normal; }
 
 header.hero { display: grid; grid-template-columns: minmax(16rem, 1fr) 2fr; column-gap: 3rem; padding: 4rem max(1.5rem, calc((100vw - 1072px) / 2)) 3rem; }
 header.hero .wrap { display: contents; }
 h1 { grid-column: 1 / -1; font-size: clamp(3rem, 9vw, 7.6rem); letter-spacing: -0.035em; line-height: 0.98; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--text); }
 header.hero::before { grid-column: 2; grid-row: 2 / span 6; min-height: 480px; }
-.eyebrow, .badge { grid-column: 1; grid-row: 2; font-family: 'Fraunces', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.15rem; color: var(--label); background: none; padding: 0; }
+.eyebrow, .badge { grid-column: 1; grid-row: 2; font-family: 'Fraunces', 'Fraunces fallback', Georgia, serif; font-style: italic; font-weight: 500; font-size: 1.15rem; color: var(--label); background: none; padding: 0; }
 .tagline { grid-column: 1; grid-row: 3; margin: 1rem 0 1.75rem; color: var(--text); }
 header.hero .hero-actions, header.hero .wrap > .btn { grid-column: 1; grid-row: 4; justify-self: start; align-self: start; }
 .hero-badge { grid-column: 1; grid-row: 5; align-self: end; color: var(--muted); }
@@ -16,17 +16,17 @@ header.hero .hero-actions, header.hero .wrap > .btn { grid-column: 1; grid-row: 
 section { border-top: 1px solid var(--line); }
 .section-title { text-align: left; font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .rows, .e11-feature, .e11-faq, .e11-x-intro, .contact p, .s-text p { text-align: left; margin-left: 0; max-width: none; }
-.s-text p { font-family: 'Fraunces', Georgia, serif; font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.5; color: var(--text); }
+.s-text p { font-family: 'Fraunces', 'Fraunces fallback', Georgia, serif; font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.5; color: var(--text); }
 .s-text .wrap > p::first-letter { float: left; font-size: 3.6em; line-height: 0.82; padding-right: 0.08em; color: var(--label); }
 
 .card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0 0 1.5rem; text-align: left; }
 .card h3 { font-size: 1.5rem; color: var(--text); }
 .card.product, .card.e11-x-card { border-top: 1px solid var(--text); padding-top: 1.25rem; }
 .card.product .info { padding: 1rem 0 0; }
-.e11-x-num { background: none; color: var(--label); font-family: 'Fraunces', Georgia, serif; font-size: 2.6rem; width: auto; height: auto; margin: 0; }
+.e11-x-num { background: none; color: var(--label); font-family: 'Fraunces', 'Fraunces fallback', Georgia, serif; font-size: 2.6rem; width: auto; height: auto; margin: 0; }
 .row { border-bottom: 1px solid var(--line); }
 .row:first-child { padding-top: 0; }
-.e11-sched-value { font-family: 'Fraunces', Georgia, serif; }
+.e11-sched-value { font-family: 'Fraunces', 'Fraunces fallback', Georgia, serif; }
 
 .e11-feature-title { font-size: clamp(2.2rem, 5vw, 4rem); letter-spacing: -0.02em; }
 .e11-feature-eyebrow, .e11-feature-meta { color: var(--label); }
@@ -62,4 +62,10 @@ section { border-top: 1px solid var(--line); }
 .beside .rows { width: 100%; }
 
 /* what parts.css borrows */
-.d { --hf: 'Fraunces', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }
+.d { --hf: 'Fraunces', 'Fraunces fallback', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'Source Sans 3 fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 92.7%; ascent-override: 110.0%; descent-override: 43.1%; line-gap-override: 0%; }
+@font-face { font-family: 'Source Sans 3 fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 91.2%; ascent-override: 111.9%; descent-override: 43.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces fallback'; font-weight: 100 900; font-style: normal; src: local('Georgia'), local('Times New Roman'); size-adjust: 107.3%; ascent-override: 91.4%; descent-override: 24.2%; line-gap-override: 0%; }
+@font-face { font-family: 'Fraunces fallback'; font-weight: 100 900; font-style: italic; src: local('Georgia Italic'), local('Times New Roman Italic'); size-adjust: 99.7%; ascent-override: 98.3%; descent-override: 26.1%; line-gap-override: 0%; }

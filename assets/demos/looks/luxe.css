@@ -1,6 +1,6 @@
 /* Luxe: fine serif, wide spacing, a framed photo and thin lines. Dark palettes. */
-body { font-family: 'Montserrat', system-ui, sans-serif; font-size: 0.97rem; text-align: center; }
-h1, .section-title, .e11-feature-title, .card h3, .brand, .e11-quote p { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; text-transform: none; font-style: normal; }
+body { font-family: 'Montserrat', 'Montserrat fallback', system-ui, sans-serif; font-size: 0.97rem; text-align: center; }
+h1, .section-title, .e11-feature-title, .card h3, .brand, .e11-quote p { font-family: 'Cormorant Garamond', 'Cormorant Garamond fallback', Georgia, serif; font-weight: 500; text-transform: none; font-style: normal; }
 
 header.hero { isolation: isolate; display: grid; place-items: center; min-height: 92vh; padding: 5rem 1.5rem; color: #fff; }
 header.hero::before { position: absolute; inset: 0; z-index: -2; }
@@ -18,7 +18,7 @@ header.hero .btn:first-of-type:hover { background: var(--accent); color: var(--o
 .section-title { font-size: clamp(2.6rem, 5vw, 4rem); color: var(--text); }
 .section-title::after { content: ''; display: block; width: 1px; height: 3.5rem; margin: 1.25rem auto 0; background: var(--accent); }
 section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
-.s-text p { font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.45; color: var(--text); max-width: 44rem; margin: 0 auto; }
+.s-text p { font-family: 'Cormorant Garamond', 'Cormorant Garamond fallback', Georgia, serif; font-size: clamp(1.4rem, 2.4vw, 1.9rem); line-height: 1.45; color: var(--text); max-width: 44rem; margin: 0 auto; }
 
 .card { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0.5rem 1.5rem 1.5rem; text-align: center; }
 .card h3 { font-size: 1.75rem; color: var(--text); }
@@ -27,7 +27,7 @@ section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
 .e11-x-num { background: none; color: var(--accent); border: 1px solid var(--accent); border-radius: 50%; }
 .row { flex-direction: column; align-items: center; gap: 0.4rem; padding: 1.75rem 0; border: 0; }
 .row + .row::before { content: '◆'; font-size: 0.5rem; color: var(--accent); transform: translateY(-1.75rem); }
-.e11-sched-label { font-family: 'Cormorant Garamond', Georgia, serif; font-weight: 500; font-size: 1.8rem; }
+.e11-sched-label { font-family: 'Cormorant Garamond', 'Cormorant Garamond fallback', Georgia, serif; font-weight: 500; font-size: 1.8rem; }
 .e11-sched-value { font-size: 0.95rem; letter-spacing: 0.08em; font-weight: 500; }
 
 .e11-feature { max-width: 760px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) 1.5rem; border: 1px solid var(--accent); outline: 1px solid var(--line); outline-offset: 10px; }
@@ -51,4 +51,10 @@ section { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
 @media (prefers-reduced-motion: no-preference) { header.hero::before { animation: d-zoom 14s ease-out; } }
 
 /* what parts.css borrows */
-.d { --hf: 'Cormorant Garamond', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }
+.d { --hf: 'Cormorant Garamond', 'Cormorant Garamond fallback', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'Montserrat fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 111.3%; ascent-override: 87.2%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Montserrat fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 107.4%; ascent-override: 90.4%; descent-override: 23.3%; line-gap-override: 0%; }
+@font-face { font-family: 'Cormorant Garamond fallback'; font-weight: 100 900; font-style: normal; src: local('Georgia'), local('Times New Roman'); size-adjust: 88.1%; ascent-override: 104.4%; descent-override: 32.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Cormorant Garamond fallback'; font-weight: 100 900; font-style: italic; src: local('Georgia Italic'), local('Times New Roman Italic'); size-adjust: 78.5%; ascent-override: 117.2%; descent-override: 36.9%; line-gap-override: 0%; }

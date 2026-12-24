@@ -1,6 +1,6 @@
 /* Tech: monospace on a drawn grid, photo in an app window, outlined panels. Dark. */
-body { font-family: 'IBM Plex Sans', system-ui, sans-serif; }
-h1, .section-title, .e11-feature-title, .card h3, .eyebrow, .e11-sched-value, .btn, .brand { font-family: 'JetBrains Mono', Consolas, monospace; }
+body { font-family: 'IBM Plex Sans', 'IBM Plex Sans fallback', system-ui, sans-serif; }
+h1, .section-title, .e11-feature-title, .card h3, .eyebrow, .e11-sched-value, .btn, .brand { font-family: 'JetBrains Mono', 'JetBrains Mono fallback', Consolas, monospace; }
 .d { --grid: color-mix(in srgb, var(--accent) 11%, transparent); }
 
 header.hero { overflow: clip; padding: 4.5rem 0 5.5rem; background: linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 100% 44px, linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 44px 100%, radial-gradient(circle at 75% 40%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 55%); }
@@ -22,7 +22,7 @@ h1::after { content: ''; display: inline-block; width: 0.5em; height: 0.85em; ma
 .card.work-card { padding: 0; }
 .card:hover { background: var(--surface); }
 .card h3 { font-size: 1.1rem; color: var(--text); }
-.e11-x-num { border-radius: 6px; font-family: 'JetBrains Mono', Consolas, monospace; }
+.e11-x-num { border-radius: 6px; font-family: 'JetBrains Mono', 'JetBrains Mono fallback', Consolas, monospace; }
 .rows { max-width: none; border: 1px solid var(--line); border-radius: 12px; }
 .row { padding: 1.15rem 1.5rem; border-bottom: 1px solid var(--line); }
 .row:last-child { border-bottom: 0; }
@@ -52,4 +52,11 @@ h1::after { content: ''; display: inline-block; width: 0.5em; height: 0.85em; ma
 .wa-form { margin-left: 0; max-width: 44rem; }
 
 /* what parts.css borrows */
-.d { --hf: 'JetBrains Mono', Consolas, monospace; --rad: 6px; --edge: 1px solid var(--line); --lift: none; }
+.d { --hf: 'JetBrains Mono', 'JetBrains Mono fallback', Consolas, monospace; --rad: 6px; --edge: 1px solid var(--line); --lift: none; }
+.t-side output { font-size: clamp(1.5rem, 4cqi, 2.1rem); }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'IBM Plex Sans fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 100.1%; ascent-override: 102.8%; descent-override: 28.0%; line-gap-override: 0%; }
+@font-face { font-family: 'IBM Plex Sans fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 97.8%; ascent-override: 105.3%; descent-override: 28.6%; line-gap-override: 0%; }
+@font-face { font-family: 'JetBrains Mono fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 134.4%; ascent-override: 75.9%; descent-override: 22.3%; line-gap-override: 0%; }
+@font-face { font-family: 'JetBrains Mono fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 125.0%; ascent-override: 81.6%; descent-override: 24.0%; line-gap-override: 0%; }

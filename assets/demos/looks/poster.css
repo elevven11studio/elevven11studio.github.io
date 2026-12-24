@@ -1,6 +1,6 @@
 /* Poster: giant condensed capitals over a full photo, hard edges, solid bands. */
-body { font-family: 'Inter', system-ui, sans-serif; }
-h1, .section-title, .e11-feature-title, .card h3, .e11-sched-value { font-family: 'Anton', Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
+body { font-family: 'Inter', 'Inter fallback', system-ui, sans-serif; }
+h1, .section-title, .e11-feature-title, .card h3, .e11-sched-value { font-family: 'Anton', 'Anton fallback', Impact, sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em; }
 
 header.hero { isolation: isolate; background: #0a0a0a; color: #fff; }
 header.hero::before { position: absolute; inset: 0; z-index: -2; background-position: center 38%; }
@@ -49,4 +49,9 @@ header.hero .btn { display: grid; place-items: center; padding: 1rem 4vw; border
 @media (prefers-reduced-motion: no-preference) { header.hero::before { animation: d-zoom 10s ease-out; } }
 
 /* what parts.css borrows */
-.d { --hf: 'Anton', Impact, sans-serif; --rad: 0px; --edge: 0; --lift: none; }
+.d { --hf: 'Anton', 'Anton fallback', Impact, sans-serif; --rad: 0px; --edge: 0; --lift: none; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'Inter fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 106.8%; ascent-override: 90.8%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Inter fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 102.5%; ascent-override: 94.6%; descent-override: 23.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Anton fallback'; font-weight: 100 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 68.8%; ascent-override: 171.4%; descent-override: 47.9%; line-gap-override: 0%; }

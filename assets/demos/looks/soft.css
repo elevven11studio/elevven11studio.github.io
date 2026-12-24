@@ -1,6 +1,6 @@
 /* Soft: arches, pills and blobs, round friendly type. Light palettes. */
-body { font-family: 'Nunito', system-ui, sans-serif; font-size: 1.08rem; }
-h1, .section-title, .e11-feature-title, .card h3, .brand { font-family: 'Fredoka', system-ui, sans-serif; font-weight: 600; }
+body { font-family: 'Nunito', 'Nunito fallback', system-ui, sans-serif; font-size: 1.08rem; }
+h1, .section-title, .e11-feature-title, .card h3, .brand { font-family: 'Fredoka', 'Fredoka fallback', system-ui, sans-serif; font-weight: 600; }
 
 header.hero { overflow: clip; padding: 3rem 0 6rem; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); border-radius: 0 0 50% 50% / 0 0 5rem 5rem; }
 header.hero .wrap { position: relative; z-index: 1; min-height: 520px; padding-left: calc(min(38vw, 440px) + 5.5rem); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; }
@@ -50,5 +50,10 @@ h1 { font-size: clamp(2.7rem, 5.6vw, 4.8rem); margin: 1.1rem 0 1rem; color: var(
 .testimonial { border-radius: 36px; }
 
 /* what parts.css borrows */
-.d { --hf: 'Fredoka', system-ui, sans-serif; --rad: 28px; --edge: 0; --lift: 0 14px 40px color-mix(in srgb, var(--accent) 14%, transparent); }
+.d { --hf: 'Fredoka', 'Fredoka fallback', system-ui, sans-serif; --rad: 28px; --edge: 0; --lift: 0 14px 40px color-mix(in srgb, var(--accent) 14%, transparent); }
 .t-sub { text-align: center; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'Nunito fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 100.7%; ascent-override: 100.3%; descent-override: 34.8%; line-gap-override: 0%; }
+@font-face { font-family: 'Nunito fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 97.3%; ascent-override: 103.8%; descent-override: 36.0%; line-gap-override: 0%; }
+@font-face { font-family: 'Fredoka fallback'; font-weight: 100 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 93.3%; ascent-override: 104.0%; descent-override: 25.7%; line-gap-override: 0%; }

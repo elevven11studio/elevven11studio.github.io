@@ -1,6 +1,6 @@
 /* Slant: diagonal cuts, fast italics, stripes. */
-body { font-family: 'Barlow', system-ui, sans-serif; font-size: 1.08rem; }
-h1, .section-title, .e11-feature-title, .card h3, .e11-sched-value, .stat .num { font-family: 'Barlow Condensed', Impact, sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; }
+body { font-family: 'Barlow', 'Barlow fallback', system-ui, sans-serif; font-size: 1.08rem; }
+h1, .section-title, .e11-feature-title, .card h3, .e11-sched-value, .stat .num { font-family: 'Barlow Condensed', 'Barlow Condensed fallback', Impact, sans-serif; font-style: italic; font-weight: 800; text-transform: uppercase; }
 
 header.hero { display: grid; align-items: center; min-height: 82vh; overflow: clip; background: linear-gradient(100deg, var(--bg) 40%, var(--tint)); }
 header.hero::before { position: absolute; inset: 0 0 0 44%; clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); }
@@ -53,4 +53,9 @@ h1 { font-size: clamp(3.4rem, 7.4vw, 6.4rem); line-height: 0.9; margin: 1.25rem 
 .wa-form { margin-left: 0; max-width: 44rem; }
 
 /* what parts.css borrows */
-.d { --hf: 'Barlow Condensed', Impact, sans-serif; --rad: 0px; --edge: 0; --lift: none; }
+.d { --hf: 'Barlow Condensed', 'Barlow Condensed fallback', Impact, sans-serif; --rad: 0px; --edge: 0; --lift: none; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'Barlow fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 95.8%; ascent-override: 104.4%; descent-override: 20.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Barlow fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 91.5%; ascent-override: 109.3%; descent-override: 21.9%; line-gap-override: 0%; }
+@font-face { font-family: 'Barlow Condensed fallback'; font-weight: 100 900; font-style: italic; src: local('Arial Bold Italic'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 66.6%; ascent-override: 150.2%; descent-override: 30.0%; line-gap-override: 0%; }

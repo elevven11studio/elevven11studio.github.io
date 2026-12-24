@@ -1242,6 +1242,80 @@ body:has(.cookie-banner) .fab { bottom: 84px; }
 
 .form-hint { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.4rem; }
 
+/* Checkboxes. The plain one is a tick box, for lists and agreements. Add
+   .switch (with role="switch") for a setting that is simply on or off. */
+input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--text-muted);
+  border-radius: 6px;
+  background: var(--bg-secondary);
+  cursor: pointer;
+}
+
+input[type="checkbox"]::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--on-accent);
+  clip-path: polygon(14% 46%, 0 62%, 40% 100%, 100% 20%, 84% 6%, 38% 70%);
+  transform: scale(0);
+}
+
+input[type="checkbox"]:checked { border-color: var(--accent-gold); background: var(--accent-gold); }
+input[type="checkbox"]:checked::before { transform: scale(1); }
+
+input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+input[type="checkbox"]:disabled { opacity: 0.5; cursor: not-allowed; }
+
+input[type="checkbox"].switch {
+  place-content: center start;
+  width: 42px;
+  height: 24px;
+  padding: 0 3px;
+  border-radius: 24px;
+}
+
+input[type="checkbox"].switch::before {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  clip-path: none;
+  transform: none;
+}
+
+input[type="checkbox"].switch:checked::before {
+  background: var(--on-accent);
+  transform: translateX(18px);
+}
+
+@media (hover: hover) {
+  label:hover > input[type="checkbox"]:not(:disabled) { border-color: var(--accent-gold); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  input[type="checkbox"] { transition: background-color 0.2s ease, border-color 0.2s ease; }
+  input[type="checkbox"]::before { transition: transform 0.2s ease, background-color 0.2s ease; }
+}
+
+/* High contrast mode drops the fills that show the state, so the system draws it. */
+@media (forced-colors: active) {
+  input[type="checkbox"],
+  input[type="checkbox"].switch { appearance: auto; -webkit-appearance: auto; width: 20px; height: 20px; }
+  input[type="checkbox"]::before { content: none; }
+}
+
 /* Add-ons checklist on the Get Started form, and the order summary that
    totals it live - see initAddonCheckout() in main.js. */
 .addon-list {
@@ -1249,6 +1323,8 @@ body:has(.cookie-banner) .fab { bottom: 84px; }
   flex-direction: column;
   gap: 0.6rem;
 }
+
+[data-addon-panel] { margin-bottom: 1.5rem; }
 
 .addon-item {
   display: flex;
@@ -1265,14 +1341,6 @@ body:has(.cookie-banner) .fab { bottom: 84px; }
 .addon-item:has(input:checked) {
   border-color: var(--accent-gold);
   background: var(--bg-tertiary);
-}
-
-.addon-item input[type="checkbox"] {
-  accent-color: var(--accent-gold);
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  cursor: pointer;
 }
 
 .addon-item-name {

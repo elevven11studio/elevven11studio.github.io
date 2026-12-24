@@ -1,7 +1,7 @@
 /* Paper: a printed card. One centred sheet on a coloured table, ornaments,
    italic headings. Light palettes. */
-body { font-family: 'EB Garamond', Georgia, serif; font-size: 1.2rem; text-align: center; background: color-mix(in srgb, var(--accent) 26%, var(--bg)); }
-h1, .section-title, .e11-feature-title, .card h3 { font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 600; }
+body { font-family: 'EB Garamond', 'EB Garamond fallback', Georgia, serif; font-size: 1.2rem; text-align: center; background: color-mix(in srgb, var(--accent) 26%, var(--bg)); }
+h1, .section-title, .e11-feature-title, .card h3 { font-family: 'Playfair Display', 'Playfair Display fallback', Georgia, serif; font-style: italic; font-weight: 600; }
 
 header.hero, main { width: min(900px, calc(100% - 1.5rem)); margin-inline: auto; background: var(--bg); }
 header.hero { margin-top: 2.5rem; padding: 1.1rem 1.1rem 0; }
@@ -12,7 +12,7 @@ main .wrap { max-width: 720px; }
 .eyebrow { font-variant-caps: small-caps; letter-spacing: 0.14em; font-weight: 500; font-size: 1.1rem; text-transform: lowercase; color: var(--label); }
 h1 { font-size: clamp(3rem, 8vw, 5.4rem); margin: 0.75rem 0 1rem; color: var(--text); }
 .tagline { margin: 0 auto 1.75rem; font-size: 1.3rem; color: var(--muted); }
-.btn { border-radius: 0; font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; font-weight: 600; outline: 1px solid var(--label); outline-offset: 4px; }
+.btn { border-radius: 0; font-family: 'EB Garamond', 'EB Garamond fallback', Georgia, serif; font-size: 1.15rem; font-weight: 600; outline: 1px solid var(--label); outline-offset: 4px; }
 
 section { padding: 3rem 0; }
 section::before { content: '❦'; display: block; font-size: 1.7rem; line-height: 1; margin-bottom: 1.5rem; color: var(--label); }
@@ -49,4 +49,10 @@ footer { border: 0; background: var(--bg); }
 }
 
 /* what parts.css borrows */
-.d { --hf: 'Playfair Display', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }
+.d { --hf: 'Playfair Display', 'Playfair Display fallback', Georgia, serif; --rad: 0px; --edge: 1px solid var(--line); --lift: none; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'EB Garamond fallback'; font-weight: 100 500; font-style: normal; src: local('Georgia'), local('Times New Roman'); size-adjust: 85.2%; ascent-override: 118.5%; descent-override: 35.2%; line-gap-override: 0%; }
+@font-face { font-family: 'EB Garamond fallback'; font-weight: 600 900; font-style: normal; src: local('Georgia Bold'), local('Times New Roman Bold'); size-adjust: 77.8%; ascent-override: 129.8%; descent-override: 38.6%; line-gap-override: 0%; }
+@font-face { font-family: 'EB Garamond fallback'; font-weight: 100 500; font-style: italic; src: local('Georgia Italic'), local('Times New Roman Italic'); size-adjust: 80.1%; ascent-override: 126.1%; descent-override: 37.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Playfair Display fallback'; font-weight: 100 900; font-style: italic; src: local('Georgia Bold Italic'), local('Times New Roman Bold Italic'); size-adjust: 83.8%; ascent-override: 128.8%; descent-override: 29.8%; line-gap-override: 0%; }

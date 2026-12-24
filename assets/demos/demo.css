@@ -10,6 +10,12 @@
 
 html { scroll-padding-top: 5rem; }
 
+/* Same scrollbar as the main site, in the demo's own colours */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text) 28%, var(--bg)); border: 2px solid var(--bg); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
 .d {
   --label: var(--ink, var(--accent));
   --surface: var(--card, color-mix(in srgb, var(--text) 6%, var(--bg)));

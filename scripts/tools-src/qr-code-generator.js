@@ -41,7 +41,7 @@ module.exports = {
           ${field('q-ssid', 'Network name', input('q-ssid', 'text', 'Home Wi-Fi'))}
           ${field('q-pass', 'Password', input('q-pass', 'text', '', 'autocapitalize="off"'))}
           ${field('q-sec', 'Security', '<select class="form-select" id="q-sec"><option value="WPA">WPA or WPA2</option><option value="WEP">WEP</option><option value="nopass">None</option></select>')}
-          <div class="t-options"><label for="q-hidden"><input class="t-check" type="checkbox" id="q-hidden" /> Hidden network</label></div>
+          <div class="t-options"><label for="q-hidden"><input class="switch" type="checkbox" role="switch" id="q-hidden" /> Hidden network</label></div>
         </div>
       </div>
       <div class="t-options">

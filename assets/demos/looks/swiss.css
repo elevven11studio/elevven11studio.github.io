@@ -1,5 +1,5 @@
 /* Swiss: half colour, half photo, a strict grid and numbered sections. */
-body { font-family: 'Archivo', Helvetica, Arial, sans-serif; counter-reset: part; }
+body { font-family: 'Archivo', 'Archivo fallback', Helvetica, Arial, sans-serif; counter-reset: part; }
 h1, .section-title, .e11-feature-title { font-weight: 800; letter-spacing: -0.035em; }
 
 header.hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 84vh; background: var(--accent); color: var(--on-accent); }
@@ -54,4 +54,8 @@ section > .wrap { border-top: 3px solid var(--text); padding: 1.25rem 0 0; width
 .beside .rows { width: 100%; }
 
 /* what parts.css borrows */
-.d { --hf: 'Archivo', Helvetica, Arial, sans-serif; --rad: 0px; --edge: 0; --lift: none; }
+.d { --hf: 'Archivo', 'Archivo fallback', Helvetica, Arial, sans-serif; --rad: 0px; --edge: 0; --lift: none; }
+
+/* Stand-ins sized to match the web fonts, so nothing moves when those arrive */
+@font-face { font-family: 'Archivo fallback'; font-weight: 100 500; font-style: normal; src: local('Arial'), local('Roboto'), local('Helvetica'); size-adjust: 98.1%; ascent-override: 89.7%; descent-override: 21.4%; line-gap-override: 0%; }
+@font-face { font-family: 'Archivo fallback'; font-weight: 600 900; font-style: normal; src: local('Arial Bold'), local('Roboto Bold'), local('Helvetica Bold'); size-adjust: 98.2%; ascent-override: 89.6%; descent-override: 21.4%; line-gap-override: 0%; }

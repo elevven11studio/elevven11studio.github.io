@@ -261,23 +261,18 @@
 .try-options {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 0.5rem 1.5rem;
-	margin-top: 1rem;
+	gap: 0 1.5rem;
+	margin-top: 0.75rem;
 }
 
 .try-options label {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.45rem;
+	gap: 0.6rem;
+	min-height: 44px;
 	color: var(--text-secondary);
 	font-size: 0.95rem;
 	cursor: pointer;
-}
-
-.try-options input {
-	width: 18px;
-	height: 18px;
-	accent-color: var(--accent-gold);
 }
 
 .try-steps {
