@@ -65,18 +65,63 @@ function initSamePageLinks() {
   });
 }
 
+// Days the Islamic dates run behind the Saudi calendar. Set to 1 in a year the
+// moon is sighted a day later in Nigeria.
+const MOON_OFFSET = 0;
+
 /**
- * Christmas and New Year decorations, by the visitor's own date: 1 December to
- * 6 January. ?holiday=christmas|newyear previews them, ?holiday=off hides them.
+ * The holiday on a given date, or null. Nothing needs updating each year: the
+ * browser's own Islamic calendar gives Ramadan and Eid, and Easter is worked out.
+ */
+function holidayOn(date) {
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+
+  const lunar = new Date(date.getFullYear(), date.getMonth(), day - MOON_OFFSET, 12);
+  const calendar = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn', { day: 'numeric', month: 'numeric' });
+  let hMonth = 0, hDay = 0;
+  if (calendar.resolvedOptions().calendar === 'islamic-umalqura') {
+    calendar.formatToParts(lunar).forEach((p) => {
+      if (p.type === 'month') hMonth = +p.value;
+      if (p.type === 'day') hDay = +p.value;
+    });
+  }
+
+  if (hMonth === 10 && hDay <= 3) return 'eid';
+  if (hMonth === 12 && hDay >= 10 && hDay <= 13) return 'eid';
+  if (month === 12 || (month === 1 && day <= 6)) return month === 1 || day === 31 ? 'newyear' : 'christmas';
+  if (hMonth === 3 && hDay === 12) return 'maulud';
+
+  // Good Friday to Easter Monday
+  const fromEaster = Math.round((new Date(date.getFullYear(), month - 1, day) - easterSunday(date.getFullYear())) / 864e5);
+  if (fromEaster === -2) return 'goodfriday';
+  if (fromEaster >= -1 && fromEaster <= 1) return 'easter';
+
+  if (hMonth === 9) return 'ramadan';
+  if (month === 10 && day >= 25) return 'halloween';
+  return null;
+}
+
+// Anonymous Gregorian algorithm
+function easterSunday(y) {
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100;
+  const d = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const e = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - d - (c % 4)) % 7;
+  const f = d + e - 7 * Math.floor((a + 11 * d + 22 * e) / 451) + 114;
+  return new Date(y, Math.floor(f / 31) - 1, (f % 31) + 1);
+}
+
+/**
+ * Holiday decorations, by the visitor's own date. ?holiday=<name> previews one
+ * (names in holiday.js), ?holiday=off hides them.
  */
 function initHolidayTheme() {
-  const now = new Date();
-  const inSeason = now.getMonth() === 11 || (now.getMonth() === 0 && now.getDate() <= 6);
-  const preview = new URLSearchParams(location.search).get('holiday');
-  if (preview ? !['christmas', 'newyear'].includes(preview) : !inSeason) return;
+  const holiday = new URLSearchParams(location.search).get('holiday') || holidayOn(new Date());
+  if (!holiday || holiday === 'off') return;
 
   const script = document.createElement('script');
   script.src = '/assets/holiday.js';
+  script.dataset.holiday = holiday;
   document.head.appendChild(script);
 }
 

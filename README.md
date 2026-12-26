@@ -71,10 +71,22 @@ changing any of these.
 
 ## Holiday theme
 
-`assets/shell.js` loads `assets/holiday.js` and `assets/holiday.css` from
-1 December to 6 January, by the visitor's own date: Christmas until 30 December,
-then New Year. Preview with `?holiday=christmas` or `?holiday=newyear`; hide with
-`?holiday=off`.
+`assets/shell.js` loads `assets/holiday.js` and `assets/holiday.css` in season
+only, by the visitor's own date. The dates need no yearly update:
+
+| Holiday | When | Preview |
+| --- | --- | --- |
+| Christmas | 1 to 30 December | `?holiday=christmas` |
+| New Year | 31 December to 6 January | `?holiday=newyear` |
+| Ramadan | the whole month | `?holiday=ramadan` |
+| Eid al-Fitr, Eid al-Adha | 3 days, 4 days | `?holiday=eid` |
+| Eid-ul-Maulud | the day | `?holiday=maulud` |
+| Good Friday | the day | `?holiday=goodfriday` |
+| Easter | Saturday to Monday | `?holiday=easter` |
+| Halloween | 25 to 31 October | `?holiday=halloween` |
+
+`?holiday=off` hides it. Islamic dates follow the Saudi calendar. If the moon is
+sighted a day later in Nigeria, set `MOON_OFFSET` to `1` in `assets/shell.js`.
 
 ## Forms and lead capture
 
