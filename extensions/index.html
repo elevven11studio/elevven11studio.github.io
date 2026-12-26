@@ -103,6 +103,30 @@
 			font-size: 0.88rem;
 		}
 
+		.ext-links {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.25rem 1.25rem;
+			font-size: 0.92rem;
+			font-weight: 600;
+		}
+
+		.ext-links a {
+			display: inline-flex;
+			align-items: center;
+			gap: 0.35rem;
+			padding: 0.35rem 0;
+			color: var(--accent-gold);
+		}
+
+		.ext-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+		.ext-links svg { width: 1rem; height: 1rem; margin-left: -0.15rem; fill: currentColor; }
+
+		.ext-get { text-align: center; }
+
+		.ext-get .ext-meta { margin-top: 0.6rem; }
+
 		/* Where each one is: shipped, submitted, or still being written. */
 		.ext-state {
 			display: inline-flex;
@@ -157,6 +181,14 @@
 			.ext-mark { margin: 0 auto; }
 
 			.ext-body h2 { justify-content: center; }
+
+			.ext-links { justify-content: center; }
+
+			.ext-links a { min-height: 2.75rem; }
+		}
+
+		@media (max-width: 380px) {
+			.ext-links { column-gap: 0.7rem; }
 		}
 	</style>
 
@@ -265,16 +297,17 @@
 					</h2>
 					<p class="ext-pitch">Understand any website at a glance. Technology, SEO, accessibility,
 						performance, mobile readiness and security, with the evidence behind every finding.</p>
-					<p class="ext-meta">Chrome 116+ &middot; Free &middot;
-						<a class="u-gold" href="/webinspect/">What it checks</a> &middot;
-						<a class="u-gold" href="/webinspect/try/">Try it</a> &middot;
-						<a class="u-gold" href="https://youtu.be/PJVhtCSt2yU" target="_blank" rel="noopener">Watch video</a> &middot;
-						<a class="u-gold" href="/webinspect/privacy/">Privacy policy</a>
-					</p>
+					<div class="ext-links">
+						<a href="/webinspect/">Details</a>
+						<a href="/webinspect/try/">Try it</a>
+						<a href="https://youtu.be/PJVhtCSt2yU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
+						<a href="/webinspect/privacy/">Privacy</a>
+					</div>
 				</div>
-				<div>
+				<div class="ext-get">
 					<a href="https://chromewebstore.google.com/detail/webinspect-by-elevven11/mpeiggffhbfefciphcnabijnmiajcljk" target="_blank" rel="noopener"
 						class="btn btn-primary">Add to Chrome</a>
+					<p class="ext-meta">Chrome 116+ &middot; Free</p>
 				</div>
 			</div>
 
@@ -289,16 +322,17 @@
 					<p class="ext-pitch">Spot the fake before you type. Checks the page you are on for the signs of
 						phishing, and warns you before you hand sensitive information to a site that should not have
 						it.</p>
-					<p class="ext-meta">Chrome 116+ &middot; Free &middot;
-						<a class="u-gold" href="/webguard/">What it checks</a> &middot;
-						<a class="u-gold" href="/webguard/try/">Try it</a> &middot;
-						<a class="u-gold" href="https://youtu.be/ZiKPAFeM0HI" target="_blank" rel="noopener">Watch video</a> &middot;
-						<a class="u-gold" href="/webguard/privacy/">Privacy policy</a>
-					</p>
+					<div class="ext-links">
+						<a href="/webguard/">Details</a>
+						<a href="/webguard/try/">Try it</a>
+						<a href="https://youtu.be/ZiKPAFeM0HI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
+						<a href="/webguard/privacy/">Privacy</a>
+					</div>
 				</div>
-				<div>
+				<div class="ext-get">
 					<a href="https://chromewebstore.google.com/detail/webguard-by-elevven11/hgckccgcmbclkjhdccnphbpbljlcdimd" target="_blank" rel="noopener"
 						class="btn btn-primary">Add to Chrome</a>
+					<p class="ext-meta">Chrome 116+ &middot; Free</p>
 				</div>
 			</div>
 
@@ -312,16 +346,17 @@
 					</h2>
 					<p class="ext-pitch">Turn the page you are viewing into a clean, editable starter project: HTML, CSS,
 						images, fonts and design tokens in one ZIP.</p>
-					<p class="ext-meta">Chrome 116+ &middot; Free &middot;
-						<a class="u-gold" href="/siteextract/">What it makes</a> &middot;
-						<a class="u-gold" href="/siteextract/try/">Try it</a> &middot;
-						<a class="u-gold" href="https://youtu.be/s7HefHZM1KI" target="_blank" rel="noopener">Watch video</a> &middot;
-						<a class="u-gold" href="/siteextract/privacy/">Privacy policy</a>
-					</p>
+					<div class="ext-links">
+						<a href="/siteextract/">Details</a>
+						<a href="/siteextract/try/">Try it</a>
+						<a href="https://youtu.be/s7HefHZM1KI" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
+						<a href="/siteextract/privacy/">Privacy</a>
+					</div>
 				</div>
-				<div>
+				<div class="ext-get">
 					<a href="https://chromewebstore.google.com/detail/siteextract-by-elevven11/napeljfpcmnpphenaajmjpblidjnghfb" target="_blank" rel="noopener"
 						class="btn btn-primary">Add to Chrome</a>
+					<p class="ext-meta">Chrome 116+ &middot; Free</p>
 				</div>
 			</div>
 
@@ -335,16 +370,17 @@
 					</h2>
 					<p class="ext-pitch">Inspect a product before you buy it. Whether the discount adds up, what buyers
 						complained about, who is selling it, and what the listing leaves out.</p>
-					<p class="ext-meta">Chrome 116+ &middot; Free &middot;
-						<a class="u-gold" href="/shopinspect/">What it checks</a> &middot;
-						<a class="u-gold" href="/shopinspect/try/">Try it</a> &middot;
-						<a class="u-gold" href="https://youtu.be/lAgwKHMdttA" target="_blank" rel="noopener">Watch video</a> &middot;
-						<a class="u-gold" href="/shopinspect/privacy/">Privacy policy</a>
-					</p>
+					<div class="ext-links">
+						<a href="/shopinspect/">Details</a>
+						<a href="/shopinspect/try/">Try it</a>
+						<a href="https://youtu.be/lAgwKHMdttA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Video</a>
+						<a href="/shopinspect/privacy/">Privacy</a>
+					</div>
 				</div>
-				<div>
+				<div class="ext-get">
 					<a href="https://chromewebstore.google.com/detail/shopinspect-by-elevven11/ldkkldeeepomlnpccmmjglopfoghhbjj" target="_blank" rel="noopener"
 						class="btn btn-primary">Add to Chrome</a>
+					<p class="ext-meta">Chrome 116+ &middot; Free</p>
 				</div>
 			</div>
 

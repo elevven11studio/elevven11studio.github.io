@@ -17,11 +17,33 @@ document.addEventListener('DOMContentLoaded', () => {
   initExampleStrip();
   initLeadChannelTracking();
   initSliders();
+  initVideoCovers();
   initContactForm();
   initSupportForm();
   initSupportThanks();
   initAgentForm();
 });
+
+/** Plays a video in place of its cover. A new-tab click still opens YouTube. */
+function initVideoCovers() {
+  document.querySelectorAll('a[data-video]').forEach((cover) => {
+    cover.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+      e.preventDefault();
+      const player = document.createElement('div');
+      player.className = 'video-cover';
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${cover.dataset.video}?autoplay=1&rel=0`;
+      frame.title = cover.getAttribute('aria-label').replace('Watch the ', '');
+      frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      player.append(frame);
+      cover.replaceWith(player);
+      frame.focus();
+    });
+  });
+}
 
 /**
  * Printable/shareable summary images for the three forms below - a receipt-

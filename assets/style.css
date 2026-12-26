@@ -2588,6 +2588,21 @@ footer > * {
   from { opacity: 0; transform: rotate(-60deg) scale(0.7); }
 }
 
+/* Video cover on the extension pages; becomes the player on click. The play
+   button sits in the corner, clear of the words on the covers. */
+.video-band { padding: 3rem 0 0; }
+.video-cover {
+  display: block; position: relative; max-width: 900px; margin: 0 auto; aspect-ratio: 16 / 9; overflow: hidden;
+  border: var(--border-subtle); border-radius: 20px; background: #0b0a10; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+.video-cover img, .video-cover iframe { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
+.video-cover svg {
+  position: absolute; right: 4%; bottom: 7%; width: clamp(48px, 9vw, 84px); height: auto; aspect-ratio: 1; padding: clamp(0.75rem, 2vw, 1.2rem);
+  border-radius: 50%; background: var(--accent-gold); fill: #0b0a10; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); transition: transform 0.2s ease;
+}
+.video-cover:hover svg { transform: scale(1.08); }
+:root[data-theme="light"] .video-cover svg { fill: #fff; }
+
 @media print {
   /* No transition: the cards' own one would leave them half faded on paper */
   .reveal { opacity: 1; transition: none !important; }
