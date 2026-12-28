@@ -50,6 +50,83 @@ function initReveal() {
   });
 }
 
+function reducedMotion() {
+  return matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+/**
+ * Shows or hides an element through its [hidden] attribute, sliding the content
+ * below it instead of making it jump. Safe to call again mid-slide.
+ */
+function slideToggle(el, show) {
+  const visible = !el.hidden && !el._slideClosing;
+  if (show === visible) return;
+
+  const shape = () => {
+    const s = getComputedStyle(el);
+    return { height: `${el.offsetHeight}px`, marginBottom: s.marginBottom, opacity: s.opacity };
+  };
+  const closed = { height: '0px', marginBottom: '0px', opacity: 0 };
+  const from = el.hidden ? closed : shape();
+
+  if (el._slide) el._slide.cancel();
+  const finish = () => {
+    el._slide = null;
+    el._slideClosing = false;
+    el.hidden = !show;
+    el.inert = false;
+    el.style.overflow = '';
+  };
+  if (reducedMotion()) { finish(); return; }
+
+  el.hidden = false;
+  el._slideClosing = !show;
+  el.inert = !show; // on its way out, so not focusable
+  // Set before measuring: it keeps the children's margins inside the height.
+  el.style.overflow = 'hidden';
+  el._slide = el.animate([from, show ? shape() : closed], { duration: 260, easing: 'ease-out' });
+  el._slide.onfinish = finish;
+}
+
+/**
+ * Runs update(), which shows and hides cards in a grid, then glides the cards
+ * that stayed from their old places to their new ones and fades in the rest.
+ */
+function glideCards(grid, cards, update) {
+  if (reducedMotion()) { update(); return; }
+
+  // Measured against the grid, so a scroll shift does not count as movement.
+  const place = (el, origin) => {
+    const r = el.getBoundingClientRect();
+    return { x: r.left - origin.left, y: r.top - origin.top };
+  };
+  const before = new Map();
+  if (!grid.hidden) {
+    const origin = grid.getBoundingClientRect();
+    cards.forEach((c) => { if (!c.hidden) before.set(c, place(c, origin)); });
+  }
+  cards.forEach((c) => { if (c._glide) { c._glide.cancel(); c._glide = null; } });
+
+  update();
+  if (grid.hidden) return;
+
+  const origin = grid.getBoundingClientRect();
+  const moves = [];
+  cards.forEach((c) => {
+    if (c.hidden || c.classList.contains('reveal')) return; // initReveal brings those in
+    const old = before.get(c);
+    if (!old) { moves.push([c, [{ opacity: 0, transform: 'scale(0.96)' }, { opacity: 1, transform: 'none' }]]); return; }
+    const now = place(c, origin);
+    const dx = old.x - now.x;
+    const dy = old.y - now.y;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) return;
+    moves.push([c, [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }]]);
+  });
+  moves.forEach(([c, frames]) => {
+    c._glide = c.animate(frames, { duration: 300, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+  });
+}
+
 /**
  * A link to the page you are already on scrolls to the top. Reloading it would
  * replay the entrance animations and clear a half-filled form.
@@ -190,9 +267,19 @@ function initCookieConsent() {
   `;
   document.body.appendChild(banner);
 
+  const dismiss = () => {
+    if (reducedMotion()) { banner.remove(); return; }
+    banner.classList.add('leaving'); // lets the contact button settle back down
+    banner.inert = true;
+    banner.animate(
+      [{ transform: 'none' }, { transform: 'translateY(110%)' }],
+      { duration: 300, easing: 'ease-in', fill: 'forwards' }
+    ).onfinish = () => banner.remove();
+  };
+
   banner.querySelector('[data-cookie-accept]').addEventListener('click', () => {
     setCookie(CONSENT_COOKIE, 'accepted', 365);
-    banner.remove();
+    dismiss();
     if (typeof gtag === 'function') {
       gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
     }
@@ -207,7 +294,7 @@ function initCookieConsent() {
 
   banner.querySelector('[data-cookie-decline]').addEventListener('click', () => {
     setCookie(CONSENT_COOKIE, 'declined', 365);
-    banner.remove();
+    dismiss();
     if (typeof gtag === 'function') {
       gtag('consent', 'update', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
     }
@@ -516,6 +603,32 @@ function initThemeToggle() {
     });
   };
 
+  // The new theme spreads out from the button. Browsers without view
+  // transitions, and visitors who prefer less motion, get an instant switch.
+  let running = null;
+  const animate = (btn) => {
+    if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply(current);
+      return;
+    }
+    const box = btn.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    root.style.setProperty('--theme-x', `${x}px`);
+    root.style.setProperty('--theme-y', `${y}px`);
+    root.style.setProperty('--theme-r', `${radius}px`);
+    root.classList.add('theme-switching');
+
+    const transition = document.startViewTransition(() => apply(current));
+    running = transition;
+    transition.ready.catch(() => { /* skipped: the theme still changes */ });
+    transition.finished.finally(() => {
+      // A quick second click starts a new one, which still needs the class.
+      if (running === transition) root.classList.remove('theme-switching');
+    });
+  };
+
   let current = 'dark';
   try { if (localStorage.getItem(KEY) === 'light') current = 'light'; } catch (e) { /* private mode */ }
   apply(current);
@@ -523,7 +636,7 @@ function initThemeToggle() {
   document.querySelectorAll('.theme-toggle').forEach((btn) => {
     btn.addEventListener('click', () => {
       current = current === 'light' ? 'dark' : 'light';
-      apply(current);
+      animate(btn);
       try { localStorage.setItem(KEY, current); } catch (e) { /* nothing to do */ }
     });
   });

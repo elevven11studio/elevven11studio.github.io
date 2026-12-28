@@ -188,6 +188,11 @@
 .qr-stage { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
 .qr-frame { background: #fff; padding: 12px; border-radius: 12px; line-height: 0; border: 1px solid rgba(0, 0, 0, 0.1); }
 .qr-frame canvas { width: min(280px, 70vw); height: min(280px, 70vw); image-rendering: pixelated; }
+@media (prefers-reduced-motion: no-preference) {
+  /* Plays when the first code replaces the hint, not on every keystroke */
+  .qr-frame { animation: qr-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
+}
+@keyframes qr-in { from { opacity: 0; transform: scale(0.9); } }
 .qr-empty { min-height: 280px; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-muted); max-width: 260px; }
 .t-colors { display: flex; gap: 1rem; flex-wrap: wrap; }
 .t-colors label { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.9rem; color: var(--text-secondary); }

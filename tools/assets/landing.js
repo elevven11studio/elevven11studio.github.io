@@ -7,7 +7,7 @@
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.t-card'));
   var cat = 'all';
 
-  function apply() {
+  function filter() {
     var q = input.value.trim().toLowerCase();
     var terms = q ? q.split(/\s+/) : [];
     var shown = 0;
@@ -21,6 +21,13 @@
     grid.hidden = shown === 0;
     live.textContent = shown + (shown === 1 ? ' tool' : ' tools') + ' shown';
     chips.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-cat') === cat)); });
+  }
+
+  // Glides the cards, except on load.
+  var ready = false;
+  function apply() {
+    if (ready) glideCards(grid, cards, filter);
+    else filter();
   }
 
   function setCat(c, updateHash) {
@@ -37,4 +44,5 @@
   window.addEventListener('hashchange', function () { setCat(location.hash.slice(1), false); });
   setCat(location.hash.slice(1), false);
   live.textContent = '';
+  ready = true;
 })();

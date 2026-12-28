@@ -38,7 +38,17 @@ function initVideoCovers() {
       frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       frame.allowFullscreen = true;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      // The cover image stays until the player has loaded over it.
+      const still = cover.querySelector('img');
+      if (still) player.append(still);
       player.append(frame);
+      frame.style.opacity = 0;
+      frame.addEventListener('load', () => {
+        frame.style.opacity = '';
+        if (reducedMotion()) { if (still) still.remove(); return; }
+        frame.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' })
+          .onfinish = () => { if (still) still.remove(); };
+      }, { once: true });
       cover.replaceWith(player);
       frame.focus();
     });
@@ -485,6 +495,9 @@ function showFormError(form, message) {
   const errorEl = card && card.querySelector('.form-error-msg');
   if (!errorEl) { alert(message); return; } // fallback for a page without the element
   errorEl.textContent = message;
+  // Hidden first, so a repeated error shakes again.
+  errorEl.style.display = 'none';
+  void errorEl.offsetWidth;
   errorEl.style.display = 'block';
   errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
@@ -867,7 +880,8 @@ function initGetStartedForm() {
     // so reuse that text instead of duplicating its currency-detection logic.
     const addonNames = wantsApp ? [] : Array.from(form.querySelectorAll('input[name="addons"]:checked')).map((el) => el.value);
     const totalEl = document.querySelector('[data-summary-total]');
-    const totalText = totalEl ? totalEl.textContent.trim() : '';
+    // data-total, not the visible text, which may still be counting.
+    const totalText = totalEl ? (totalEl.dataset.total || '') : '';
 
     const lines = [
       `Hi Elevven11 Studio, I would like to get a ${noun} built.`,
@@ -1055,12 +1069,13 @@ function initProjectType(form) {
   if (!radios.length || !pkg) return;
   const appOption = Array.from(pkg.options).find((o) => /\bapp\b/i.test(o.value));
 
-  function apply(type) {
+  function apply(type, instant) {
     const isApp = type === 'app';
+    const show = (el, on) => { if (instant) el.hidden = !on; else slideToggle(el, on); };
     form.querySelectorAll('[data-for]').forEach((el) => {
       // The add-on panel is opened by its own toggle, so only ever force it shut.
-      if (el.hasAttribute('data-addon-panel')) { if (isApp) el.hidden = true; return; }
-      el.hidden = el.getAttribute('data-for') !== type;
+      if (el.hasAttribute('data-addon-panel')) { if (isApp) show(el, false); return; }
+      show(el, el.getAttribute('data-for') === type);
     });
     if (isApp) {
       const toggle = form.querySelector('[data-addon-toggle]');
@@ -1086,7 +1101,7 @@ function initProjectType(form) {
 
   const start = appOption && pkg.value === appOption.value ? 'app' : 'website';
   radios.forEach((r) => { r.checked = r.value === start; });
-  apply(start);
+  apply(start, true);
 }
 
 // Fields snapshotted into FORM_DATA_COOKIE. Deliberately excludes the
@@ -1239,7 +1254,7 @@ function initAddonCheckout(form) {
 
   if (toggle && panel) {
     toggle.addEventListener('change', () => {
-      panel.hidden = !toggle.checked;
+      slideToggle(panel, toggle.checked);
       // Unchecking the toggle drops any selection made while it was open,
       // so a hidden panel can't silently keep add-ons in the outgoing order.
       if (!toggle.checked) addonInputs.forEach((input) => { input.checked = false; });
@@ -1250,9 +1265,34 @@ function initAddonCheckout(form) {
   // Lets wireClearSavedInfo collapse this back to its default state too -
   // form.reset() unchecks the toggle and add-ons but can't touch [hidden].
   form.__resetAddonPanel = () => {
-    if (panel) panel.hidden = true;
+    if (panel) slideToggle(panel, false);
     render();
   };
+
+  // Counts from the last total to the new one. The final figure goes in
+  // data-total straight away, because compose() may read it mid-count.
+  let shownLines = null; // labels in the last summary, null before the first
+  let shownTotal = null;
+  let countFrame = 0;
+  function showTotal(value, format) {
+    cancelAnimationFrame(countFrame);
+    const from = shownTotal;
+    const text = value === null ? '-' : format(value);
+    shownTotal = value;
+    summaryTotal.dataset.total = text;
+    if (value === null || from === null || from === value || reducedMotion()) {
+      summaryTotal.textContent = text;
+      return;
+    }
+    const started = performance.now();
+    const step = (now) => {
+      const t = Math.min(Math.max((now - started) / 400, 0), 1);
+      if (t === 1) { summaryTotal.textContent = text; return; }
+      summaryTotal.textContent = format(from + (value - from) * (1 - (1 - t) ** 3));
+      countFrame = requestAnimationFrame(step);
+    };
+    countFrame = requestAnimationFrame(step);
+  }
 
   async function render() {
     const country = await detectCountryCode();
@@ -1292,9 +1332,13 @@ function initAddonCheckout(form) {
     summaryLines.innerHTML = rows.length
       ? rows.join('')
       : '<p style="color: var(--text-muted); margin: 0;">Select a package to see your total.</p>';
-    summaryTotal.textContent = hasAmount && !pkgIsQuoteOnly
-      ? fmt(total) + (pkgIsEstimate ? '+' : '')
-      : '-';
+    // Every line is rebuilt, so mark only the ones that were not there before.
+    const lines = Array.from(summaryLines.querySelectorAll('.order-summary-line'));
+    const labels = lines.map((line) => line.firstElementChild.textContent);
+    if (shownLines) lines.forEach((line, i) => line.classList.toggle('is-new', !shownLines.includes(labels[i])));
+    shownLines = labels;
+    showTotal(hasAmount && !pkgIsQuoteOnly ? total : null,
+      (ngn) => fmt(ngn) + (pkgIsEstimate ? '+' : ''));
 
     if (summaryNote) {
       const noteText = pkgIsQuoteOnly
