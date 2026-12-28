@@ -35,6 +35,7 @@
     "tool-promos": "node generate-tool-promos.js",
     "extension-promos": "node generate-extension-promos.js",
     "youtube": "node generate-youtube-brand.js",
+    "year": "node generate-year-posts.js",
     "bright":"node generate-bright-promos.js",
     "bright-carousels": "node generate-bright-carousels.js"
   },
