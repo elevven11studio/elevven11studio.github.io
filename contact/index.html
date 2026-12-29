@@ -157,11 +157,13 @@
 						</div>
 						<div class="form-group">
 							<label class="form-label" for="ct-topic">What's this about?</label>
-							<select class="form-select" id="ct-topic" name="topic">
-								<option value="A new website">A new website</option>
-								<option value="Question about pricing">Question about pricing</option>
-								<option value="Referral agent programme">Referral agent programme</option>
-								<option value="Update to an existing site">Update to an existing site</option>
+							<select class="form-select form-select-wide" id="ct-topic" name="topic">
+								<optgroup label="Websites">
+									<option value="A new website">A new website</option>
+									<option value="Question about pricing">Question about pricing</option>
+									<option value="Referral agent programme">Referral agent programme</option>
+									<option value="Update to an existing site">Update to an existing site</option>
+								</optgroup>
 								<!-- The extension topics carry their own subject line, so an inbox
 								     full of "Website enquiry" does not swallow a bug report. The
 								     data-key is what /extensions/ and /webinspect/ put in ?topic=. -->
@@ -197,7 +199,9 @@
 									<option value="SyncPlay help or bug report" data-key="syncplay-help"
 										data-subject="SyncPlay support">SyncPlay help or bug report</option>
 								</optgroup>
-								<option value="Something else">Something else</option>
+								<optgroup label="Other">
+									<option value="Something else">Something else</option>
+								</optgroup>
 							</select>
 						</div>
 					</div>

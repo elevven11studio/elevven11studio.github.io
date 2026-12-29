@@ -121,21 +121,25 @@ details[open] > summary.q::after { transform: rotate(45deg); }
 }
 .d.d.d select:hover { border-color: var(--label); }
 /* Where the browser allows it, the open list matches the site too */
+/* When a list fits neither below nor above its field, it shrinks to the side with room. */
+@position-try --dropdown-fit { min-height: 9rem; max-height: calc(100% - 1rem); }
 @supports (appearance: base-select) {
   :where(.d select) { border-radius: 0; }
   .d.d.d select, .d.d.d select::picker(select) { appearance: base-select; }
   .d.d.d select { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding-right: 1.1rem; background-image: none; text-align: left; }
-  .d.d.d select::picker-icon { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-0.12rem) rotate(45deg); }
+  .d.d.d select::picker-icon { content: ''; flex: none; width: 0.5rem; height: 0.5rem; border: solid var(--label); border-width: 0 2px 2px 0; transform: translateY(-0.12rem) rotate(45deg); }
   .d.d.d select:open::picker-icon { transform: translateY(0.12rem) rotate(225deg); }
   .d.d.d select::picker(select) {
-    position-try-order: normal; box-sizing: border-box; min-width: anchor-size(width); max-width: calc(100vw - 2rem); max-height: 19rem; margin: 0.4rem 0; padding: 0.35rem; overflow-y: auto;
+    position-try: normal flip-block, --dropdown-fit, flip-block --dropdown-fit; box-sizing: border-box; min-width: anchor-size(width); max-width: calc(100vw - 2rem); max-height: 26rem; margin: 0.5rem 0; padding: 0.5rem; overflow-y: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--label) 45%, transparent) transparent;
     color: var(--text); background: color-mix(in srgb, var(--text) 4%, var(--bg)); border: 1px solid color-mix(in srgb, var(--text) 28%, var(--bg));
-    border-radius: min(var(--rad), 14px); box-shadow: 0 16px 40px rgb(0 0 0 / 0.28);
+    border-radius: min(var(--rad), 14px); box-shadow: 0 20px 48px rgb(0 0 0 / 0.3);
   }
   .d.d.d option { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 2.75rem; padding: 0.5rem 0.75rem; color: var(--text); background: none; border-radius: min(var(--rad), 9px); cursor: pointer; }
-  .d.d.d option:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 20%, transparent); outline: 0; }
+  .d.d.d option:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--accent) 14%, transparent); outline: 0; }
   .d.d.d option:focus-visible { box-shadow: inset 0 0 0 2px var(--label); }
-  .d.d.d option:checked { font-weight: 700; }
+  .d.d.d option:checked { color: var(--label); font-weight: 700; }
+  .d.d.d option:checked:is(:hover, :focus-visible) { color: var(--text); }
   .d.d.d option::checkmark { order: 1; color: var(--label); }
   .d.d.d option:disabled { opacity: 0.5; cursor: not-allowed; }
   @media (prefers-reduced-motion: no-preference) {

@@ -1212,7 +1212,8 @@ body:has(.cookie-banner:not(.leaving)) .fab { bottom: 84px; }
 .form-textarea:focus {
   border-color: var(--accent-gold);
   box-shadow: var(--glow-gold);
-  background: var(--bg-tertiary);
+  /* Not the shorthand: that would wipe out the select's arrow. */
+  background-color: var(--bg-tertiary);
 }
 
 /* The border and glow above are a colour change on a hairline, which is easy
@@ -1236,6 +1237,123 @@ body:has(.cookie-banner:not(.leaving)) .fab { bottom: 84px; }
   background-position: right 1.1rem center;
   background-size: 18px;
   padding-right: 3rem;
+  cursor: pointer;
+}
+
+.form-select option,
+.form-select optgroup { background: var(--bg-secondary); color: var(--text-primary); }
+
+/* The open list, where the browser allows styling it. Others show their own.
+   Opens down, or up when only that side has room. If neither does, it shrinks. */
+@position-try --dropdown-fit { min-height: 9rem; max-height: calc(100% - 1rem); }
+@supports (appearance: base-select) {
+  .form-select,
+  .form-select::picker(select) { appearance: base-select; }
+
+  .form-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-right: 1.25rem;
+    /* The same height as the text fields beside it. */
+    min-height: 0;
+    line-height: normal;
+    background-image: none;
+    text-align: left;
+  }
+
+  .form-select::picker-icon {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border: solid var(--accent-gold);
+    border-width: 0 2.5px 2.5px 0;
+    transform: translateY(-2px) rotate(45deg);
+  }
+
+  .form-select:open::picker-icon { transform: translateY(2px) rotate(225deg); }
+
+  .form-select::picker(select) {
+    box-sizing: border-box;
+    min-width: anchor-size(width);
+    max-width: calc(100vw - 2rem);
+    max-height: 26rem;
+    position-try: normal flip-block, --dropdown-fit, flip-block --dropdown-fit;
+    margin: 0.5rem 0;
+    padding: 0.5rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(var(--accent-rgb), 0.45) transparent;
+    color: var(--text-primary);
+    background: var(--bg-secondary);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
+  }
+
+  .form-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 40px;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    background: none;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.3;
+    white-space: normal;
+    cursor: pointer;
+  }
+
+  .form-select option:is(:hover, :focus-visible) { background: rgba(var(--accent-rgb), 0.12); outline: 0; }
+  .form-select option:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-ring); }
+  .form-select option:checked { color: var(--accent-gold); font-weight: 600; }
+  .form-select option::checkmark { order: 1; margin-left: auto; color: var(--accent-gold); }
+
+  .form-select optgroup {
+    padding: 0.5rem 0;
+    background: none;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+
+  /* A long grouped list: groups sit side by side when there is room. */
+  @media (min-width: 720px) {
+    .form-select-wide::picker(select) {
+      width: 644px;
+      max-height: 36rem;
+      padding: 0.75rem;
+      position-area: block-end span-inline-start;
+    }
+    .form-select-wide:open::picker(select) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+      gap: 0 0.75rem;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .form-select option { min-height: 46px; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .form-select::picker-icon { transition: transform 0.2s ease; }
+    .form-select::picker(select) {
+      opacity: 0;
+      translate: 0 -6px;
+      transition: opacity 0.16s ease, translate 0.16s ease, overlay 0.16s allow-discrete, display 0.16s allow-discrete;
+    }
+    .form-select:open::picker(select) { opacity: 1; translate: 0; }
+    @starting-style {
+      .form-select:open::picker(select) { opacity: 0; translate: 0 -6px; }
+    }
+  }
 }
 
 .form-textarea { min-height: 130px; resize: vertical; }
@@ -1675,12 +1793,11 @@ input[type="checkbox"].switch:checked::before {
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
-  padding: 0.4rem;
-  background: var(--surface-veil-solid);
-  backdrop-filter: blur(12px);
-  border: var(--border-subtle);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow-main);
+  padding: 0.5rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--hairline);
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.38);
   /* visibility rather than display:none: it can transition, and it still takes
      the options out of the tab order while closed. */
   opacity: 0;
