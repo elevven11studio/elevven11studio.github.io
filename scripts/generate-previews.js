@@ -16,6 +16,9 @@
  *
  *   cd scripts && npm install && npm run previews
  *
+ * `npm run previews-usd` shoots the American version visitors abroad see, and
+ * writes only the two card sizes: <slug>-us.webp and <slug>-us-400.webp.
+ *
  * No dev server needed; a throwaway static server is started on a free port.
  */
 
@@ -30,6 +33,7 @@ const ROOT = path.resolve(__dirname, '..');
 const EXAMPLES = path.join(ROOT, 'examples');
 const OUT = path.join(ROOT, 'assets/previews');
 
+const USD = process.argv.includes('usd');
 const WORKERS = 3;
 const SHOT = { width: 1280, height: 900 };
 // Portrait capture for the phone mockups used by the promo graphics. The
@@ -155,7 +159,7 @@ function startServer() {
       '--virtual-time-budget=4000',
       `--window-size=${SHOT.width},${SHOT.height}`,
       `--screenshot=${shot}`,
-      `http://127.0.0.1:${port}/examples/${slug}/`,
+      `http://127.0.0.1:${port}/examples/${slug}/?${USD ? 'usd' : 'ngn'}`,
     ], 25000);
 
     if (result !== 'ok' || !fs.existsSync(shot)) {
@@ -164,13 +168,18 @@ function startServer() {
       return;
     }
 
-    const thumb = path.join(OUT, `${slug}.webp`);
+    const name = USD ? `${slug}-us` : slug;
+    const thumb = path.join(OUT, `${name}.webp`);
     await sharp(shot).extract(CROP).resize(THUMB.width, THUMB.height)
       .webp({ quality: THUMB.quality }).toFile(thumb);
     thumbBytes += fs.statSync(thumb).size;
 
     // Half-size copy for the homepage strip's srcset on phones.
-    await sharp(thumb).resize(400, 210).webp({ quality: THUMB.quality }).toFile(path.join(OUT, `${slug}-400.webp`));
+    await sharp(thumb).resize(400, 210).webp({ quality: THUMB.quality }).toFile(path.join(OUT, `${name}-400.webp`));
+    if (USD) {
+      console.log(`  [${i + 1}/${slugs.length}] ${name}`);
+      return;
+    }
 
     // Portrait capture, used by the promo phone mockups.
     const mshot = path.join(tmp, `${slug}-m.png`);
@@ -183,7 +192,7 @@ function startServer() {
       '--virtual-time-budget=4000',
       `--window-size=${MOBILE.width},${MOBILE.height}`,
       `--screenshot=${mshot}`,
-      `http://127.0.0.1:${port}/examples/${slug}/`,
+      `http://127.0.0.1:${port}/examples/${slug}/?${USD ? 'usd' : 'ngn'}`,
     ], 25000);
     if (fs.existsSync(mshot)) {
       await sharp(mshot)

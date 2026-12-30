@@ -46,6 +46,10 @@
   document.querySelectorAll('[data-intl]').forEach((el) => {
     el.textContent = el.getAttribute('data-intl');
   });
+  // Attributes that are read aloud, sent on WhatsApp or used as inputs.
+  document.querySelectorAll('[data-intl-attrs]').forEach((el) => {
+    Object.entries(JSON.parse(el.dataset.intlAttrs)).forEach(([k, v]) => el.setAttribute(k, v));
+  });
   // Page scripts that format their own text (the store cart) switch on this.
   // The flag covers scripts that load after the event has fired.
   window.E11Intl = true;

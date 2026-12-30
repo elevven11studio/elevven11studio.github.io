@@ -179,7 +179,7 @@
     const d = deliveryChoice();
     const fee = d ? d.fee : 0;
     const lines = [
-      'Hello ' + cfg.name + ', I would like to order:',
+      'Hello ' + ((intl && cfg.nameIntl) || cfg.name) + ', I would like to order:',
       '',
       ...cart.map((l, i) => `${i + 1}. ${l.name} x${l.qty} - ${money(priceOf(l) * l.qty)}`),
       '',

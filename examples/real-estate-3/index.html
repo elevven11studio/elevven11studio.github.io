@@ -103,7 +103,7 @@
 	<section id="new-this-week" class="s-cards">
 		<div class="wrap">
 			<h2 class="section-title">New This Week</h2>
-			<form class="t-panel t-find" data-tool="find"><label><span class="t-lab">Type</span><select name="type"><option value="">Any</option><option>House</option><option>Flat</option><option>Office or shop</option><option>Land</option></select></label><label><span class="t-lab">Looking to</span><select name="deal"><option value="">Any</option><option>Buy</option><option>Rent</option></select></label><output aria-live="polite">&nbsp;</output></form>
+			<form class="t-panel t-find" data-tool="find"><label><span class="t-lab">Type</span><select name="type"><option value="">Any</option><option>House</option><option value="Flat" data-intl="Apartment">Flat</option><option>Office or shop</option><option>Land</option></select></label><label><span class="t-lab">Looking to</span><select name="deal"><option value="">Any</option><option>Buy</option><option>Rent</option></select></label><output aria-live="polite">&nbsp;</output></form>
 			<div class="listings-grid cards">
 				<div class="listing-card card" data-type="House" data-deal="Rent">
 					<div class="listing-thumb t1 has-photo" style="--tile: url('/assets/images/real-estate-3.webp')"></div>
@@ -140,31 +140,31 @@
 			<div class="e11-sched rows">
 				<div class="e11-sched-row row" data-type="Flat" data-deal="Rent">
 					<div>
-						<span class="e11-sched-label">Mini flat, Gbagada</span>
-						<span class="e11-sched-note">1 bath · prepaid meter · gated street</span>
+						<span class="e11-sched-label" data-intl="1-bed apartment, Lakewood">Mini flat, Gbagada</span>
+						<span class="e11-sched-note" data-intl="1 bath · in-unit laundry · gated street">1 bath · prepaid meter · gated street</span>
 					</div>
-					<div class="e11-sched-value">₦1.2m / yr</div>
+					<div class="e11-sched-value" data-intl="$1,050/mo">₦1.2m / yr</div>
 				</div>
 				<div class="e11-sched-row row" data-type="Flat" data-deal="Rent">
 					<div>
-						<span class="e11-sched-label">3-bed flat, Magodo Phase 2</span>
-						<span class="e11-sched-note">3 bath · estate security · 2 parking spaces</span>
+						<span class="e11-sched-label" data-intl="3-bed apartment, Aurora">3-bed flat, Magodo Phase 2</span>
+						<span class="e11-sched-note" data-intl="3 bath · on-site security · 2 parking spaces">3 bath · estate security · 2 parking spaces</span>
 					</div>
-					<div class="e11-sched-value">₦4m / yr</div>
+					<div class="e11-sched-value" data-intl="$2,700/mo">₦4m / yr</div>
 				</div>
 				<div class="e11-sched-row row" data-type="House" data-deal="Buy">
 					<div>
-						<span class="e11-sched-label">4-bed semi-detached, Mowe</span>
-						<span class="e11-sched-note">3 bath · new estate · C of O</span>
+						<span class="e11-sched-label" data-intl="4-bed duplex, Thornton">4-bed semi-detached, Mowe</span>
+						<span class="e11-sched-note" data-intl="3 bath · newly built · clear title">3 bath · new estate · C of O</span>
 					</div>
-					<div class="e11-sched-value">₦48m</div>
+					<div class="e11-sched-value" data-intl="$465k">₦48m</div>
 				</div>
 				<div class="e11-sched-row row" data-type="Land" data-deal="Buy">
 					<div>
-						<span class="e11-sched-label">Plot of land, Ibafo</span>
-						<span class="e11-sched-note">450 sqm · survey ready · dry land</span>
+						<span class="e11-sched-label" data-intl="Plot of land, Brighton">Plot of land, Ibafo</span>
+						<span class="e11-sched-note" data-intl="0.25 acre · surveyed · level ground">450 sqm · survey ready · dry land</span>
 					</div>
-					<div class="e11-sched-value">₦9.5m</div>
+					<div class="e11-sched-value" data-intl="$95k">₦9.5m</div>
 				</div>
 			</div>
 		</div>
@@ -197,11 +197,11 @@
 			<div class="e11-faq">
 			<details class="e11-faq-item" open>
 				<summary class="q"><h3>What fees do I pay on a rental?</h3></summary>
-				<p>One year&#39;s rent, plus 10% agency and 10% legal fees. All of it is shown on the listing before you inspect.</p>
+				<p data-intl="First month&#39;s rent and a one-month deposit. All of it is shown on the listing before you inspect.">One year&#39;s rent, plus 10% agency and 10% legal fees. All of it is shown on the listing before you inspect.</p>
 			</details>
 			<details class="e11-faq-item">
 				<summary class="q"><h3>Can I pay rent monthly?</h3></summary>
-				<p>On selected listings, yes, through our rent financing partner. Ask the agent when you book.</p>
+				<p data-intl="Yes. Every rental is billed monthly, and you can set up automatic payments when you sign.">On selected listings, yes, through our rent financing partner. Ask the agent when you book.</p>
 			</details>
 			<details class="e11-faq-item">
 				<summary class="q"><h3>Can you sell or let my property?</h3></summary>

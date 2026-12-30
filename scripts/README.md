@@ -24,6 +24,7 @@ finds them at the usual paths and falls over with a clear message if it can't.
 | Command | Rebuilds | When to run it |
 |---|---|---|
 | `npm run previews` | `assets/previews/` | After changing any template under `examples/` |
+| `npm run previews-usd` | `assets/previews/*-us*.webp` | Same, for the version visitors outside Nigeria see |
 | `npm run og-cards` | `branding/og/` | After changing page copy or prices |
 | `npm run sitemap` | `sitemap.xml` | After adding a page or changing page images |
 | `npm run covers` | `branding/cover-*.png` | After changing the tagline or headline stats |

@@ -727,6 +727,26 @@ async function initGeoLocalization() {
   geoEls.forEach((el) => {
     el.textContent = el.getAttribute('data-global') || '';
   });
+  document.querySelectorAll('[data-global-label]').forEach((el) => {
+    el.setAttribute('aria-label', el.getAttribute('data-global-label'));
+  });
+
+  // Example pictures: the same screenshots, taken of the American version.
+  const abroad = (s) => s.replace(/(\/previews\/[\w-]+?)(-400)?\.webp/g, '$1-us$2.webp');
+  document.querySelectorAll('.example-strip .example-card img').forEach((img) => {
+    img.srcset = abroad(img.srcset);
+    img.src = abroad(img.getAttribute('src'));
+  });
+  document.querySelectorAll('.template-swatch').forEach((el) => {
+    const url = abroad('/assets/previews/' + el.getAttribute('href').split('/')[2] + '.webp');
+    const swap = () => { el.style.backgroundImage = 'url("' + url + '")'; };
+    // Off screen, the page holds the picture back until .on, so nothing loads yet.
+    if (!el.classList.contains('on')) { swap(); return; }
+    // On screen: load it first, so the card never goes blank while it swaps.
+    const img = new Image();
+    img.onload = swap;
+    img.src = url;
+  });
 }
 
 /**

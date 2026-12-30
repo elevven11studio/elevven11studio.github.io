@@ -267,14 +267,16 @@
     },
 
     size(form) {
-      // Bust, waist and hips in centimetres for UK 6 to 18.
+      // Bust, waist and hips in centimetres for UK 6 to 18. Overseas: inches in, US sizes out.
       const chart = [[6, 82, 64, 90], [8, 86, 68, 94], [10, 90, 72, 98], [12, 95, 77, 103], [14, 100, 82, 108], [16, 106, 88, 114], [18, 112, 94, 120]];
       function show() {
-        const v = $$('input', form).map((i) => Number(i.value));
+        const us = window.E11Intl;
+        const v = $$('input', form).map((i) => Number(i.value) * (us ? 2.54 : 1));
         const fit = chart.find((r) => v.every((n, i) => n <= r[i + 1]));
-        $('output', form).textContent = fit ? 'UK ' + fit[0] : 'Made to measure';
+        $('output', form).textContent = !fit ? 'Made to measure' : us ? 'US ' + (fit[0] - 4) : 'UK ' + fit[0];
       }
       form.addEventListener('input', show);
+      document.addEventListener('e11:intl', show);
       form.addEventListener('submit', (e) => e.preventDefault());
       show();
     },
@@ -282,7 +284,7 @@
     wed(form) {
       const input = $('input', form);
       const err = $('.t-err', form);
-      const day = (d) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      const day = (d) => d.toLocaleDateString(window.E11Intl ? 'en-US' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
       const far = new Date();
       far.setMonth(far.getMonth() + 9);
       const iso = (d) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
@@ -299,6 +301,7 @@
         err.textContent = left < 56 ? 'That is close. Message us before you do anything else.' : left < 180 ? 'Tight, but we can do it with a shorter timeline.' : '';
       }
       form.addEventListener('input', show);
+      document.addEventListener('e11:intl', show);
       form.addEventListener('submit', (e) => e.preventDefault());
       show();
     },
@@ -306,6 +309,13 @@
     paint(form) {
       function show() {
         const v = (n) => Number(form.elements[n].value) || 0;
+        if (window.E11Intl) {
+          // Feet in, gallons out: about 400 square feet to the gallon.
+          const gal = Math.ceil((2 * (v('long') + v('wide')) * v('high') * 0.9 * v('coats')) / 400);
+          $('output', form).textContent = gal + (gal === 1 ? ' gallon' : ' gallons');
+          $('.t-note', form).textContent = [gal >= 5 && Math.floor(gal / 5) + ' x 5 gal', gal % 5 && (gal % 5) + ' x 1 gal'].filter(Boolean).join(' and ');
+          return;
+        }
         // About 10 square metres to the litre, less 10% for doors and windows.
         const litres = Math.ceil((2 * (v('long') + v('wide')) * v('high') * 0.9 * v('coats')) / 10);
         $('output', form).textContent = litres + ' litres';
@@ -314,6 +324,7 @@
         $('.t-note', form).textContent = [big && big + ' x 20 L', small && small + ' x 4 L'].filter(Boolean).join(' and ');
       }
       form.addEventListener('input', show);
+      document.addEventListener('e11:intl', show);
       form.addEventListener('submit', (e) => {
         e.preventDefault();
         send([form.dataset.intro, '', $('output', form).textContent + ': ' + $('.t-note', form).textContent]);
