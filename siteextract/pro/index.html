@@ -3,11 +3,21 @@
 
 <head>
 	<meta charset="utf-8" />
+	<script>
+		/* Back from paying: the order reference can show the license key, so it leaves the
+		   address before analytics or a link can pass it on. */
+		(function () {
+			var order = /[?&]reference=(E11-[0-9a-f]{32})(?:&|$)/.exec(location.search);
+			if (!order) return;
+			try { localStorage.setItem('e11-pro-order', order[1]); } catch (e) { return; }
+			history.replaceState(null, '', location.pathname + '#buy');
+		})();
+	</script>
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<title>SiteExtract Pro - Elevven11 Studio</title>
 	<meta name="description" content="Save a page with the pages it links to, and get the project in React, Vue, WordPress, Laravel and more. Try it on a sample site." />
 	<!-- A preview, reached by direct link. When Pro goes on sale: remove this, add the page to
-	     scripts/generate-sitemap.js, and fill in #buy. -->
+	     scripts/generate-sitemap.js, and put the license server's address in data-api on #buy. -->
 	<meta name="robots" content="noindex" />
 	<link rel="canonical" href="https://elevven11studio.github.io/siteextract/pro/" />
 	<link rel="icon" type="image/png" sizes="128x128" href="/assets/siteextract/icon-128.png" />
@@ -95,6 +105,21 @@
 		}
 
 		.pro-demo { max-width: 1040px; margin: 0 auto; }
+
+		.buy-form { max-width: 420px; margin: 0 auto 1.5rem; text-align: left; }
+		.buy-form .btn { width: 100%; }
+		#buy-naira:not(:empty), #buy-terms { margin-top: 0.75rem; font-size: 0.9rem; text-align: center; }
+		.buy-form[hidden], #buy-ask[hidden] { display: none; }
+		#buy-status:not(:empty),
+		#buy-done { margin-bottom: 1.5rem; }
+		#buy-key {
+			display: block;
+			margin: 0 auto 1.25rem;
+			font-size: clamp(1rem, 4.6vw, 1.5rem);
+			font-weight: 700;
+			white-space: nowrap;
+			user-select: all;
+		}
 
 		.pro-controls {
 			display: grid;
@@ -378,13 +403,31 @@
 		</div>
 	</section>
 
-	<section id="buy">
+	<section id="buy" data-api="">
 		<div class="container u-center">
-			<h2 class="section-title">Pay once, keep it</h2>
-			<p class="section-subtitle">Seven days free first, with no card. The price will be here when Pro goes on sale. Saving single
-				pages as HTML stays free.</p>
+			<div id="buy-offer">
+				<h2 class="section-title">Pay once, keep it</h2>
+				<p class="section-subtitle">Seven days free first, with no card. <span id="buy-soon">The price will be here when Pro
+					goes on sale. </span>Saving single pages as HTML stays free.</p>
+				<form class="buy-form" id="buy-form" hidden>
+					<div class="form-group">
+						<label class="form-label" for="buy-email">Email</label>
+						<input class="form-input" id="buy-email" type="email" autocomplete="email" maxlength="200" required />
+					</div>
+					<button class="btn btn-primary" id="buy-submit" type="submit">Buy</button>
+					<p id="buy-naira"></p>
+					<p id="buy-terms">By buying you agree to the <a class="u-gold" href="/siteextract/terms/#pro">terms</a>. <a class="u-gold" href="/siteextract/terms/#refunds">Refunds within 14 days</a>.</p>
+				</form>
+			</div>
+			<p id="buy-status" role="status"></p>
+			<div id="buy-done" hidden>
+				<h2 class="section-title">Your license key</h2>
+				<code id="buy-key"></code>
+				<p class="section-subtitle">Save it somewhere safe. It works on up to 3 devices.</p>
+				<div class="btn-group"><button class="btn btn-primary" id="buy-copy" type="button">Copy key</button></div>
+			</div>
 			<div class="btn-group">
-				<a href="/contact/" class="btn btn-primary">Ask about Pro</a>
+				<a href="/contact/" class="btn btn-primary" id="buy-ask">Ask about Pro</a>
 				<a href="/siteextract/" class="btn btn-secondary">Get the free extension</a>
 			</div>
 		</div>
@@ -482,6 +525,7 @@
 	<script src="/assets/main.js" defer></script>
 	<script src="/assets/demos/siteextract-pro.js" defer></script>
 	<script src="/assets/demos/siteextract-pro-page.js" defer></script>
+	<script src="/assets/siteextract-buy.js" defer></script>
 
 	<!-- partial:analytics -->
 	<script>

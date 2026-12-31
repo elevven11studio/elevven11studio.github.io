@@ -345,9 +345,9 @@ const PAGES = {
     sub: 'HTML, CSS, images, fonts and design tokens in one ZIP.',
     pills: ['Runs on device', 'Nothing uploaded', 'Free'] },
 
-  'siteextract-privacy': { page: 'siteextract/privacy/index.html', alt: 'SiteExtract privacy policy: no servers, no account, no telemetry',
-    eyebrow: 'SITEEXTRACT / PRIVACY', accent: 'orange', lines: ['No Servers.', 'No Telemetry.'],
-    sub: 'Pages are built into a ZIP on your device. Nothing is uploaded.',
+  'siteextract-privacy': { page: 'siteextract/privacy/index.html', alt: 'SiteExtract privacy policy: nothing uploaded, no account, no telemetry',
+    eyebrow: 'SITEEXTRACT / PRIVACY', accent: 'orange', lines: ['On Your Device.', 'No Telemetry.'],
+    sub: 'Your pages and projects are never uploaded.',
     pills: ['No account', 'No history', 'Passwords never saved'] },
 
   'webinspect-privacy': { page: 'webinspect/privacy/index.html', alt: 'WebInspect privacy policy: no servers, no account, no analytics',
